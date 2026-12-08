@@ -4,7 +4,7 @@ import { Loop } from './Loop.js';
 import { randomSeed, dailySeed } from './Rng.js';
 import { World } from '../world/World.js';
 import { CELL, ITEM, PICKUP } from '../world/Chunk.js';
-import { getGenerator, generatorForSeed, DEFAULT_GENERATOR } from '../world/gen/registry.js';
+import { getGenerator, generatorForSeed, listGenerators, DEFAULT_GENERATOR } from '../world/gen/registry.js';
 import { Player } from '../entities/Player.js';
 import { EnemyManager } from '../entities/EnemyManager.js';
 import { DeviceManager } from '../items/Devices.js';
@@ -23,6 +23,7 @@ import { distance, toWorld, dirVector, dirAngle, key } from '../hex/Hex.js';
 import { themes, defaultTheme } from '../../themes.js';
 import { createThemeSync } from '../color/themeSync.js';
 import { buildPalette } from '../color/palette.js';
+import { createUrlSettings, parsers } from '../urlSettings.js';
 
 const LS_KEY = 'tombCrawler.v1';
 const PICKUP_LABEL = {
@@ -44,10 +45,71 @@ export class Game {
   constructor() {
     this.events = new EventBus();
     this.store = this._load();
+    const generatorIds = [...listGenerators().map((g) => g.id), 'random'];
+    this.urlSettings = createUrlSettings({
+      schema: {
+        camera: { default: 'perspective', parse: parsers.enumOf(CAMERA_MODES, 'perspective') },
+        generator: {
+          key: 'layout',
+          default: DEFAULT_GENERATOR,
+          parse: parsers.enumOf(generatorIds, DEFAULT_GENERATOR),
+        },
+        touch: { default: 'right', parse: parsers.enumOf(['right', 'left'], 'right') },
+        tilt: { default: CONFIG.CAMERA.tilt, parse: parsers.int(10, 75, CONFIG.CAMERA.tilt) },
+        distance: { default: CONFIG.CAMERA.distance, parse: parsers.int(10, 32, CONFIG.CAMERA.distance) },
+        fov: { default: CONFIG.CAMERA.fov, parse: parsers.int(30, 80, CONFIG.CAMERA.fov) },
+        fpFov: { default: CONFIG.CAMERA.fpFov, parse: parsers.int(50, 100, CONFIG.CAMERA.fpFov) },
+        wallHeight: {
+          default: CONFIG.VIEW.wallHeight,
+          parse: parsers.float(0.4, 2.6, CONFIG.VIEW.wallHeight),
+          serialize: (v) => Number(v).toFixed(1),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
+        fog: {
+          default: 1,
+          parse: parsers.float(0.5, 1.8, 1),
+          serialize: (v) => String(Math.round(Number(v) * 100) / 100),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
+        daily: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
+        seed: {
+          default: null,
+          parse: (raw) => {
+            const n = Number.parseInt(raw, 10);
+            return Number.isFinite(n) && n >= 0 ? (n >>> 0) : null;
+          },
+          serialize: (v) => (v === null || v === undefined ? null : String(v >>> 0)),
+        },
+      },
+    });
+
+    const urlValues = this.urlSettings.read();
+    const rawParams = new URLSearchParams(window.location.search);
+    const urlSettingKeys = {
+      camera: 'camera',
+      generator: 'layout',
+      touch: 'touch',
+      tilt: 'tilt',
+      distance: 'distance',
+      fov: 'fov',
+      fpFov: 'fpFov',
+      wallHeight: 'wallHeight',
+      fog: 'fog',
+    };
+    const urlOverrides = {};
+    for (const [prop, paramKey] of Object.entries(urlSettingKeys)) {
+      if (rawParams.has(paramKey)) urlOverrides[prop] = urlValues[prop];
+    }
+
     this.settings = Object.assign(
       { volume: 0.7, camera: 'perspective', touch: 'right', generator: DEFAULT_GENERATOR },
       viewDefaults(),
       this.store.settings || {},
+      urlOverrides,
     );
 
     const initialTheme = document.documentElement.getAttribute('data-theme') || defaultTheme;
@@ -57,7 +119,17 @@ export class Game {
     this.assets = new Assets(this.palette);
     this.particles = new Particles(this.renderer.scene);
     this.views = new EntityViews(this.renderer.scene, this.assets);
-    this.audio = new AudioFx();
+    this.audio = new AudioFx({
+      onPrefsChange: (prefs, meta) => {
+        if (!this.settings) return;
+        const effectiveVol = prefs.muted ? 0 : prefs.volume;
+        this.settings.volume = effectiveVol;
+        if (this.screens && meta && meta.source !== 'boot') {
+          this.screens.fillSettings(this.settings);
+        }
+      },
+    });
+    this.settings.volume = this.audio.muted ? 0 : this.audio.volume;
     this.hud = new Hud(this);
     this.screens = new Screens(this);
     this.input = new Input(this, this.renderer.gl.domElement);
@@ -71,12 +143,33 @@ export class Game {
     this.chunkViews = new Map();
     this.clock = 0;
     this.state = 'title';
-    this.daily = false;
+    this.daily = Boolean(urlValues.daily);
+    this._customSeed = urlValues.seed;
 
     this._bindEvents();
-    this.applySettings(this.settings, false);
-    this.newRun(randomSeed(), false);
+    this.applySettings(this.settings, false, false);
+    const bootSeed = this.daily ? dailySeed() : (this._customSeed !== null ? this._customSeed : randomSeed());
+    this.newRun(bootSeed, this.daily);
     this.setState('title');
+
+    this.urlSettings.onNavigate((next) => {
+      this.applySettings(
+        {
+          camera: next.camera,
+          generator: next.generator,
+          touch: next.touch,
+          tilt: next.tilt,
+          distance: next.distance,
+          fov: next.fov,
+          fpFov: next.fpFov,
+          wallHeight: next.wallHeight,
+          fog: next.fog,
+        },
+        false,
+        false,
+      );
+      if (this.screens) this.screens.fillSettings(this.settings);
+    });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && this.state === 'playing') this.setState('paused');
@@ -107,10 +200,12 @@ export class Game {
     try { localStorage.setItem(LS_KEY, JSON.stringify(this.store)); } catch { /* ignore */ }
   }
 
-  applySettings(s, save = true) {
+  applySettings(s, save = true, syncUrl = save) {
     this.settings = { ...this.settings, ...s };
     const st = this.settings;
-    this.audio.setVolume(Number(st.volume));
+    if (save && s && 'volume' in s) {
+      this.audio.setVolume(Number(st.volume));
+    }
     const mode = st.camera === 'ortho' ? 'ortho' : st.camera === 'fps' ? 'fps' : 'persp';
     this.renderer.setMode(mode);
     this.renderer.setView({
@@ -127,6 +222,19 @@ export class Game {
     if (this.player) this.player.autoCorner = this._autoCorner();
     this.store.settings = st;
     if (save) this._save();
+    if (syncUrl && this.urlSettings) {
+      this.urlSettings.write({
+        camera: st.camera,
+        generator: st.generator,
+        touch: st.touch,
+        tilt: Number(st.tilt),
+        distance: Number(st.distance),
+        fov: Number(st.fov),
+        fpFov: Number(st.fpFov),
+        wallHeight: Number(st.wallHeight),
+        fog: Number(st.fog),
+      });
+    }
   }
 
   _autoCorner() { return this.firstPerson && CONFIG.FIRST_PERSON.autoCorner; }
@@ -173,11 +281,31 @@ export class Game {
 
   action(name) {
     switch (name) {
-      case 'play': this.newRun(randomSeed(), false); this.setState('playing'); break;
-      case 'daily': this.newRun(dailySeed(), true); this.setState('playing'); break;
-      case 'restart': this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily); this.setState('playing'); break;
+      case 'play': {
+        const seed = this._customSeed !== null ? this._customSeed : randomSeed();
+        this._customSeed = null;
+        if (this.urlSettings) this.urlSettings.write({ daily: false });
+        this.newRun(seed, false);
+        this.setState('playing');
+        break;
+      }
+      case 'daily':
+        this._customSeed = null;
+        if (this.urlSettings) this.urlSettings.write({ daily: true, seed: null });
+        this.newRun(dailySeed(), true);
+        this.setState('playing');
+        break;
+      case 'restart':
+        this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily);
+        this.setState('playing');
+        break;
       case 'resume': if (this.state === 'paused') this.setState('playing'); break;
-      case 'quit': this.newRun(randomSeed(), false); this.setState('title'); break;
+      case 'quit':
+        this._customSeed = null;
+        if (this.urlSettings) this.urlSettings.write({ daily: false, seed: null });
+        this.newRun(randomSeed(), false);
+        this.setState('title');
+        break;
       case 'settings': this.screens.fillSettings(this.settings); this.screens.show('settings'); break;
       case 'settings-reset-view':
         this.applySettings(viewDefaults());

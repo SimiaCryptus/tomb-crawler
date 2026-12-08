@@ -7,7 +7,7 @@
     "video": "/videos/demo_tomb.mp4",
     "order": 11,
     "section": "games",
-    "icon": "VR",
+    "icon": "TC",
     "launchLabel": "Open Tomb Crawler",
-    "pitch": "Tomb Crawler: An endless descent through a sunken hexagonal tomb!"
+    "pitch": "Explore an endless, procedurally generated hexagonal tomb—sweep up gold, evade roaming guardians, and blast through cracked walls with tactical explosives."
 }

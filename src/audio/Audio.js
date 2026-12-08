@@ -1,26 +1,73 @@
+import { createAudioSync } from './audioSync.js';
+
 // Procedural Web Audio effects; the context is unlocked on first user input.
 export class AudioFx {
-  constructor() {
+  constructor({ onPrefsChange } = {}) {
     this.ctx = null;
     this.master = null;
+    this.sfxGain = null;
+    this.droneGain = null;
     this.volume = 0.7;
+    this.muted = false;
+    this.musicMuted = false;
+    this.sfxMuted = false;
     this._noise = null;
     this._last = new Map();
+    this._onPrefsChange = onPrefsChange || null;
+
+    this.sync = createAudioSync({
+      onApply: (prefs, meta) => this._applyPrefs(prefs, meta),
+    });
+
     const unlock = () => this.unlock();
     window.addEventListener('pointerdown', unlock);
     window.addEventListener('keydown', unlock);
     window.addEventListener('touchend', unlock);
   }
 
+  _applyPrefs(prefs, meta) {
+    this.muted = Boolean(prefs.muted);
+    this.musicMuted = Boolean(prefs.musicMuted);
+    this.sfxMuted = Boolean(prefs.sfxMuted);
+    this.volume = Number.isFinite(prefs.volume) ? prefs.volume : 1;
+
+    if (this.ctx && this.master) {
+      const now = this.ctx.currentTime;
+      const masterLevel = this.muted ? 0 : this.volume;
+      this.master.gain.setTargetAtTime(masterLevel, now, 0.03);
+      if (this.sfxGain) {
+        this.sfxGain.gain.setTargetAtTime(this.muted || this.sfxMuted ? 0 : 1, now, 0.03);
+      }
+      if (this.droneGain) {
+        this.droneGain.gain.setTargetAtTime(this.muted || this.musicMuted ? 0 : 0.04, now, 0.03);
+      }
+      if (this.muted && this.ctx.state === 'running') {
+        this.ctx.suspend().catch(() => {});
+      } else if (!this.muted && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    } else if (!this.muted && meta && meta.source !== 'boot') {
+      this.unlock();
+    }
+
+    if (this._onPrefsChange) {
+      this._onPrefsChange(prefs, meta);
+    }
+  }
+
   unlock() {
+    if (this.sync && this.sync.isMuted()) return;
     try {
       if (!this.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         this.ctx = new AC();
         this.master = this.ctx.createGain();
-        this.master.gain.value = this.volume;
+        this.master.gain.value = this.muted ? 0 : this.volume;
         this.master.connect(this.ctx.destination);
+        this.sfxGain = this.ctx.createGain();
+        this.sfxGain.gain.value = this.muted || this.sfxMuted ? 0 : 1;
+        this.sfxGain.connect(this.master);
         const len = this.ctx.sampleRate;
         const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
         const data = buf.getChannelData(0);
@@ -34,11 +81,17 @@ export class AudioFx {
     }
   }
 
-  get ready() { return !!this.ctx && this.ctx.state === 'running'; }
+  get ready() { return !!this.ctx && this.ctx.state === 'running' && !this.muted && !this.sfxMuted; }
 
   setVolume(v) {
-    this.volume = v;
-    if (this.master) this.master.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+    const clamped = Math.min(1, Math.max(0, Number(v) || 0));
+    const patch = { volume: clamped };
+    if (clamped > 0 && this.muted) patch.muted = false;
+    this.sync.set(patch);
+  }
+
+  toggleMute() {
+    this.sync.toggleMute();
   }
 
   _throttle(name, ms) {
@@ -60,7 +113,7 @@ export class AudioFx {
     g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
-    g.connect(this.master);
+    g.connect(this.sfxGain || this.master);
     o.start(t);
     o.stop(t + dur + 0.05);
   }
@@ -82,7 +135,7 @@ export class AudioFx {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     src.connect(f);
     f.connect(g);
-    g.connect(this.master);
+    g.connect(this.sfxGain || this.master);
     src.start(t, Math.random() * 0.5);
     src.stop(t + dur + 0.05);
   }
@@ -90,7 +143,8 @@ export class AudioFx {
   _drone() {
     const c = this.ctx;
     const g = c.createGain();
-    g.gain.value = 0.04;
+    g.gain.value = this.muted || this.musicMuted ? 0 : 0.04;
+    this.droneGain = g;
     const f = c.createBiquadFilter();
     f.type = 'lowpass';
     f.frequency.value = 220;

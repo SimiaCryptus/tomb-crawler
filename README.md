@@ -1,85 +1,78 @@
 # Tomb Crawler
 
+**Explore an endless, procedurally generated hexagonal tomb where coins never
+respawn and every explosive blast reshapes the maze.**
+
 ## What is this?
 
-Tomb Crawler is a browser game about exploring an endless, procedurally
-generated tomb built from hexagonal tiles. You guide a small explorer through
-sandstone corridors and carved chambers, sweeping up gold coins as you go,
-while keeping a wary eye out for the creatures that guard the ruins. When
-things get dangerous, you have a limited supply of explosives to blast a path
-through cracked walls, clear out enemies, or seal off a corridor behind you.
+Tomb Crawler is a 3D browser arcade game set inside an infinite, torch-lit ruin
+built on a hexagonal grid. You guide a lone explorer through sandstone
+corridors, carved chambers, and open caverns, sweeping up gold coins and
+treasure piles while staying one step ahead of the guardians patrolling the
+dark.
 
-There's no fixed level to finish and no wall of doom chasing you from behind.
-Instead, the game quietly raises the stakes the further you wander from where
-you started: the tomb gets denser with guardians, coins become harder to find
-nearby, and every decision to press onward or use one of your precious
-explosives matters a little more.
+There is no finish line and no closing wall chasing you from behind. Instead,
+the tomb quietly raises the stakes the further you venture from your starting
+chamber: coins thin out behind you, tougher guardians emerge at greater depths,
+and every choice to press deeper or spend a scarce explosive carries real
+weight.
 
-## The idea behind it
+Runs typically last between two and ten minutes and end when your last life is
+lost. At the end of a descent, your score, deepest distance, distance bonus,
+coins collected, coins destroyed, and creatures defeated are tallied alongside
+your personal bests.
 
-Tomb Crawler borrows its heartbeat from the classic "collect everything on the
-maze while something wanders around trying to stop you" style of arcade game
-that's been a mainstay of the genre for decades. But rather than copy that
-game's exact look and rules, it reinterprets the idea through a different
-lens:
+## The idea in brief
 
-- The maze is **hexagonal** rather than a square grid, so every junction offers
-  six directions of travel instead of four — it feels a bit more organic, and
-  a bit less predictable.
-- The world is **infinite**. It's generated on the fly, chunk by chunk, as you
-  explore outward, so there's always more tomb ahead of you.
-- Coins are **gone for good** once collected — there's no refill, no reset.
-  This means the game naturally pushes you to keep moving into new, less
-  familiar (and more dangerous) territory rather than farming a safe corner.
-- Instead of one generic power-up, there's a small toolkit of **explosives**
-  — plain bombs, incendiaries, and directional shaped charges — each with its
-  own tactical use, its own risks, and its own trade-offs. Explosions clear
-  enemies and open new paths, but they also destroy any coins caught in the
-  blast, and can hurt you too if you're not careful about when and where you
-  place them.
-- The tomb's guardians range from harmlessly wandering beetles to statues that
-  patrol fixed routes, serpents that lunge in straight lines, and jackal-headed
-  hunters that actively give chase — giving the world a sense of escalating,
-  place-based danger rather than a single repeating threat.
+Tomb Crawler takes the classic "collect and evade" maze-chase loop and
+reimagines it on an infinite hexagonal lattice. Every junction offers six
+directions of travel rather than four, and the world streams in seamlessly
+chunk by chunk from a deterministic seed—including a shared **Daily Tomb** that
+gives every player the same layout each day.
 
-The visual theme is a sun-bleached, torch-lit ruin: stone corridors, cracked
-walls waiting to be blown open, scarabs skittering in the dark, and gold
-scattered through the wreckage. It deliberately avoids the iconography of the
-genre it's inspired by, aiming instead for something that feels like its own
-small world.
+Because collected coins are gone for good, you cannot farm a safe corner; the
+maze naturally pulls you outward into deeper, riskier territory. Rather than a
+single invulnerability power-up, you carry a small toolkit of three distinct
+explosives alongside timed score multipliers (`×2` and `×3`) and rare Ankh
+extra lives.
 
-## What it looks like to play
+## Why it's interesting
 
-You control your explorer with the keyboard (a hex-friendly cluster of keys,
-or the arrow keys) or with swipes on a touch screen, picking a direction and
-letting your character glide from cell to cell until a wall or a decision
-point gets in the way. A heads-up display in the corner of the screen tracks
-your score, remaining lives, how far you've ventured from the start, and
-which explosive you currently have selected and ready to use. Runs typically
-last somewhere between two and ten minutes, ending when your last life is
-lost — at which point your score, how deep you got, and a few other stats are
-tallied up, with your best runs remembered for next time.
+- **Six-way hexagonal navigation.** Moving across a hex grid makes every
+  intersection feel more organic and less predictable than a square maze,
+  especially when weaving past lunging cobras or cornering through narrow
+  catacombs.
+- **Tactical explosives with real trade-offs.** **Bombs** clear a tight ring,
+  **Incendiaries** flood corridors with lingering fire, and **Shaped Charges**
+  project a directional cone ahead of you. Blasts shatter cracked walls to
+  carve shortcuts and destroy pursuing guardians, but they also vaporize any
+  gold caught in the radius—and will cost you a life if you misjudge the fuse.
+- **Three procedural tomb layouts.** Switch between tight **Lattice** mazes,
+  room-and-corridor **Catacombs**, and organic **Caverns**—or let each run pick
+  a layout at random. Pair any layout with Perspective, Orthographic, or
+  First-Person camera views.
+- **Escalating, place-based guardians.** The deeper you travel, the nastier the
+  opposition: wandering scarabs give way to patrolling sentinels, straight-line
+  dashing cobras, pathfinding jackal hounds, and fast-moving swarms.
 
-## Why it might be interesting
+## Who might enjoy this
 
-- **If you enjoy classic arcade-style "collect and evade" games** but want a
-  twist on the familiar formula, Tomb Crawler offers a fresh grid shape,
-  a permanent sense of progress (nothing respawns), and meaningful
-  decision-making around a toolkit of explosives instead of a single
-  power-up.
-- **If you're curious about procedural generation**, this is a good example
-  of a world built from small, deterministic, seeded pieces that tile
-  together seamlessly and can be generated indefinitely without ever needing
-  to be authored by hand.
-- **If you like games that reward exploration and calculated risk**, the
-  "coins never come back" rule and the tension of choosing when to detonate
-  a bomb create a steady stream of small, meaningful decisions rather than
-  pure reflex-testing.
-- **If you just want a quick, replayable arcade diversion** that runs
-  straight in a web browser with no install, this fits a short coffee-break
-  session as well as a longer, score-chasing marathon.
+- Fans of classic arcade maze-chase games looking for a fresh geometric twist
+  and modern tactical depth.
+- Players who enjoy risk-reward decision-making, permanent world changes, and
+  "just one more run" high-score chasing.
+- Anyone curious about deterministic procedural generation or looking for a
+  quick, replayable browser session.
 
-It's aimed at casual and arcade-game enthusiasts alike, players who liked the
-genre's classic feel but want something visually and mechanically distinct,
-and anyone who enjoys tinkering with "just one more run" style scoring and
-high-score chasing.
+## Playing a game
+
+Move along the six hex axes with `Q`/`W`, `E`, `A`, `D`, `Z`, `X`/`C` (or the
+arrow keys, or swipes on touch screens). Press `Space` to deploy your selected
+explosive, `Tab` or `1`–`3` to switch devices, `V` to cycle between Perspective,
+Orthographic, and First-Person cameras (in first person, use `←`/`→` to turn,
+`↑` to advance, and `↓` to turn around), and `P` or `Esc` to pause.
+
+Camera mode, tomb layout, view sliders, touch-control side, and daily or seeded
+runs are all configurable in Settings and synced to the page URL, so any
+favorite setup can be bookmarked or shared directly. Tomb Crawler runs natively
+in the browser with no install required.
