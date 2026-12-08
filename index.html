@@ -4,6 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Tomb Crawler</title>
+  <script>
+    (() => {
+      try {
+        const choice = localStorage.getItem('cognotik:theme') || 'auto';
+        const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+        const lightSet = new Set(['newGame', 'questLog', 'powerUp', 'rainbowRoad']);
+        const resolved = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+        const root = document.documentElement;
+        root.setAttribute('data-theme', resolved);
+        root.dataset.themeChoice = choice;
+        root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'mainMenu');
+        document.documentElement.dataset.themeScheme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%98%A5%3C/text%3E%3C/svg%3E">
   <script type="importmap">
@@ -131,6 +149,10 @@
           <option value="left">Left side</option>
         </select>
       </label>
+
+      <h3>Theme</h3>
+      <div id="theme-picker" class="theme-picker" role="radiogroup" aria-label="Color theme"></div>
+
       <button data-action="settings-reset-view">Reset view</button>
       <button data-action="settings-back">Back</button>
     </div>

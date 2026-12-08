@@ -8,7 +8,7 @@ function lerpAngle(a, b, k) {
 }
 
 export class Renderer {
-  constructor(host) {
+  constructor(host, palette) {
     const gl = (this.gl = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }));
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.VIEW.maxPixelRatio));
     gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -17,7 +17,7 @@ export class Renderer {
     host.appendChild(gl.domElement);
 
     const scene = (this.scene = new THREE.Scene());
-    const bg = new THREE.Color(0x140b05);
+    const bg = new THREE.Color();
     scene.background = bg;
     scene.fog = new THREE.Fog(bg, CONFIG.VIEW.fogNear, CONFIG.VIEW.fogFar);
 
@@ -33,17 +33,21 @@ export class Renderer {
     this.fpYaw = 0;
     this._fpSnap = true;
 
-    scene.add(new THREE.HemisphereLight(0xffd9a0, 0x1a0e06, 0.55));
-    const moon = new THREE.DirectionalLight(0x8a96b8, 0.35);
-    moon.position.set(-5, 10, 3);
-    scene.add(moon);
+    this.hemiLight = new THREE.HemisphereLight(0, 0, 0.55);
+    scene.add(this.hemiLight);
+    this.moonLight = new THREE.DirectionalLight(0, 0.35);
+    this.moonLight.position.set(-5, 10, 3);
+    scene.add(this.moonLight);
 
-    this.torch = new THREE.PointLight(0xffa850, 16, 20, 1);
+    this.torch = new THREE.PointLight(0, 16, 20, 1);
     scene.add(this.torch);
-    this.flashLight = new THREE.PointLight(0xffc070, 0, 16, 1.2);
+    this.flashLight = new THREE.PointLight(0, 0, 16, 1.2);
     scene.add(this.flashLight);
-    this.fireLight = new THREE.PointLight(0xff6a20, 0, 10, 1.2);
+    this.fireLight = new THREE.PointLight(0, 0, 10, 1.2);
     scene.add(this.fireLight);
+
+    this.defaultFlashColor = 0;
+    this.torchBaseIntensity = 16;
 
     this.target = new THREE.Vector3();
     this.shakeAmt = 0;
@@ -51,9 +55,38 @@ export class Renderer {
     this.aspect = 1;
     this._v = new THREE.Vector3();
 
+    if (palette) this.applyTheme(palette);
+
     window.addEventListener('resize', () => this.resize());
     this.resize();
     this._applyFog();
+  }
+
+  applyTheme(palette) {
+    const bgHex = palette.hex('canvas');
+    this.scene.background.setHex(bgHex);
+    this.scene.fog.color.setHex(bgHex);
+
+    if (palette.isLight) {
+      this.hemiLight.color.setHex(palette.hex('canvas', 0.04, 0.4));
+      this.hemiLight.groundColor.setHex(palette.hex('wall', -0.08, 0.7));
+      this.hemiLight.intensity = 1.25;
+      this.moonLight.color.setHex(palette.hex('surface1', 0.08, 0.3));
+      this.moonLight.intensity = 0.75;
+      this.torchBaseIntensity = 8;
+    } else {
+      this.hemiLight.color.setHex(palette.hex('torch', 0.06, 0.6));
+      this.hemiLight.groundColor.setHex(palette.hex('canvas', 0.03, 0.8));
+      this.hemiLight.intensity = 0.58;
+      this.moonLight.color.setHex(palette.hex('accent', -0.08, 0.55));
+      this.moonLight.intensity = 0.38;
+      this.torchBaseIntensity = 16;
+    }
+
+    this.torch.color.setHex(palette.hex('torch', 0.02, 0.9));
+    this.defaultFlashColor = palette.hex('torch', 0.08, 0.85);
+    this.flashLight.color.setHex(this.defaultFlashColor);
+    this.fireLight.color.setHex(palette.hex('fire'));
   }
 
   // 'persp' | 'ortho' | 'fps'
@@ -144,12 +177,12 @@ export class Renderer {
 
   setTorch(x, z, t) {
     this.torch.position.set(x, 2.6, z);
-    this.torch.intensity = 16 * (0.92 + 0.05 * Math.sin(t * 13) + 0.03 * Math.sin(t * 29));
+    this.torch.intensity = this.torchBaseIntensity * (0.92 + 0.05 * Math.sin(t * 13) + 0.03 * Math.sin(t * 29));
   }
 
   addShake(a) { this.shakeAmt = Math.min(1.2, this.shakeAmt + a); }
 
-  flash(x, z, color = 0xffb060) {
+  flash(x, z, color = this.defaultFlashColor) {
     this.flashLight.position.set(x, 2, z);
     this.flashLight.color.set(color);
     this.flashT = 1;

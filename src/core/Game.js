@@ -20,6 +20,9 @@ import { Hud } from '../ui/Hud.js';
 import { Screens } from '../ui/Screens.js';
 import { AudioFx } from '../audio/Audio.js';
 import { distance, toWorld, dirVector, dirAngle, key } from '../hex/Hex.js';
+import { themes, defaultTheme } from '../../themes.js';
+import { createThemeSync } from '../color/themeSync.js';
+import { buildPalette } from '../color/palette.js';
 
 const LS_KEY = 'tombCrawler.v1';
 const PICKUP_LABEL = {
@@ -47,14 +50,23 @@ export class Game {
       this.store.settings || {},
     );
 
-    this.renderer = new Renderer(document.getElementById('canvas-host'));
-    this.assets = new Assets();
+    const initialTheme = document.documentElement.getAttribute('data-theme') || defaultTheme;
+    this.palette = buildPalette(initialTheme);
+
+    this.renderer = new Renderer(document.getElementById('canvas-host'), this.palette);
+    this.assets = new Assets(this.palette);
     this.particles = new Particles(this.renderer.scene);
     this.views = new EntityViews(this.renderer.scene, this.assets);
     this.audio = new AudioFx();
     this.hud = new Hud(this);
     this.screens = new Screens(this);
     this.input = new Input(this, this.renderer.gl.domElement);
+
+    this.themeSync = createThemeSync({
+      gameId: 'tomb-crawler',
+      themes,
+      onApply: (themeId, meta) => this.applyTheme(themeId, meta),
+    });
 
     this.chunkViews = new Map();
     this.clock = 0;
@@ -75,6 +87,17 @@ export class Game {
   }
 
   get firstPerson() { return this.settings.camera === 'fps'; }
+
+  selectTheme(id) {
+    if (this.themeSync) this.themeSync.select(id);
+  }
+
+  applyTheme(themeId, meta) {
+    this.palette = buildPalette(themeId);
+    this.renderer.applyTheme(this.palette);
+    this.assets.applyTheme(this.palette);
+    if (this.screens) this.screens.updateThemeSelection(meta ? meta.choice : themeId);
+  }
 
   // ---------- persistence ----------
   _load() {
@@ -369,7 +392,7 @@ export class Game {
       A.coin(c.mult, c.pile);
       const [x, z] = toWorld(c.q, c.r);
       if (c.pile || c.mult > 1) this.hud.floater('+' + c.value, x, z, c.mult >= 3 ? 'x3' : c.mult >= 2 ? 'x2' : 'gold');
-      this.particles.burst(x, 0.5, z, 0xffd060, c.pile ? 14 : 4, 1.5);
+      this.particles.burst(x, 0.5, z, this.palette.hex('coin'), c.pile ? 14 : 4, 1.5);
     });
     E.on('pickup', (p) => {
       A.pickup();
@@ -386,25 +409,27 @@ export class Game {
       if (ev.walls) A.crumble();
       this.renderer.flash(x, z);
       this.renderer.addShake(0.6);
+      const blastHex = this.palette.hex('warning');
       for (const [q, r] of ev.cells) {
         const [cx, cz] = toWorld(q, r);
-        this.particles.burst(cx, 0.4, cz, 0xff9a3a, 5, 3);
+        this.particles.burst(cx, 0.4, cz, blastHex, 5, 3);
       }
-      this.particles.burst(x, 0.6, z, 0xfff0c0, 30, 5);
+      this.particles.burst(x, 0.6, z, this.palette.hex('torch', 0.12), 30, 5);
     });
     E.on('fireStarted', (ev) => {
       const [x, z] = toWorld(ev.q, ev.r);
       A.fire();
-      this.renderer.flash(x, z, 0xff6a20);
+      const fireHex = this.palette.hex('fire');
+      this.renderer.flash(x, z, fireHex);
       this.renderer.addShake(0.2);
-      this.particles.burst(x, 0.5, z, 0xff5a10, 25, 3);
+      this.particles.burst(x, 0.5, z, fireHex, 25, 3);
     });
     E.on('enemyKilled', ({ enemy, points }) => {
       A.kill();
       const [fq, fr] = enemy.floatPos();
       const [x, z] = toWorld(fq, fr);
       this.hud.floater('+' + points, x, z, 'kill');
-      this.particles.burst(x, 0.5, z, 0xc08040, 16, 2.5);
+      this.particles.burst(x, 0.5, z, this.palette.hex('enemy'), 16, 2.5);
     });
     E.on('playerHit', () => { A.hurt(); this.hud.hurt(); this.renderer.addShake(0.5); });
     E.on('cobraHiss', ({ enemy }) => { if (this._near(enemy)) A.hiss(); });

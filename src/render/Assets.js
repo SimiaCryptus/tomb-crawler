@@ -4,12 +4,23 @@ import { PICKUP } from '../world/Chunk.js';
 
 const R = CONFIG.HEX_SIZE;
 
-function makeCanvas(w, h, draw) {
+function makeSeededRand(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function makeCanvas(w, h) {
   const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
+  c.width = w;
+  c.height = h;
   return c;
 }
+
 function toTexture(canvas, repeatX = 1) {
   const t = new THREE.CanvasTexture(canvas);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -18,82 +29,143 @@ function toTexture(canvas, repeatX = 1) {
   t.anisotropy = 4;
   return t;
 }
-function speckle(g, w, h, n, colors, rMin, rMax) {
+
+function speckle(g, w, h, n, colors, rMin, rMax, rand) {
   for (let i = 0; i < n; i++) {
-    g.fillStyle = colors[(Math.random() * colors.length) | 0];
-    g.globalAlpha = 0.15 + Math.random() * 0.35;
+    g.fillStyle = colors[(rand() * colors.length) | 0];
+    g.globalAlpha = 0.15 + rand() * 0.35;
     g.beginPath();
-    g.arc(Math.random() * w, Math.random() * h, rMin + Math.random() * (rMax - rMin), 0, Math.PI * 2);
+    g.arc(rand() * w, rand() * h, rMin + rand() * (rMax - rMin), 0, Math.PI * 2);
     g.fill();
   }
   g.globalAlpha = 1;
 }
-function drawWall(g, w, h) {
-  g.fillStyle = '#8b6a42';
+
+function drawWall(g, w, h, palette) {
+  const rand = makeSeededRand(101);
+  g.fillStyle = palette.css('wall');
   g.fillRect(0, 0, w, h);
-  speckle(g, w, h, 400, ['#6e5231', '#a4804f', '#5a4228'], 0.5, 2);
-  g.strokeStyle = 'rgba(40,25,10,0.6)';
+  speckle(
+    g, w, h, 400,
+    [
+      palette.tweakCss('wall', -0.09, 0.9),
+      palette.tweakCss('wall', 0.08, 1.05),
+      palette.tweakCss('wall', -0.15, 0.8),
+    ],
+    0.5, 2, rand,
+  );
+  g.strokeStyle = palette.tweakCss('canvas', -0.05, 0.8, 0, 0.6);
   g.lineWidth = 2;
   const rows = 6, rh = h / rows;
   for (let r = 0; r < rows; r++) {
     const y = r * rh;
     g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
     const off = (r % 2) * 16;
-    for (let x = off; x < w; x += 32) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rh); g.stroke(); }
+    for (let x = off; x < w; x += 32) {
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rh); g.stroke();
+    }
   }
-  g.fillStyle = 'rgba(40,25,10,0.45)';
+  g.fillStyle = palette.tweakCss('canvas', -0.05, 0.8, 0, 0.45);
   for (let k = 0; k < 3; k++) {
-    const x = 10 + Math.random() * (w - 30), y = rh * (1 + ((Math.random() * (rows - 2)) | 0)) + 4;
+    const x = 10 + rand() * (w - 30);
+    const y = rh * (1 + ((rand() * (rows - 2)) | 0)) + 4;
     g.fillRect(x, y, 4, rh - 8);
     g.beginPath(); g.arc(x + 12, y + rh / 2 - 4, 4, 0, Math.PI * 2); g.fill();
   }
 }
 
+function drawFloor(g, w, h, palette) {
+  const rand = makeSeededRand(202);
+  g.fillStyle = palette.css('floor');
+  g.fillRect(0, 0, w, h);
+  speckle(
+    g, w, h, 500,
+    [
+      palette.tweakCss('floor', -0.10, 0.9),
+      palette.tweakCss('floor', 0.08, 1.0),
+      palette.tweakCss('floor', -0.05, 0.95),
+      palette.tweakCss('floor', 0.12, 0.9),
+    ],
+    0.5, 2.5, rand,
+  );
+  g.strokeStyle = palette.tweakCss('wall', -0.14, 0.9, 0, 0.35);
+  g.lineWidth = 2;
+  g.beginPath();
+  for (let k = 0; k < 3; k++) {
+    const y = 20 + k * 40 + rand() * 10;
+    g.moveTo(0, y); g.lineTo(w, y + rand() * 6 - 3);
+  }
+  g.stroke();
+}
+
+function drawCracked(g, w, h, palette) {
+  const rand = makeSeededRand(303);
+  drawWall(g, w, h, palette);
+  g.strokeStyle = palette.tweakCss('canvas', -0.08, 0.6);
+  g.lineWidth = 2.5;
+  for (let b = 0; b < 5; b++) {
+    let x = w / 2, y = h / 2;
+    g.beginPath(); g.moveTo(x, y);
+    const a0 = rand() * Math.PI * 2;
+    for (let s = 0; s < 7; s++) {
+      const a = a0 + (rand() - 0.5) * 1.2;
+      x += Math.cos(a) * 10; y += Math.sin(a) * 10;
+      g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+}
+
+function drawFlame(g, w, h, palette) {
+  g.clearRect(0, 0, w, h);
+  const grd = g.createRadialGradient(w / 2, h * 0.75, 2, w / 2, h * 0.6, h * 0.55);
+  grd.addColorStop(0, palette.tweakCss('torch', 0.14, 0.6, 0, 1));
+  grd.addColorStop(0.25, palette.tweakCss('warning', 0.04, 1.1, 0, 0.9));
+  grd.addColorStop(0.6, palette.tweakCss('fire', -0.08, 1.15, 0, 0.45));
+  grd.addColorStop(1, palette.tweakCss('fire', -0.2, 0.5, 0, 0));
+  g.fillStyle = grd;
+  g.fillRect(0, 0, w, h);
+}
+
+function drawLabel(g, w, h, text, colorCss, strokeCss) {
+  g.clearRect(0, 0, w, h);
+  g.font = 'bold 46px sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineWidth = 6;
+  g.strokeStyle = strokeCss;
+  g.strokeText(text, w / 2, h / 2);
+  g.fillStyle = colorCss;
+  g.fillText(text, w / 2, h / 2);
+}
+
 export class Assets {
-  constructor() {
+  constructor(palette) {
     this._geos = new Map();
     this._mats = new Map();
+    this._labels = new Map();
     this.timeUniform = { value: 0 };
+    this.palette = palette;
 
-    const floorTex = toTexture(makeCanvas(128, 128, (g, w, h) => {
-      g.fillStyle = '#b99463';
-      g.fillRect(0, 0, w, h);
-      speckle(g, w, h, 500, ['#8f6d43', '#d2b07a', '#a07c4c', '#e0c28e'], 0.5, 2.5);
-      g.strokeStyle = 'rgba(70,45,20,0.35)';
-      g.lineWidth = 2;
-      g.beginPath();
-      for (let k = 0; k < 3; k++) {
-        const y = 20 + k * 40 + Math.random() * 10;
-        g.moveTo(0, y); g.lineTo(w, y + Math.random() * 6 - 3);
-      }
-      g.stroke();
-    }));
-    const wallTex = toTexture(makeCanvas(128, 128, drawWall), 3);
-    const crackTex = toTexture(makeCanvas(128, 128, (g, w, h) => {
-      drawWall(g, w, h);
-      g.strokeStyle = '#1a0d04';
-      g.lineWidth = 2.5;
-      for (let b = 0; b < 5; b++) {
-        let x = w / 2, y = h / 2;
-        g.beginPath(); g.moveTo(x, y);
-        const a0 = Math.random() * Math.PI * 2;
-        for (let s = 0; s < 7; s++) {
-          const a = a0 + (Math.random() - 0.5) * 1.2;
-          x += Math.cos(a) * 10; y += Math.sin(a) * 10;
-          g.lineTo(x, y);
-        }
-        g.stroke();
-      }
-    }), 3);
+    this._floorCanvas = makeCanvas(128, 128);
+    this._wallCanvas = makeCanvas(128, 128);
+    this._crackCanvas = makeCanvas(128, 128);
+    this._flameCanvas = makeCanvas(64, 128);
 
-    this.floorMat = new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.95, metalness: 0 });
-    this.wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.9, metalness: 0 });
+    this.floorTex = toTexture(this._floorCanvas);
+    this.wallTex = toTexture(this._wallCanvas, 3);
+    this.crackTex = toTexture(this._crackCanvas, 3);
+    this.flameTex = new THREE.CanvasTexture(this._flameCanvas);
+    this.flameTex.colorSpace = THREE.SRGBColorSpace;
+
+    this.floorMat = new THREE.MeshStandardMaterial({ map: this.floorTex, roughness: 0.95, metalness: 0 });
+    this.wallMat = new THREE.MeshStandardMaterial({ map: this.wallTex, roughness: 0.9, metalness: 0 });
     this.crackedMat = new THREE.MeshStandardMaterial({
-      map: crackTex, roughness: 0.85, color: 0xffe6c0, emissive: 0x331a08, emissiveIntensity: 0.6,
+      map: this.crackTex, roughness: 0.85, emissiveIntensity: 0.6,
     });
 
     this.coinMat = new THREE.MeshStandardMaterial({
-      color: 0xffc83d, metalness: 0.35, roughness: 0.35, emissive: 0x6a4300, emissiveIntensity: 0.7,
+      metalness: 0.35, roughness: 0.35, emissiveIntensity: 0.7,
     });
     const tu = this.timeUniform;
     this.coinMat.onBeforeCompile = (shader) => {
@@ -116,21 +188,91 @@ export class Assets {
     this.coinGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.06, 16).rotateX(Math.PI / 2);
     this.pileGeo = new THREE.CylinderGeometry(0.18, 0.46, 0.34, 10).translate(0, -0.28, 0);
 
-    const flameTex = new THREE.CanvasTexture(makeCanvas(64, 128, (g, w, h) => {
-      const grd = g.createRadialGradient(w / 2, h * 0.75, 2, w / 2, h * 0.6, h * 0.55);
-      grd.addColorStop(0, 'rgba(255,245,190,1)');
-      grd.addColorStop(0.25, 'rgba(255,170,50,0.9)');
-      grd.addColorStop(0.6, 'rgba(210,50,0,0.45)');
-      grd.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = grd;
-      g.fillRect(0, 0, w, h);
-    }));
-    flameTex.colorSpace = THREE.SRGBColorSpace;
     this.fireMat = new THREE.MeshBasicMaterial({
-      map: flameTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+      map: this.flameTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
     });
-    this.houndEyeMat = this._std('houndEye', { color: 0xffb030, emissive: 0xff9020, emissiveIntensity: 1.5 });
-    this.houndHuntMat = this._std('houndHunt', { color: 0xff2010, emissive: 0xff1000, emissiveIntensity: 3 });
+    this.houndEyeMat = this._std('houndEye', { emissiveIntensity: 1.5 });
+    this.houndHuntMat = this._std('houndHunt', { emissiveIntensity: 3 });
+
+    if (palette) this.applyTheme(palette);
+  }
+
+  _pickupColorHex(type) {
+    const p = this.palette;
+    switch (type) {
+      case PICKUP.BOMB: return p.hex('warning');
+      case PICKUP.INCENDIARY: return p.hex('fire');
+      case PICKUP.SHAPED: return p.hex('success');
+      case PICKUP.MULT2: return p.hex('mult2');
+      case PICKUP.MULT3: return p.hex('mult3');
+      case PICKUP.ANKH: return p.hex('coin');
+      default: return p.hex('brand');
+    }
+  }
+
+  _applyMatColor(name, colorHex, emissiveHex = null) {
+    const m = this._mats.get(name);
+    if (!m) return;
+    if (colorHex != null && m.color) m.color.setHex(colorHex);
+    if (emissiveHex != null && m.emissive) m.emissive.setHex(emissiveHex);
+  }
+
+  applyTheme(palette) {
+    this.palette = palette;
+
+    drawFloor(this._floorCanvas.getContext('2d'), 128, 128, palette);
+    this.floorTex.needsUpdate = true;
+    drawWall(this._wallCanvas.getContext('2d'), 128, 128, palette);
+    this.wallTex.needsUpdate = true;
+    drawCracked(this._crackCanvas.getContext('2d'), 128, 128, palette);
+    this.crackTex.needsUpdate = true;
+    drawFlame(this._flameCanvas.getContext('2d'), 64, 128, palette);
+    this.flameTex.needsUpdate = true;
+
+    this.crackedMat.color.setHex(palette.hex('text', 0, 0.3));
+    this.crackedMat.emissive.setHex(palette.hex('wall', -0.28, 0.9));
+
+    this.coinMat.color.setHex(palette.hex('coin'));
+    this.coinMat.emissive.setHex(palette.hex('coin', -0.35, 0.9));
+
+    // Update all cached dynamic materials if already instantiated.
+    this._applyMatColor('houndEye', palette.hex('warning'), palette.hex('warning', -0.06));
+    this._applyMatColor('houndHunt', palette.hex('danger'), palette.hex('danger', -0.08));
+    this._applyMatColor('spark', palette.hex('torch', 0.1));
+    this._applyMatColor('cloth', palette.hex('player'));
+    this._applyMatColor('skin', palette.hex('player', 0.06, 0.75));
+    this._applyMatColor('leather', palette.hex('wall', -0.14, 1.0));
+    this._applyMatColor('lantern', palette.hex('torch', 0.06), palette.hex('torch'));
+    this._applyMatColor('bronze', palette.hex('warning', -0.14, 0.9), palette.hex('canvas', 0.06));
+    this._applyMatColor('beetleDark', palette.hex('surface1', -0.04, 0.8));
+    this._applyMatColor('stone', palette.hex('textMuted', -0.15, 0.4));
+    this._applyMatColor('sentEye', palette.hex('pickup'), palette.hex('pickup', -0.05));
+    this._applyMatColor('cobraScale', palette.hex('enemy', -0.16, 1.0));
+    this._applyMatColor('cobraBelly', palette.hex('coin', 0.02, 0.7));
+    this._applyMatColor('cobraEye', palette.hex('danger'), palette.hex('danger', -0.05));
+    this._applyMatColor('houndDark', palette.hex('canvas', 0.04, 0.5));
+    this._applyMatColor('gold', palette.hex('coin', -0.05, 1.0), palette.hex('coin', -0.4));
+    this._applyMatColor('locust', palette.hex('warning', -0.25, 0.75), palette.hex('canvas', 0.04));
+    this._applyMatColor('bombBlack', palette.hex('canvas', 0.02, 0.25));
+    this._applyMatColor('fuse', palette.hex('wall', -0.04));
+    this._applyMatColor('incRed', palette.hex('danger', -0.16, 1.05), palette.hex('danger', -0.45));
+    this._applyMatColor('incCap', palette.hex('surface2', 0, 0.25));
+    this._applyMatColor('shapedOlive', palette.hex('success', -0.28, 0.75));
+    this._applyMatColor('arrow', palette.hex('mult2'));
+    this._applyMatColor('ankhGold', palette.hex('coin'), palette.hex('coin', -0.35));
+
+    for (const type of [PICKUP.BOMB, PICKUP.INCENDIARY, PICKUP.SHAPED, PICKUP.MULT2, PICKUP.MULT3, PICKUP.ANKH]) {
+      const hex = this._pickupColorHex(type);
+      this._applyMatColor('glow' + type, hex);
+      this._applyMatColor('mult' + type, hex, hex);
+    }
+
+    for (const [text, entry] of this._labels.entries()) {
+      const fillCss = text === '×2' ? palette.css('mult2') : palette.css('mult3');
+      const strokeCss = palette.css('canvas');
+      drawLabel(entry.canvas.getContext('2d'), 128, 64, text, fillCss, strokeCss);
+      entry.tex.needsUpdate = true;
+    }
   }
 
   update(t) { this.timeUniform.value = t; }
@@ -155,21 +297,15 @@ export class Assets {
     m.position.set(x, y, z);
     return m;
   }
-  _label(text, color) {
+  _label(text, tokenName) {
     const name = 'label' + text;
     let m = this._mats.get(name);
     if (!m) {
-      const tex = new THREE.CanvasTexture(makeCanvas(128, 64, (g, w, h) => {
-        g.font = 'bold 46px sans-serif';
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.lineWidth = 6;
-        g.strokeStyle = '#1a0d04';
-        g.strokeText(text, w / 2, h / 2);
-        g.fillStyle = color;
-        g.fillText(text, w / 2, h / 2);
-      }));
+      const canvas = makeCanvas(128, 64);
+      drawLabel(canvas.getContext('2d'), 128, 64, text, this.palette.css(tokenName), this.palette.css('canvas'));
+      const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
+      this._labels.set(text, { canvas, tex });
       m = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
       this._mats.set(name, m);
     }
@@ -179,17 +315,18 @@ export class Assets {
   }
 
   _spark() {
-    const mat = this._basic('spark', { color: 0xffee88 });
+    const mat = this._basic('spark', { color: this.palette.hex('torch', 0.1) });
     return this._mesh(this._geo('spark', () => new THREE.SphereGeometry(0.06, 8, 6)), mat);
   }
 
   // ---------- player ----------
   makePlayer() {
+    const p = this.palette;
     const g = new THREE.Group();
-    const cloth = this._std('cloth', { color: 0xc8a46a, roughness: 0.8 });
-    const skin = this._std('skin', { color: 0xe2b48c, roughness: 0.7 });
-    const leather = this._std('leather', { color: 0x6b4423, roughness: 0.8 });
-    const glow = this._std('lantern', { color: 0xffd27a, emissive: 0xffa640, emissiveIntensity: 2.4 });
+    const cloth = this._std('cloth', { color: p.hex('player'), roughness: 0.8 });
+    const skin = this._std('skin', { color: p.hex('player', 0.06, 0.75), roughness: 0.7 });
+    const leather = this._std('leather', { color: p.hex('wall', -0.14, 1.0), roughness: 0.8 });
+    const glow = this._std('lantern', { color: p.hex('torch', 0.06), emissive: p.hex('torch'), emissiveIntensity: 2.4 });
     g.add(this._mesh(this._geo('pBody', () => new THREE.CylinderGeometry(0.2, 0.3, 0.62, 10)), cloth, 0, 0.31, 0));
     g.add(this._mesh(this._geo('pHead', () => new THREE.SphereGeometry(0.17, 14, 10)), skin, 0, 0.76, 0));
     g.add(this._mesh(this._geo('pBrim', () => new THREE.CylinderGeometry(0.32, 0.32, 0.03, 18)), leather, 0, 0.88, 0));
@@ -201,11 +338,12 @@ export class Assets {
 
   // ---------- enemies ----------
   makeEnemy(type, small = false) {
+    const p = this.palette;
     const g = new THREE.Group();
     switch (type) {
       case 'scarab': {
-        const bronze = this._std('bronze', { color: 0xa9702c, metalness: 0.6, roughness: 0.35, emissive: 0x2a1405 });
-        const dark = this._std('beetleDark', { color: 0x3a2410, roughness: 0.6 });
+        const bronze = this._std('bronze', { color: p.hex('warning', -0.14, 0.9), metalness: 0.6, roughness: 0.35, emissive: p.hex('canvas', 0.06) });
+        const dark = this._std('beetleDark', { color: p.hex('surface1', -0.04, 0.8), roughness: 0.6 });
         const body = this._mesh(this._geo('scBody', () => new THREE.SphereGeometry(0.28, 14, 10)), bronze, 0, 0.2, 0);
         body.scale.set(1.25, 0.55, 0.95);
         g.add(body);
@@ -215,8 +353,8 @@ export class Assets {
         break;
       }
       case 'sentinel': {
-        const stone = this._std('stone', { color: 0x8e877a, roughness: 0.95 });
-        const eye = this._std('sentEye', { color: 0x60e0ff, emissive: 0x30c0ff, emissiveIntensity: 2.5 });
+        const stone = this._std('stone', { color: p.hex('textMuted', -0.15, 0.4), roughness: 0.95 });
+        const eye = this._std('sentEye', { color: p.hex('pickup'), emissive: p.hex('pickup', -0.05), emissiveIntensity: 2.5 });
         g.add(this._mesh(this._geo('stPlinth', () => new THREE.BoxGeometry(0.7, 0.22, 0.7)), stone, 0, 0.11, 0));
         g.add(this._mesh(this._geo('stBody', () => new THREE.CylinderGeometry(0.18, 0.26, 0.62, 8)), stone, 0, 0.53, 0));
         g.add(this._mesh(this._geo('stHead', () => new THREE.BoxGeometry(0.32, 0.3, 0.3)), stone, 0, 1.0, 0));
@@ -226,9 +364,9 @@ export class Assets {
         break;
       }
       case 'cobra': {
-        const scales = this._std('cobraScale', { color: 0x4c8a3c, roughness: 0.5 });
-        const belly = this._std('cobraBelly', { color: 0xd9c27a, roughness: 0.6 });
-        const eye = this._std('cobraEye', { color: 0xff3020, emissive: 0xff2010, emissiveIntensity: 2.5 });
+        const scales = this._std('cobraScale', { color: p.hex('enemy', -0.16, 1.0), roughness: 0.5 });
+        const belly = this._std('cobraBelly', { color: p.hex('coin', 0.02, 0.7), roughness: 0.6 });
+        const eye = this._std('cobraEye', { color: p.hex('danger'), emissive: p.hex('danger', -0.05), emissiveIntensity: 2.5 });
         const coil = this._mesh(this._geo('cbCoil', () => new THREE.TorusGeometry(0.22, 0.08, 8, 18)), scales, 0, 0.09, 0);
         coil.rotation.x = Math.PI / 2;
         g.add(coil);
@@ -251,8 +389,8 @@ export class Assets {
         break;
       }
       case 'hound': {
-        const dark = this._std('houndDark', { color: 0x1d1b24, roughness: 0.6 });
-        const gold = this._std('gold', { color: 0xd6a63a, metalness: 0.6, roughness: 0.3, emissive: 0x3a2500 });
+        const dark = this._std('houndDark', { color: p.hex('canvas', 0.04, 0.5), roughness: 0.6 });
+        const gold = this._std('gold', { color: p.hex('coin', -0.05, 1.0), metalness: 0.6, roughness: 0.3, emissive: p.hex('coin', -0.4) });
         g.add(this._mesh(this._geo('hdBody', () => new THREE.BoxGeometry(0.56, 0.26, 0.26)), dark, 0, 0.45, 0));
         const legGeo = this._geo('hdLeg', () => new THREE.BoxGeometry(0.07, 0.34, 0.07));
         for (const [x, z] of [[0.2, 0.09], [0.2, -0.09], [-0.2, 0.09], [-0.2, -0.09]]) g.add(this._mesh(legGeo, dark, x, 0.17, z));
@@ -272,14 +410,14 @@ export class Assets {
         break;
       }
       case 'swarm': {
-        const loc = this._std('locust', { color: 0x6a6230, roughness: 0.6, emissive: 0x151300 });
+        const loc = this._std('locust', { color: p.hex('warning', -0.25, 0.75), roughness: 0.6, emissive: p.hex('canvas', 0.04) });
         const pg = this._geo('swPart', () => new THREE.SphereGeometry(0.06, 6, 4));
         const parts = [];
         for (let i = 0; i < 14; i++) {
           const m = this._mesh(pg, loc);
-          const p = { m, bx: (Math.random() - 0.5) * 0.6, by: 0.2 + Math.random() * 0.45, bz: (Math.random() - 0.5) * 0.6, ph: Math.random() * 10 };
+          const pt = { m, bx: (Math.random() - 0.5) * 0.6, by: 0.2 + Math.random() * 0.45, bz: (Math.random() - 0.5) * 0.6, ph: Math.random() * 10 };
           m.scale.set(1.4, 0.7, 0.7);
-          parts.push(p);
+          parts.push(pt);
           g.add(m);
         }
         g.userData.parts = parts;
@@ -292,8 +430,9 @@ export class Assets {
 
   // ---------- devices ----------
   _bombBody(parent, s = 1) {
-    const black = this._std('bombBlack', { color: 0x1a1a1a, metalness: 0.5, roughness: 0.4 });
-    const fuse = this._std('fuse', { color: 0x8b6a3a, roughness: 0.9 });
+    const p = this.palette;
+    const black = this._std('bombBlack', { color: p.hex('canvas', 0.02, 0.25), metalness: 0.5, roughness: 0.4 });
+    const fuse = this._std('fuse', { color: p.hex('wall', -0.04), roughness: 0.9 });
     parent.add(this._mesh(this._geo('bombBody', () => new THREE.SphereGeometry(0.26, 16, 12)), black, 0, 0.27 * s, 0));
     parent.add(this._mesh(this._geo('bombFuse', () => new THREE.CylinderGeometry(0.03, 0.03, 0.14, 6)), fuse, 0, 0.56 * s, 0));
     const spark = this._spark();
@@ -303,21 +442,22 @@ export class Assets {
   }
 
   makeDevice(type) {
+    const p = this.palette;
     const g = new THREE.Group();
     let spark;
     if (type === 'bomb') {
       spark = this._bombBody(g);
     } else if (type === 'incendiary') {
-      const red = this._std('incRed', { color: 0xb3261a, roughness: 0.5, emissive: 0x300400 });
-      const cap = this._std('incCap', { color: 0x333333, metalness: 0.6, roughness: 0.4 });
+      const red = this._std('incRed', { color: p.hex('danger', -0.16, 1.05), roughness: 0.5, emissive: p.hex('danger', -0.45) });
+      const cap = this._std('incCap', { color: p.hex('surface2', 0, 0.25), metalness: 0.6, roughness: 0.4 });
       g.add(this._mesh(this._geo('incBody', () => new THREE.CylinderGeometry(0.15, 0.15, 0.4, 12)), red, 0, 0.2, 0));
       g.add(this._mesh(this._geo('incCap', () => new THREE.CylinderGeometry(0.16, 0.16, 0.06, 12)), cap, 0, 0.42, 0));
       spark = this._spark();
       spark.position.y = 0.5;
       g.add(spark);
     } else {
-      const olive = this._std('shapedOlive', { color: 0x5c6632, roughness: 0.6, metalness: 0.3 });
-      const arrowMat = this._basic('arrow', { color: 0x7dff8a, transparent: true, opacity: 0.85, depthWrite: false });
+      const olive = this._std('shapedOlive', { color: p.hex('success', -0.28, 0.75), roughness: 0.6, metalness: 0.3 });
+      const arrowMat = this._basic('arrow', { color: p.hex('mult2'), transparent: true, opacity: 0.85, depthWrite: false });
       g.add(this._mesh(this._geo('shBase', () => new THREE.CylinderGeometry(0.3, 0.34, 0.2, 6)), olive, 0, 0.1, 0));
       g.add(this._mesh(this._geo('shCone', () => new THREE.ConeGeometry(0.2, 0.25, 6)), olive, 0, 0.32, 0));
       const arrow = this._mesh(this._geo('shArrow', () => {
@@ -337,17 +477,15 @@ export class Assets {
 
   // ---------- pickups ----------
   makePickup(type) {
+    const p = this.palette;
     const g = new THREE.Group();
     const inner = new THREE.Group();
     inner.position.y = 0.45;
     g.add(inner);
     g.userData.inner = inner;
-    const colors = {
-      [PICKUP.BOMB]: 0xff9a3c, [PICKUP.INCENDIARY]: 0xff4a1c, [PICKUP.SHAPED]: 0x9aff5a,
-      [PICKUP.MULT2]: 0x7dff8a, [PICKUP.MULT3]: 0xd78bff, [PICKUP.ANKH]: 0xffd24a,
-    };
+    const hex = this._pickupColorHex(type);
     const glow = this._basic('glow' + type, {
-      color: colors[type], transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: hex, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     g.add(this._mesh(this._geo('glowDisc', () => new THREE.CircleGeometry(0.55, 24).rotateX(-Math.PI / 2)), glow, 0, 0.02, 0));
 
@@ -364,16 +502,15 @@ export class Assets {
       }
       case PICKUP.MULT2:
       case PICKUP.MULT3: {
-        const c = colors[type];
-        const mat = this._std('mult' + type, { color: c, emissive: c, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.4 });
+        const mat = this._std('mult' + type, { color: hex, emissive: hex, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.4 });
         inner.add(this._mesh(this._geo('multRing', () => new THREE.TorusGeometry(0.24, 0.06, 8, 24)), mat));
-        const label = this._label(type === PICKUP.MULT2 ? '×2' : '×3', type === PICKUP.MULT2 ? '#7dff8a' : '#d78bff');
+        const label = this._label(type === PICKUP.MULT2 ? '×2' : '×3', type === PICKUP.MULT2 ? 'mult2' : 'mult3');
         label.position.y = 0.45;
         g.add(label);
         break;
       }
       case PICKUP.ANKH: {
-        const gold = this._std('ankhGold', { color: 0xffcf4a, metalness: 0.7, roughness: 0.25, emissive: 0x5a3a00 });
+        const gold = this._std('ankhGold', { color: p.hex('coin'), metalness: 0.7, roughness: 0.25, emissive: p.hex('coin', -0.35) });
         inner.add(this._mesh(this._geo('ankhLoop', () => new THREE.TorusGeometry(0.12, 0.045, 8, 16)), gold, 0, 0.18, 0));
         inner.add(this._mesh(this._geo('ankhStem', () => new THREE.BoxGeometry(0.08, 0.36, 0.08)), gold, 0, -0.1, 0));
         inner.add(this._mesh(this._geo('ankhBar', () => new THREE.BoxGeometry(0.34, 0.08, 0.08)), gold, 0, 0.03, 0));

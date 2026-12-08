@@ -1,4 +1,5 @@
 import { listGenerators } from '../world/gen/registry.js';
+import { themes } from '../../themes.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -51,6 +52,58 @@ export class Screens {
         this._label(name, v);
         game.applySettings({ [name]: v });
       });
+    }
+
+    this.themeChips = [];
+    this._buildThemePicker();
+  }
+
+  _buildThemePicker() {
+    const host = $('theme-picker');
+    if (!host) return;
+    host.textContent = '';
+
+    const makeChip = (id, label, dots) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'theme-chip';
+      btn.dataset.themeOption = id;
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+
+      const dotWrap = document.createElement('span');
+      dotWrap.className = 'theme-dots';
+      for (const col of dots) {
+        const dot = document.createElement('span');
+        dot.className = 'theme-dot';
+        dot.style.background = col;
+        dotWrap.appendChild(dot);
+      }
+
+      const txt = document.createElement('span');
+      txt.className = 'theme-label';
+      txt.textContent = label;
+
+      btn.append(dotWrap, txt);
+      btn.addEventListener('click', () => {
+        btn.blur();
+        this.game.selectTheme(id);
+      });
+      host.appendChild(btn);
+      this.themeChips.push(btn);
+    };
+
+    const darkDef = themes.find((t) => t.id === 'mainMenu') || themes[0];
+    const lightDef = themes.find((t) => t.id === 'newGame') || themes[0];
+    makeChip('auto', 'Auto', [darkDef.swatches.canvas, lightDef.swatches.canvas, darkDef.swatches.brand]);
+    for (const t of themes) {
+      makeChip(t.id, t.label, [t.swatches.canvas, t.swatches.brand, t.swatches.accent]);
+    }
+  }
+
+  updateThemeSelection(choice) {
+    for (const btn of this.themeChips) {
+      btn.setAttribute('aria-checked', btn.dataset.themeOption === choice ? 'true' : 'false');
     }
   }
 
