@@ -6,6 +6,15 @@
     "readme": "README.md",
     "video": "/videos/demo_tomb.mp4",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png",
+        "demo/series/01-hex-tomb-basics/screenshots/04-multiplier-active.png",
+        "demo/series/02-explosives-and-guardians/screenshots/05-guardian-eliminated.png",
+        "demo/series/03-cameras-layouts-controls/screenshots/02-first-person-camera.png",
+        "demo/series/03-cameras-layouts-controls/screenshots/04-catacombs-layout.png",
+        "demo/series/04-themes-and-endgame/screenshots/02-synthwave-caverns.png"
+    ],
+    "display": "catalog-display.js",
     "order": 11,
     "section": "games",
     "icon": "TC",
