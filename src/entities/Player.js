@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { neighbor, opposite } from '../hex/Hex.js';
+import { neighbor, opposite, dirCount } from '../hex/Hex.js';
 
 export class Player {
   constructor(q, r) {
@@ -65,7 +65,8 @@ export class Player {
       // Blocked ahead: if exactly one non-reverse exit exists, take it.
       const back = opposite(this.dir);
       let only = -1, n = 0;
-      for (let k = 0; k < 6; k++) {
+      const nDirs = dirCount();
+      for (let k = 0; k < nDirs; k++) {
         if (k === back || k === this.dir) continue;
         const [q, r] = neighbor(this.cq, this.cr, k);
         if (world.isWalkable(q, r)) { only = k; n++; }

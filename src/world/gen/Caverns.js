@@ -3,9 +3,9 @@
 // chunk are sampled from the same noise and caves roughly continue across borders.
 import { CONFIG } from '../../config.js';
 import { hash32 } from '../../core/Rng.js';
-import { DIRS } from '../../hex/Hex.js';
+import { DIRS, dirCount, isSquare } from '../../hex/Hex.js';
 import { CELL } from '../Chunk.js';
-import { S, N, NEIGH, colOf, rowOf, inChunk, localIndex, addPocket, openEdgePortals } from './Context.js';
+import { S, N, getNeigh, colOf, rowOf, inChunk, localIndex, addPocket, openEdgePortals } from './Context.js';
 
 export const CavernsGenerator = {
   id: 'caverns',
@@ -26,6 +26,11 @@ export const CavernsGenerator = {
       if (!reserved[i]) type[i] = noise(oq + colOf(i), or + rowOf(i)) ? CELL.FLOOR : CELL.WALL;
     }
 
+    const neigh = getNeigh();
+    const nDirs = dirCount();
+    const wallAt = isSquare() ? 3 : C.wallAt;
+    const floorAt = isSquare() ? 1 : C.floorAt;
+
     let cur = Uint8Array.from(type), next = new Uint8Array(N);
     for (let s = 0; s < C.steps; s++) {
       for (let i = 0; i < N; i++) {
@@ -37,7 +42,7 @@ export const CavernsGenerator = {
           const floor = inChunk(q, r) ? cur[localIndex(q, r)] === CELL.FLOOR : noise(oq + q, or + r);
           if (!floor) walls++;
         }
-        next[i] = walls >= C.wallAt ? CELL.WALL : walls <= C.floorAt ? CELL.FLOOR : cur[i];
+        next[i] = walls >= wallAt ? CELL.WALL : walls <= floorAt ? CELL.FLOOR : cur[i];
       }
       [cur, next] = [next, cur];
     }
@@ -45,8 +50,8 @@ export const CavernsGenerator = {
 
     // Pillars inside wide open areas; remaining open cells count as chambers.
     for (let i = 0; i < N; i++) {
-      if (type[i] !== CELL.FLOOR || reserved[i] || NEIGH[i].length < 6) continue;
-      if (!NEIGH[i].every((j) => type[j] === CELL.FLOOR)) continue;
+      if (type[i] !== CELL.FLOOR || reserved[i] || neigh[i].length < nDirs) continue;
+      if (!neigh[i].every((j) => type[j] === CELL.FLOOR)) continue;
       if (rng.chance(C.pillarChance)) type[i] = CELL.WALL;
       else ctx.chamberCells.push(i);
     }

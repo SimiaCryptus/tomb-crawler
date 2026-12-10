@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CONFIG } from '../config.js';
 import { PICKUP } from '../world/Chunk.js';
+import { SQRT3 } from '../hex/Hex.js';
 
 const R = CONFIG.HEX_SIZE;
 
@@ -181,9 +182,14 @@ export class Assets {
     };
     this.coinMat.customProgramCacheKey = () => 'spinning-coin';
 
-    this.floorGeo = new THREE.CylinderGeometry(R * 0.97, R * 0.97, 0.2, 6).translate(0, -0.1, 0);
+    this.hexFloorGeo = new THREE.CylinderGeometry(R * 0.97, R * 0.97, 0.2, 6).translate(0, -0.1, 0);
     // Unit-height wall; ChunkView scales it by the configurable wall height.
-    this.wallGeo = new THREE.CylinderGeometry(R * 0.95, R * 1.0, 1, 6).translate(0, 0.5, 0);
+    this.hexWallGeo = new THREE.CylinderGeometry(R * 0.95, R * 1.0, 1, 6).translate(0, 0.5, 0);
+    const sqStep = R * SQRT3;
+    this.squareFloorGeo = new THREE.BoxGeometry(sqStep * 0.96, 0.2, sqStep * 0.96).translate(0, -0.1, 0);
+    this.squareWallGeo = new THREE.BoxGeometry(sqStep * 0.98, 1, sqStep * 0.98).translate(0, 0.5, 0);
+    this.floorGeo = this.hexFloorGeo;
+    this.wallGeo = this.hexWallGeo;
     this.wallHeight = CONFIG.VIEW.wallHeight;
     this.coinGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.06, 16).rotateX(Math.PI / 2);
     this.pileGeo = new THREE.CylinderGeometry(0.18, 0.46, 0.34, 10).translate(0, -0.28, 0);
@@ -195,6 +201,11 @@ export class Assets {
     this.houndHuntMat = this._std('houndHunt', { emissiveIntensity: 3 });
 
     if (palette) this.applyTheme(palette);
+  }
+
+  setClassicGrid(isClassic) {
+    this.floorGeo = isClassic ? this.squareFloorGeo : this.hexFloorGeo;
+    this.wallGeo = isClassic ? this.squareWallGeo : this.hexWallGeo;
   }
 
   _pickupColorHex(type) {

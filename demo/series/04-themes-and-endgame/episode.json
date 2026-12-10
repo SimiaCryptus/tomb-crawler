@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-themes-and-endgame",
+  "title": "Episode 4 — ThemeCAD Palettes & Endgame",
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T20:31:14.332Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 6
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 107.72,
+    "cueCount": 7
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: ThemeCAD 3D palette switching, Game Over tally & fresh descent",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "ThemeCAD theme picker in Settings with Synthwave active over the live 3D caverns.",
+          "imageRelPath": "screenshots/01-theme-picker-synthwave.png",
+          "alt": "ThemeCAD theme picker in Settings with Synthwave active over the live 3D caverns."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live 3D Caverns tomb re-tinted in the Synthwave OKLab palette.",
+          "imageRelPath": "screenshots/02-synthwave-caverns.png",
+          "alt": "Live 3D Caverns tomb re-tinted in the Synthwave OKLab palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "High-legibility New Game light theme rendering sunlit parchment stonework and dark explorer silhouette.",
+          "imageRelPath": "screenshots/03-newgame-light-theme.png",
+          "alt": "High-legibility New Game light theme rendering sunlit parchment stonework and dark explorer silhouette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Jungle Biome dark emerald palette illuminating the procedural caverns.",
+          "imageRelPath": "screenshots/04-jungle-biome.png",
+          "alt": "Jungle Biome dark emerald palette illuminating the procedural caverns."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Game Over tally ('The Tomb Claims You') showing final score, New Best badge, deepest point, and distance bonus.",
+          "imageRelPath": "screenshots/05-gameover-summary.png",
+          "alt": "Game Over tally ('The Tomb Claims You') showing final score, New Best badge, deepest point, and distance bonus."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Fresh procedural descent launched cleanly from the Game Over screen.",
+          "imageRelPath": "screenshots/06-fresh-descent.png",
+          "alt": "Fresh procedural descent launched cleanly from the Game Over screen."
+        }
+      ],
+      "durationMs": 107273
+    }
+  ]
+}

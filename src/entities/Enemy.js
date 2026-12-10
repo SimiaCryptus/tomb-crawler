@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { neighbor, opposite, distance, axisTo, key } from '../hex/Hex.js';
+import { neighbor, opposite, distance, axisTo, key, dirCount, isSquare } from '../hex/Hex.js';
 
 let NEXT_ID = 1;
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -79,7 +79,8 @@ export class Enemy {
 
 function openDirs(e, ctx) {
   const open = [], burning = [];
-  for (let d = 0; d < 6; d++) {
+  const nDirs = dirCount();
+  for (let d = 0; d < nDirs; d++) {
     const [q, r] = neighbor(e.cq, e.cr, d);
     if (!ctx.world.isWalkable(q, r)) continue;
     if (ctx.fire.isBurning(q, r)) burning.push(d); else open.push(d);
@@ -101,8 +102,10 @@ function patrol(e, ctx) {
   const { open, burning } = openDirs(e, ctx);
   if (!open.length) return burning.length ? burning[0] : -1;
   const d0 = e.dir >= 0 ? e.dir : pick(open);
-  for (const off of [0, 1, 5, 2, 4, 3]) {
-    const d = (d0 + off) % 6;
+  const nDirs = dirCount();
+  const order = isSquare() ? [0, 1, 3, 2] : [0, 1, 5, 2, 4, 3];
+  for (const off of order) {
+    const d = (d0 + off) % nDirs;
     if (open.includes(d)) return d;
   }
   return -1;
@@ -146,7 +149,8 @@ export function bfsFirstStep(world, fire, sq, sr, tq, tr, budget) {
   let head = 0;
   while (head < queue.length && visited.size < budget) {
     const [q, r, fd] = queue[head++];
-    for (let d = 0; d < 6; d++) {
+    const nDirs = dirCount();
+    for (let d = 0; d < nDirs; d++) {
       const [nq, nr] = neighbor(q, r, d);
       const k = key(nq, nr);
       if (visited.has(k)) continue;

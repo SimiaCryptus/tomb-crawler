@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Grabbing a score multiplier lights up the countdown ring beside your score — doubling every coin and pile you sweep before the ring runs dry.",
+  "durationMs": 8320,
+  "createdAt": "2026-12-10T20:23:57.748Z"
+}

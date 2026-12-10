@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Tomb Crawler is styled with perceptual OKLab color themes that re-tint not only the interface, but the 3D stonework, torchlight, coins, and fog in real time.",
+  "durationMs": 10640,
+  "createdAt": "2026-12-10T20:28:53.539Z"
+}

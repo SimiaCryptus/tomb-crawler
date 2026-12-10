@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Press V at any time to cycle cameras. Switching from Perspective to Orthographic gives you a crisp tactical map view of surrounding corridors and guardian routes.",
+  "durationMs": 10160,
+  "createdAt": "2026-12-10T20:26:45.907Z"
+}

@@ -55,9 +55,14 @@ export class Renderer {
     this.aspect = 1;
     this._v = new THREE.Vector3();
 
+    this.host = host;
     if (palette) this.applyTheme(palette);
 
     window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined' && host) {
+      this._ro = new ResizeObserver(() => this.resize());
+      this._ro.observe(host);
+    }
     this.resize();
     this._applyFog();
   }
@@ -180,7 +185,10 @@ export class Renderer {
     this.torch.intensity = this.torchBaseIntensity * (0.92 + 0.05 * Math.sin(t * 13) + 0.03 * Math.sin(t * 29));
   }
 
-  addShake(a) { this.shakeAmt = Math.min(1.2, this.shakeAmt + a); }
+  addShake(a) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.shakeAmt = Math.min(1.2, this.shakeAmt + a);
+  }
 
   flash(x, z, color = this.defaultFlashColor) {
     this.flashLight.position.set(x, 2, z);

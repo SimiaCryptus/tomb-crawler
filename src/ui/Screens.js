@@ -21,10 +21,30 @@ export class Screens {
       pause: $('screen-pause'),
       gameover: $('screen-gameover'),
       settings: $('screen-settings'),
+      help: $('screen-help'),
     };
+    this.active = null;
     document.querySelectorAll('[data-action]').forEach((b) => {
       b.addEventListener('click', () => { b.blur(); game.action(b.dataset.action); });
     });
+
+    // Mode segmented switcher on Title screen.
+    this.modeButtons = [...document.querySelectorAll('[data-classic-opt]')];
+    for (const btn of this.modeButtons) {
+      btn.addEventListener('click', () => {
+        const isClassic = btn.dataset.classicOpt === '1';
+        game.setClassicMode(isClassic);
+      });
+    }
+
+    // Backdrop click closes Settings / Help modals.
+    for (const key of ['settings', 'help']) {
+      const el = this.els[key];
+      if (!el) continue;
+      el.addEventListener('click', (e) => {
+        if (e.target === el) game.action(key === 'help' ? 'help-close' : 'settings-back');
+      });
+    }
 
     // Generator options come from the registry, so new generators show up automatically.
     const gen = $('set-generator');
@@ -46,11 +66,14 @@ export class Screens {
     this.inputs = [...document.querySelectorAll('[data-setting]')];
     for (const el of this.inputs) {
       const name = el.dataset.setting;
-      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
       el.addEventListener(evt, () => {
-        const v = el.type === 'range' ? Number(el.value) : el.value;
+        const v = el.type === 'checkbox'
+          ? Boolean(el.checked)
+          : el.type === 'range' ? Number(el.value) : el.value;
         this._label(name, v);
-        game.applySettings({ [name]: v });
+        if (name === 'classic') game.setClassicMode(v);
+        else game.applySettings({ [name]: v });
       });
     }
 
@@ -113,15 +136,63 @@ export class Screens {
   }
 
   show(name) {
-    for (const [k, el] of Object.entries(this.els)) el.classList.toggle('hidden', k !== name);
+    this.active = name || null;
+    for (const [k, el] of Object.entries(this.els)) {
+      if (el) el.classList.toggle('hidden', k !== name);
+    }
+    const focusMap = {
+      title: 'play-btn',
+      pause: 'resume-btn',
+      gameover: 'restart-btn',
+      help: 'help-close-btn',
+    };
+    const focusId = name && focusMap[name];
+    if (focusId) {
+      const target = $(focusId);
+      if (target) setTimeout(() => { if (this.active === name) target.focus({ preventScroll: true }); }, 0);
+    }
   }
 
-  fillTitle(store) {
-    $('title-best').textContent = String(store.best || 0);
-    $('title-dist').textContent = String(store.bestDist || 0);
+  fillTitle(store, isClassic = false) {
+    const best = isClassic ? (store.classicBest || 0) : (store.best || 0);
+    const dist = isClassic ? (store.classicBestDist || 0) : (store.bestDist || 0);
+    $('title-best').textContent = String(best);
+    $('title-dist').textContent = String(dist);
+    for (const btn of this.modeButtons) {
+      const checked = (btn.dataset.classicOpt === '1') === Boolean(isClassic);
+      btn.setAttribute('aria-checked', checked ? 'true' : 'false');
+    }
+    const sub = $('title-sub');
+    if (sub) {
+      sub.textContent = isClassic
+        ? 'An endless descent through a classic 4-way square dungeon.'
+        : 'An endless descent through a sunken hexagonal tomb.';
+    }
+    const desc = $('mode-desc');
+    if (desc) {
+      desc.textContent = isClassic
+        ? '4-way square dungeon · WASD / Arrow keys N/S/E/W or swipe'
+        : '6-way honeycomb corridors · Q/W/E/A/D/Z/X or swipe';
+    }
+    const moveHint = $('title-move-hint');
+    if (moveHint) {
+      moveHint.innerHTML = isClassic
+        ? '<b>Move:</b> W · A · S · D or Arrow keys (N/S/E/W) &nbsp;·&nbsp; swipe on touch'
+        : '<b>Move:</b> Q/W · E · A · D · Z · X/C &nbsp;(or arrows) &nbsp;·&nbsp; swipe on touch';
+    }
+  }
+
+  fillPause(isClassic = false, layoutName = '') {
+    const info = $('pause-mode-info');
+    if (info) {
+      const modeLabel = isClassic ? 'Classic · 4-Way Square' : 'Signature · Hex';
+      info.textContent = layoutName ? `${modeLabel} · ${layoutName}` : modeLabel;
+    }
   }
 
   fillGameOver(d) {
+    const modeEl = $('go-mode');
+    if (modeEl) modeEl.textContent = d.classic ? 'Classic (4-Way)' : 'Signature (Hex)';
     $('go-score').textContent = String(d.score);
     $('go-best').textContent = String(d.best);
     $('go-dist').textContent = String(d.dist);
@@ -137,8 +208,12 @@ export class Screens {
     for (const el of this.inputs) {
       const name = el.dataset.setting;
       if (s[name] === undefined) continue;
-      el.value = String(s[name]);
-      this._label(name, el.type === 'range' ? Number(el.value) : el.value);
+      if (el.type === 'checkbox') {
+        el.checked = Boolean(s[name]);
+      } else {
+        el.value = String(s[name]);
+        this._label(name, el.type === 'range' ? Number(el.value) : el.value);
+      }
     }
   }
 }

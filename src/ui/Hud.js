@@ -1,5 +1,5 @@
 import { DEVICE_TYPES } from '../items/Inventory.js';
-import { distance } from '../hex/Hex.js';
+import { distance, dirCount } from '../hex/Hex.js';
 
 const CIRC = 2 * Math.PI * 16;
 const $ = (id) => document.getElementById(id);
@@ -14,6 +14,7 @@ export class Hud {
     this.multText = $('mult-text');
     this.livesEl = $('lives');
     this.distEl = $('distance');
+    this.classicBadge = $('classic-badge');
     this.floaters = $('floaters');
     this.hurtEl = $('hurt-flash');
     this.slots = [...document.querySelectorAll('#inventory .slot')];
@@ -27,6 +28,8 @@ export class Hud {
     deploy.addEventListener('click', () => { deploy.blur(); game.deploy(); });
     const pause = $('pause-btn');
     pause.addEventListener('click', () => { pause.blur(); game.togglePause(); });
+    const help = $('help-btn');
+    if (help) help.addEventListener('click', () => { help.blur(); game.toggleHelp(); });
 
     // First-person left/right turn controls.
     const turn = (el, d) => el.addEventListener('pointerdown', (e) => {
@@ -65,12 +68,17 @@ export class Hud {
       this.multRing.style.strokeDashoffset = String(CIRC * (1 - m.fraction));
     }
 
+    this._set('classic', Boolean(g.classic), (v) => {
+      if (this.classicBadge) this.classicBadge.classList.toggle('hidden', !v);
+    });
+
     // Queued first-person turn indicator.
     let side = 0;
     const p = g.player;
     if (g.firstPerson && p.buffered >= 0) {
-      const d = (p.buffered - p.facing + 6) % 6;
-      side = d === 1 || d === 2 ? 1 : d === 4 || d === 5 ? -1 : 0;
+      const n = dirCount();
+      const d = (p.buffered - p.facing + n) % n;
+      side = (d === 1 || (n === 6 && d === 2)) ? 1 : (d === n - 1 || (n === 6 && d === n - 2)) ? -1 : 0;
     }
     this._set('fpQueued', side, (v) => {
       this.fpLeft.classList.toggle('queued', v < 0);

@@ -1,0 +1,63 @@
+{
+  "projectName": "Tomb Crawler",
+  "tagline": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep gold, dodge guardians, and blast sandstone walls.",
+  "repoUrl": "games.cognotik.com/games/tomb-crawler/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#1a0f07",
+    "surface": "#281d13",
+    "brand": "#f1ba4b",
+    "accent": "#49c6ff",
+    "text": "#f9e8d6",
+    "textMuted": "#c4b4a3"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Tomb Crawler",
+    "subtitle": "Endless torch-lit hexagonal dungeons, roaming guardians, and explosive sandstone shortcuts.",
+    "badges": [
+      "Hexagonal Tomb Grid",
+      "Bombs & Fire Shortcuts",
+      "8 ThemeCAD Palettes"
+    ]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Tomb Crawler",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/tomb-crawler/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-hex-tomb-basics",
+      "label": "Hexagonal Tomb & Gold Sweep"
+    },
+    {
+      "slug": "02-explosives-and-guardians",
+      "label": "Explosives, Cracked Walls & Guardians"
+    },
+    {
+      "slug": "03-cameras-layouts-controls",
+      "label": "Cameras, Layouts, Pause & Settings"
+    },
+    {
+      "slug": "04-themes-and-endgame",
+      "label": "ThemeCAD Palettes & Endgame"
+    }
+  ]
+}

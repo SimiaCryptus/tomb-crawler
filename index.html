@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tomb Crawler</title>
   <script>
     (() => {
@@ -40,7 +40,7 @@
   <div id="hud" class="hidden">
     <div id="hurt-flash"></div>
     <div id="hud-tl">
-      <div id="score">0</div>
+      <div id="score" aria-live="polite">0</div>
       <div id="mult" class="hidden">
         <svg viewBox="0 0 40 40">
           <circle class="bg" cx="20" cy="20" r="16"></circle>
@@ -48,59 +48,74 @@
         </svg>
         <span id="mult-text">×2</span>
       </div>
+      <span id="classic-badge" class="mode-badge hidden" aria-label="Classic 4-Way Mode">CLASSIC</span>
+    </div>
+    <div id="hud-tc">
+      <button id="pause-btn" type="button" aria-label="Pause (Esc / P)" title="Pause (Esc / P)">❚❚</button>
+      <button id="help-btn" type="button" aria-label="Help &amp; Controls (?)" title="Help &amp; Controls (?)">?</button>
     </div>
     <div id="hud-tr">
-      <div id="lives"></div>
+      <div id="lives" aria-live="polite"></div>
       <div id="distance">Depth 0</div>
     </div>
-    <button id="pause-btn" aria-label="Pause">❚❚</button>
     <div id="fp-controls">
-      <button id="fp-left" aria-label="Turn left">◀</button>
-      <button id="fp-right" aria-label="Turn right">▶</button>
+      <button id="fp-left" type="button" aria-label="Turn left">◀</button>
+      <button id="fp-right" type="button" aria-label="Turn right">▶</button>
     </div>
     <div id="hud-br">
       <div id="inventory">
-        <button class="slot" data-slot="0"><span class="key">1</span><span class="icon">💣</span><span class="count">0</span></button>
-        <button class="slot" data-slot="1"><span class="key">2</span><span class="icon">🔥</span><span class="count">0</span></button>
-        <button class="slot" data-slot="2"><span class="key">3</span><span class="icon">🔺</span><span class="count">0</span></button>
+        <button class="slot" type="button" data-slot="0" aria-label="Bomb (1)"><span class="key">1</span><span class="icon">💣</span><span class="count">0</span></button>
+        <button class="slot" type="button" data-slot="1" aria-label="Incendiary (2)"><span class="key">2</span><span class="icon">🔥</span><span class="count">0</span></button>
+        <button class="slot" type="button" data-slot="2" aria-label="Shaped charge (3)"><span class="key">3</span><span class="icon">🔺</span><span class="count">0</span></button>
       </div>
-      <button id="deploy-btn" aria-label="Deploy explosive">💥</button>
+      <button id="deploy-btn" type="button" aria-label="Deploy explosive (Space)">💥</button>
     </div>
     <div id="floaters"></div>
   </div>
 
-  <div id="screen-title" class="screen">
+  <div id="screen-title" class="screen" role="dialog" aria-modal="true" aria-labelledby="title-heading">
     <div class="panel">
-      <h1>Tomb Crawler</h1>
-      <p class="sub">An endless descent through a sunken hexagonal tomb.</p>
+      <h1 id="title-heading">Tomb Crawler</h1>
+      <p id="title-sub" class="sub">An endless descent through a sunken hexagonal tomb.</p>
+      <div class="mode-switch" role="radiogroup" aria-label="Dungeon grid mode">
+        <button type="button" class="mode-opt" data-classic-opt="0" role="radio" aria-checked="true">Signature · Hex</button>
+        <button type="button" class="mode-opt" data-classic-opt="1" role="radio" aria-checked="false">Classic · 4-Way</button>
+      </div>
+      <p id="mode-desc" class="mode-desc">6-way honeycomb corridors · Q/W/E/A/D/Z/X or swipe</p>
       <div class="bests">Best score <b id="title-best">0</b> · Deepest <b id="title-dist">0</b></div>
-      <button data-action="play">Enter the Tomb</button>
-      <button data-action="daily">Daily Tomb</button>
-      <button data-action="settings">Settings</button>
-      <div class="help">
-        <div><b>Move:</b> Q/W · E · A · D · Z · X/C &nbsp;(or arrows) &nbsp;·&nbsp; swipe on touch</div>
+      <button id="play-btn" type="button" data-action="play">Enter the Tomb</button>
+      <div class="btn-row">
+        <button type="button" class="secondary" data-action="daily">Daily Tomb</button>
+        <button type="button" class="secondary" data-action="settings">Settings</button>
+        <button type="button" class="secondary" data-action="help">Controls (?)</button>
+      </div>
+      <div class="help" id="title-help-summary">
+        <div id="title-move-hint"><b>Move:</b> Q/W · E · A · D · Z · X/C &nbsp;(or arrows) &nbsp;·&nbsp; swipe on touch</div>
         <div><b>Explosive:</b> Space deploy · Tab / 1–3 select</div>
-        <div><b>Camera:</b> V cycles views · First person: ←/→ turn, ↑ go, ↓ turn back</div>
-        <div><b>Pause:</b> P / Esc</div>
+        <div><b>Camera:</b> V cycles views · <b>Pause:</b> P / Esc · <b>Help:</b> ?</div>
         <div class="tip">Coins never return. Blasts destroy coins — and hurt you.</div>
       </div>
     </div>
   </div>
 
-  <div id="screen-pause" class="screen hidden">
+  <div id="screen-pause" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-heading">
     <div class="panel">
-      <h2>Paused</h2>
-      <button data-action="resume">Resume</button>
-      <button data-action="settings">Settings</button>
-      <button data-action="quit">Abandon Run</button>
+      <h2 id="pause-heading">Paused</h2>
+      <p id="pause-mode-info" class="sub"></p>
+      <button id="resume-btn" type="button" data-action="resume">Resume</button>
+      <button type="button" class="secondary" data-action="restart">Restart Run</button>
+      <button type="button" class="secondary" data-action="settings">Settings</button>
+      <button type="button" class="secondary" data-action="help">Controls (?)</button>
+      <button type="button" class="secondary" data-action="quit">Main Menu</button>
     </div>
   </div>
 
-  <div id="screen-gameover" class="screen hidden">
+  <div id="screen-gameover" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-heading">
     <div class="panel">
-      <h2>The Tomb Claims You</h2>
+      <h2 id="gameover-heading">The Tomb Claims You</h2>
       <div id="go-newbest" class="newbest hidden">New best!</div>
       <table class="stats">
+        <tr><td>Mode</td><td id="go-mode">Signature (Hex)</td></tr>
         <tr><td>Score</td><td id="go-score">0</td></tr>
         <tr><td>Best</td><td id="go-best">0</td></tr>
         <tr><td>Deepest point</td><td id="go-dist">0</td></tr>
@@ -110,16 +125,22 @@
         <tr><td>Creatures destroyed</td><td id="go-kills">0</td></tr>
         <tr><td>Tomb layout</td><td id="go-layout"></td></tr>
       </table>
-      <button data-action="restart">Descend Again</button>
-      <button data-action="quit">Title</button>
+      <button id="restart-btn" type="button" data-action="restart">Descend Again</button>
+      <button type="button" class="secondary" data-action="quit">Title</button>
     </div>
   </div>
 
-  <div id="screen-settings" class="screen hidden">
+  <div id="screen-settings" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
     <div class="panel">
-      <h2>Settings</h2>
-      <label class="row"><span>Volume <em data-val="volume"></em></span>
-        <input data-setting="volume" type="range" min="0" max="1" step="0.05"></label>
+      <h2 id="settings-heading">Settings</h2>
+      <h3>Gameplay</h3>
+      <label class="row"><span>Classic Mode <em>(4-way square)</em></span>
+        <input id="set-classic" data-setting="classic" type="checkbox"></label>
+      <label class="row"><span>Tomb layout <em>(next run)</em></span>
+        <select id="set-generator" data-setting="generator"></select>
+      </label>
+
+      <h3>View &amp; Controls</h3>
       <label class="row"><span>Camera</span>
         <select data-setting="camera">
           <option value="perspective">Perspective</option>
@@ -127,11 +148,6 @@
           <option value="fps">First person</option>
         </select>
       </label>
-      <label class="row"><span>Tomb layout <em>(next run)</em></span>
-        <select id="set-generator" data-setting="generator"></select>
-      </label>
-
-      <h3>View</h3>
       <label class="row"><span>Camera tilt <em data-val="tilt"></em></span>
         <input data-setting="tilt" type="range" min="10" max="75" step="1"></label>
       <label class="row"><span>Camera distance <em data-val="distance"></em></span>
@@ -144,7 +160,6 @@
         <input data-setting="wallHeight" type="range" min="0.4" max="2.6" step="0.1"></label>
       <label class="row"><span>View distance <em data-val="fog"></em></span>
         <input data-setting="fog" type="range" min="0.5" max="1.8" step="0.05"></label>
-
       <label class="row"><span>Touch buttons</span>
         <select data-setting="touch">
           <option value="right">Right side</option>
@@ -152,11 +167,33 @@
         </select>
       </label>
 
-      <h3>Theme</h3>
+      <h3>Audio &amp; Theme</h3>
+      <label class="row"><span>Volume <em data-val="volume"></em></span>
+        <input data-setting="volume" type="range" min="0" max="1" step="0.05"></label>
       <div id="theme-picker" class="theme-picker" role="radiogroup" aria-label="Color theme"></div>
 
-      <button data-action="settings-reset-view">Reset view</button>
-      <button data-action="settings-back">Back</button>
+      <button type="button" class="secondary" data-action="settings-reset-view">Reset view</button>
+      <button type="button" data-action="settings-back">Back</button>
+    </div>
+  </div>
+
+  <div id="screen-help" class="screen hidden" role="dialog" aria-modal="true" aria-labelledby="help-heading">
+    <div class="panel">
+      <h2 id="help-heading">How to Play &amp; Controls</h2>
+      <p class="sub">Collect gold, breach cracked walls with explosives, and outrun tomb guardians.</p>
+      <dl class="shortcut-list">
+        <div><dt>Move (Signature Hex)</dt><dd><kbd>Q</kbd>/<kbd>W</kbd> <kbd>E</kbd> <kbd>A</kbd> <kbd>D</kbd> <kbd>Z</kbd> <kbd>X</kbd>/<kbd>C</kbd>, Arrows, or swipe</dd></div>
+        <div><dt>Move (Classic 4-Way)</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, Arrow keys, or 4-way swipe</dd></div>
+        <div><dt>First-Person View</dt><dd><kbd>←</kbd>/<kbd>→</kbd> turn, <kbd>↑</kbd> forward, <kbd>↓</kbd> turn back</dd></div>
+        <div><dt>Deploy Explosive</dt><dd><kbd>Space</kbd> or 💥 button</dd></div>
+        <div><dt>Select Explosive</dt><dd><kbd>1</kbd>–<kbd>3</kbd> or <kbd>Tab</kbd></dd></div>
+        <div><dt>Cycle Camera</dt><dd><kbd>V</kbd></dd></div>
+        <div><dt>Mute / Unmute</dt><dd><kbd>M</kbd></dd></div>
+        <div><dt>Pause / Close Modal</dt><dd><kbd>Esc</kbd> or <kbd>P</kbd></dd></div>
+        <div><dt>Toggle Help</dt><dd><kbd>?</kbd> or <kbd>F1</kbd></dd></div>
+      </dl>
+      <p class="help tip">Coins never respawn. Blasts breach cracked walls and defeat guardians — but destroy gold and hurt you too.</p>
+      <button id="help-close-btn" type="button" data-action="help-close">Got it</button>
     </div>
   </div>
 

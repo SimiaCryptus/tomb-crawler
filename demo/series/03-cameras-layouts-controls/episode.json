@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-cameras-layouts-controls",
+  "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T20:28:49.537Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 91.28,
+    "cueCount": 7
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Camera modes, pause/settings sliders, Catacombs layout & Daily Tomb",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
+          "imageRelPath": "screenshots/01-orthographic-camera.png",
+          "alt": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice."
+        },
+        {
+          "kind": "screenshot",
+          "text": "First-person view inside the sandstone corridors with on-screen relative turn arrows.",
+          "imageRelPath": "screenshots/02-first-person-camera.png",
+          "alt": "First-person view inside the sandstone corridors with on-screen relative turn arrows."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders.",
+          "imageRelPath": "screenshots/03-settings-panel.png",
+          "alt": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls.",
+          "imageRelPath": "screenshots/04-catacombs-layout.png",
+          "alt": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Shared Daily Tomb descent synced to the page URL with ?daily=1.",
+          "imageRelPath": "screenshots/05-daily-tomb.png",
+          "alt": "Shared Daily Tomb descent synced to the page URL with ?daily=1."
+        }
+      ],
+      "durationMs": 91443
+    }
+  ]
+}

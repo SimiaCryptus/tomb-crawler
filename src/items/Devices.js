@@ -1,5 +1,5 @@
 import { CONFIG } from '../config.js';
-import { cellsInRadius, line, toWorld, dirAngle, neighbor, key } from '../hex/Hex.js';
+import { cellsInRadius, line, toWorld, dirAngle, neighbor, key, dirCount } from '../hex/Hex.js';
 
 function losClear(world, q1, r1, q2, r2) {
   for (const nudge of [1e-6, -1e-6]) {
@@ -36,7 +36,8 @@ export function blastShape(world, q, r, radius, facing = -1, halfAngleDeg = 0) {
 export function fireShape(world, q, r, cfg) {
   const res = new Map([[key(q, r), [q, r]]]);
   const frontier = [];
-  for (let d = 0; d < 6; d++) {
+  const nDirs = dirCount();
+  for (let d = 0; d < nDirs; d++) {
     const [nq, nr] = neighbor(q, r, d);
     if (!world.isWalkable(nq, nr)) continue;
     res.set(key(nq, nr), [nq, nr]);
@@ -46,7 +47,7 @@ export function fireShape(world, q, r, cfg) {
   while (head < frontier.length && res.size < cfg.budget) {
     const [cq, cr, depth] = frontier[head++];
     if (depth >= cfg.spread) continue;
-    for (let d = 0; d < 6; d++) {
+    for (let d = 0; d < nDirs; d++) {
       const [nq, nr] = neighbor(cq, cr, d);
       const k = key(nq, nr);
       if (res.has(k) || !world.isWalkable(nq, nr)) continue;

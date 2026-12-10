@@ -19,7 +19,7 @@ import { Input } from '../input/Input.js';
 import { Hud } from '../ui/Hud.js';
 import { Screens } from '../ui/Screens.js';
 import { AudioFx } from '../audio/Audio.js';
-import { distance, toWorld, dirVector, dirAngle, key } from '../hex/Hex.js';
+import { distance, toWorld, dirVector, dirAngle, key, opposite, dirCount, setTopology } from '../hex/Hex.js';
 import { themes, defaultTheme } from '../../themes.js';
 import { createThemeSync } from '../color/themeSync.js';
 import { buildPalette } from '../color/palette.js';
@@ -71,6 +71,11 @@ export class Game {
           serialize: (v) => String(Math.round(Number(v) * 100) / 100),
           equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
         },
+        classic: {
+          default: false,
+          parse: parsers.bool,
+          serialize: (v) => (v ? '1' : null),
+        },
         daily: {
           default: false,
           parse: parsers.bool,
@@ -90,6 +95,7 @@ export class Game {
     const urlValues = this.urlSettings.read();
     const rawParams = new URLSearchParams(window.location.search);
     const urlSettingKeys = {
+      classic: 'classic',
       camera: 'camera',
       generator: 'layout',
       touch: 'touch',
@@ -104,13 +110,19 @@ export class Game {
     for (const [prop, paramKey] of Object.entries(urlSettingKeys)) {
       if (rawParams.has(paramKey)) urlOverrides[prop] = urlValues[prop];
     }
+    if (!rawParams.has('classic') && rawParams.get('mode') === 'classic') {
+      urlOverrides.classic = true;
+    }
+    const autostart = parsers.bool(rawParams.get('autostart') || '') || rawParams.has('room');
 
     this.settings = Object.assign(
-      { volume: 0.7, camera: 'perspective', touch: 'right', generator: DEFAULT_GENERATOR },
+      { classic: false, volume: 0.7, camera: 'perspective', touch: 'right', generator: DEFAULT_GENERATOR },
       viewDefaults(),
       this.store.settings || {},
       urlOverrides,
     );
+    this.settings.classic = Boolean(this.settings.classic);
+    setTopology(this.settings.classic ? 'square' : 'hex');
 
     const initialTheme = document.documentElement.getAttribute('data-theme') || defaultTheme;
     this.palette = buildPalette(initialTheme);
@@ -143,18 +155,26 @@ export class Game {
     this.chunkViews = new Map();
     this.clock = 0;
     this.state = 'title';
+    this._helpReturnState = null;
     this.daily = Boolean(urlValues.daily);
     this._customSeed = urlValues.seed;
 
     this._bindEvents();
+    this.assets.setClassicGrid(this.classic);
     this.applySettings(this.settings, false, false);
+    if (rawParams.get('mode') === 'classic' && !rawParams.has('classic') && this.urlSettings) {
+      this.urlSettings.write({ classic: true });
+    }
     const bootSeed = this.daily ? dailySeed() : (this._customSeed !== null ? this._customSeed : randomSeed());
     this.newRun(bootSeed, this.daily);
-    this.setState('title');
+    this.setState(autostart ? 'playing' : 'title');
 
     this.urlSettings.onNavigate((next) => {
+      const nextClassic = Boolean(next.classic);
+      const modeChanged = nextClassic !== this.classic;
       this.applySettings(
         {
+          classic: nextClassic,
           camera: next.camera,
           generator: next.generator,
           touch: next.touch,
@@ -168,6 +188,12 @@ export class Game {
         false,
         false,
       );
+      if (modeChanged) {
+        setTopology(this.classic ? 'square' : 'hex');
+        this.assets.setClassicGrid(this.classic);
+        this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily);
+        if (this.state === 'title') this.screens.fillTitle(this.store, this.classic);
+      }
       if (this.screens) this.screens.fillSettings(this.settings);
     });
 
@@ -180,6 +206,48 @@ export class Game {
   }
 
   get firstPerson() { return this.settings.camera === 'fps'; }
+  get classic() { return Boolean(this.settings.classic); }
+
+  setClassicMode(enabled) {
+    const next = Boolean(enabled);
+    if (next === this.classic) return;
+    this.applySettings({ classic: next }, true, true);
+    setTopology(next ? 'square' : 'hex');
+    this.assets.setClassicGrid(next);
+    const seed = this.daily ? dailySeed() : randomSeed();
+    this.newRun(seed, this.daily);
+    if (this.state === 'title') this.screens.fillTitle(this.store, this.classic);
+    if (this.screens) {
+      this.screens.fillSettings(this.settings);
+      if (this.state === 'paused') this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
+    }
+  }
+
+  toggleMute() {
+    this.audio.toggleMute();
+  }
+
+  hasOpenModal() {
+    const a = this.screens && this.screens.active;
+    return a === 'settings' || a === 'help';
+  }
+
+  closeTopModal() {
+    const a = this.screens && this.screens.active;
+    if (a === 'help') { this.action('help-close'); return true; }
+    if (a === 'settings') { this.action('settings-back'); return true; }
+    return false;
+  }
+
+  toggleHelp() {
+    if (this.screens && this.screens.active === 'help') {
+      this.action('help-close');
+      return;
+    }
+    this._helpReturnState = this.state;
+    if (this.state === 'playing') this.state = 'paused';
+    this.screens.show('help');
+  }
 
   selectTheme(id) {
     if (this.themeSync) this.themeSync.select(id);
@@ -224,6 +292,7 @@ export class Game {
     if (save) this._save();
     if (syncUrl && this.urlSettings) {
       this.urlSettings.write({
+        classic: Boolean(st.classic),
         camera: st.camera,
         generator: st.generator,
         touch: st.touch,
@@ -276,7 +345,8 @@ export class Game {
     const screen = s === 'playing' ? null : s === 'paused' ? 'pause' : s;
     this.screens.show(screen);
     this.hud.show(s !== 'title');
-    if (s === 'title') this.screens.fillTitle(this.store);
+    if (s === 'title') this.screens.fillTitle(this.store, this.classic);
+    if (s === 'paused') this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
   }
 
   action(name) {
@@ -312,6 +382,13 @@ export class Game {
         this.screens.fillSettings(this.settings);
         break;
       case 'settings-back': this.setState(this.state); break;
+      case 'help': this.toggleHelp(); break;
+      case 'help-close': {
+        const ret = this._helpReturnState || this.state;
+        this._helpReturnState = null;
+        this.setState(ret);
+        break;
+      }
     }
   }
 
@@ -329,7 +406,9 @@ export class Game {
     const p = this.player;
     let base = p.facing;
     if ((delta === 1 || delta === -1) && p.buffered >= 0) base = p.buffered;
-    p.queue((base + delta + 6) % 6, CONFIG.FIRST_PERSON.turnBuffer);
+    const n = dirCount();
+    const targetDir = delta === 3 ? opposite(base) : (base + delta + n) % n;
+    p.queue(targetDir, CONFIG.FIRST_PERSON.turnBuffer);
   }
 
   selectSlot(i) { this.inventory.select(i); }
@@ -495,12 +574,15 @@ export class Game {
   gameOver() {
     const bonus = this.stats.maxDist * CONFIG.SCORE.distanceBonus;
     this.score += bonus;
-    const newBest = this.score > (this.store.best || 0);
-    if (newBest) this.store.best = this.score;
-    this.store.bestDist = Math.max(this.store.bestDist || 0, this.stats.maxDist);
+    const bestKey = this.classic ? 'classicBest' : 'best';
+    const distKey = this.classic ? 'classicBestDist' : 'bestDist';
+    const newBest = this.score > (this.store[bestKey] || 0);
+    if (newBest) this.store[bestKey] = this.score;
+    this.store[distKey] = Math.max(this.store[distKey] || 0, this.stats.maxDist);
     this._save();
     this.screens.fillGameOver({
-      score: this.score, best: this.store.best || 0, dist: this.stats.maxDist, bonus,
+      classic: this.classic,
+      score: this.score, best: this.store[bestKey] || 0, dist: this.stats.maxDist, bonus,
       coins: this.stats.coins, wasted: this.stats.wasted, kills: this.stats.kills, newBest,
       layout: getGenerator(this.generatorId).name,
     });

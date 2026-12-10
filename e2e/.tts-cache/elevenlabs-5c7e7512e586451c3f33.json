@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Every descent ends when your last Ankh life is spent. The summary screen tallies your final score, deepest distance bonus, coins collected, and personal bests.",
+  "durationMs": 10320,
+  "createdAt": "2026-12-10T20:29:05.354Z"
+}

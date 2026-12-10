@@ -1,4 +1,10 @@
-const KEY_DIRS = { KeyD: 0, KeyX: 1, KeyC: 1, KeyZ: 2, KeyA: 3, KeyQ: 4, KeyW: 4, KeyE: 5 };
+const HEX_KEY_DIRS = { KeyD: 0, KeyX: 1, KeyC: 1, KeyZ: 2, KeyA: 3, KeyQ: 4, KeyW: 4, KeyE: 5 };
+const CLASSIC_KEY_DIRS = {
+  KeyD: 0, ArrowRight: 0,
+  KeyS: 1, ArrowDown: 1,
+  KeyA: 2, ArrowLeft: 2,
+  KeyW: 3, ArrowUp: 3,
+};
 // First-person relative commands: -1 left, +1 right, 0 forward, 3 turn back.
 const FP_KEYS = {
   ArrowLeft: -1, KeyA: -1, KeyQ: -1,
@@ -12,7 +18,7 @@ const SWIPE_MIN = 22;
 export class Input {
   constructor(game, el) {
     this.game = game;
-    this.lastH = 0; // last horizontal direction (0 = E, 3 = W) for arrow-key combos
+    this.lastH = 0; // last horizontal direction (0 = E, 3 = W) for hex arrow-key combos
     this.active = false;
     this.fired = false;
     this.pid = -1;
@@ -40,7 +46,9 @@ export class Input {
       }
       // Camera looks toward -z with no yaw: screen right = +x, screen down = +z.
       const a = Math.atan2(dy, dx);
-      const d = ((Math.round(a / (Math.PI / 3)) % 6) + 6) % 6;
+      const d = this.game.classic
+        ? ((Math.round(a / (Math.PI / 2)) % 4) + 4) % 4
+        : ((Math.round(a / (Math.PI / 3)) % 6) + 6) % 6;
       this.game.queueDir(d);
       this.sx = e.clientX; this.sy = e.clientY;
     });
@@ -51,27 +59,73 @@ export class Input {
   }
 
   onKey(e) {
-    const tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'SELECT') return;
+    // Never swallow browser/OS shortcuts (Ctrl/Cmd/Alt) or Alt+G (cognotik-game-bar).
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const target = e.target;
+    const tag = target && target.tagName;
+    const inEditable = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || (target && target.isContentEditable);
     const g = this.game;
     const c = e.code;
-    if (c === 'Space' || c === 'Tab' || c.startsWith('Arrow')) e.preventDefault();
-    const ae = document.activeElement;
-    if (ae && ae !== document.body && ae.blur) ae.blur();
 
-    if (c === 'KeyP' || c === 'Escape') { if (!e.repeat) g.togglePause(); return; }
-    if (c === 'KeyV') { if (!e.repeat) g.cycleCamera(); return; }
-    if (g.state !== 'playing') {
-      if (c === 'Enter' && !e.repeat) {
-        if (g.state === 'title') g.action('play');
-        else if (g.state === 'gameover') g.action('restart');
+    if (c === 'Escape') {
+      if (e.repeat) return;
+      if (inEditable && target.blur) target.blur();
+      if (g.closeTopModal()) { e.preventDefault(); return; }
+      g.togglePause();
+      e.preventDefault();
+      return;
+    }
+
+    if (inEditable) return;
+
+    if (e.key === '?' || c === 'F1') {
+      if (!e.repeat) {
+        e.preventDefault();
+        g.toggleHelp();
       }
       return;
     }
 
+    if (c === 'KeyM') {
+      if (!e.repeat) g.toggleMute();
+      return;
+    }
+
+    if (c === 'KeyP') {
+      if (!e.repeat && !g.hasOpenModal()) g.togglePause();
+      return;
+    }
+
+    if (c === 'KeyV') {
+      if (!e.repeat && !g.hasOpenModal()) g.cycleCamera();
+      return;
+    }
+
+    if (g.state !== 'playing' || g.hasOpenModal()) {
+      if ((c === 'Enter' || c === 'Space') && !e.repeat) {
+        // Let focused buttons handle Enter/Space natively without double-firing.
+        if (tag === 'BUTTON') return;
+        if (g.hasOpenModal()) return;
+        if (g.state === 'title') { e.preventDefault(); g.action('play'); }
+        else if (g.state === 'gameover') { e.preventDefault(); g.action('restart'); }
+        else if (g.state === 'paused') { e.preventDefault(); g.action('resume'); }
+      }
+      return;
+    }
+
+    if (c === 'Space' || c === 'Tab' || c.startsWith('Arrow')) e.preventDefault();
+    const ae = document.activeElement;
+    if (ae && ae !== document.body && ae.blur) ae.blur();
+
     if (g.firstPerson) {
       if (c in FP_KEYS) { if (!e.repeat) g.turnRelative(FP_KEYS[c]); return; }
-    } else if (c in KEY_DIRS) { g.queueDir(KEY_DIRS[c]); return; }
+    } else if (g.classic) {
+      if (c in CLASSIC_KEY_DIRS) { g.queueDir(CLASSIC_KEY_DIRS[c]); return; }
+    } else if (c in HEX_KEY_DIRS) {
+      g.queueDir(HEX_KEY_DIRS[c]);
+      return;
+    }
 
     switch (c) {
       case 'ArrowRight': this.lastH = 0; g.queueDir(0); return;

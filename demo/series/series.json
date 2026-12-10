@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T21:00:24.115Z",
+  "episodes": [
+    {
+      "slug": "01-hex-tomb-basics",
+      "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
+      "duration": "62.4s",
+      "durationSec": 62.36,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-explosives-and-guardians",
+      "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
+      "duration": "91.6s",
+      "durationSec": 91.64,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-cameras-layouts-controls",
+      "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
+      "duration": "91.3s",
+      "durationSec": 91.28,
+      "provider": "elevenlabs",
+      "cueCount": 7,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-themes-and-endgame",
+      "title": "Episode 4 — ThemeCAD Palettes & Endgame",
+      "duration": "107.7s",
+      "durationSec": 107.72,
+      "provider": "elevenlabs",
+      "cueCount": 7,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 // post-processing (origin chamber, connectivity repair, cracks, pockets, dead ends).
 import { CONFIG } from '../../config.js';
 import { Rng, hash32 } from '../../core/Rng.js';
-import { DIRS, distance, cellsInRadius } from '../../hex/Hex.js';
+import { DIRS, HEX_DIRS, SQUARE_DIRS, dirCount, isSquare, distance, cellsInRadius } from '../../hex/Hex.js';
 import { CELL } from '../Chunk.js';
 
 export const S = CONFIG.CHUNK_SIZE;
@@ -13,15 +13,21 @@ export const inChunk = (lq, lr) => lq >= 0 && lq < S && lr >= 0 && lr < S;
 export const colOf = (i) => i % S;
 export const rowOf = (i) => (i / S) | 0;
 
-// In-chunk neighbour indices for every local cell.
-export const NEIGH = Array.from({ length: N }, (_, i) => {
-  const out = [];
-  for (const [dq, dr] of DIRS) {
-    const q = colOf(i) + dq, r = rowOf(i) + dr;
-    if (inChunk(q, r)) out.push(localIndex(q, r));
-  }
-  return out;
-});
+function buildNeigh(dirs) {
+  return Array.from({ length: N }, (_, i) => {
+    const out = [];
+    for (const [dq, dr] of dirs) {
+      const q = colOf(i) + dq, r = rowOf(i) + dr;
+      if (inChunk(q, r)) out.push(localIndex(q, r));
+    }
+    return out;
+  });
+}
+
+// In-chunk neighbour indices for every local cell (hex vs square).
+export const NEIGH = buildNeigh(HEX_DIRS);
+export const NEIGH_SQUARE = buildNeigh(SQUARE_DIRS);
+export function getNeigh() { return isSquare() ? NEIGH_SQUARE : NEIGH; }
 
 export function chunkTier(cq, cr) {
   const d = distance(cq * S + S / 2, cr * S + S / 2, 0, 0);
@@ -79,11 +85,11 @@ export function carveHex(ctx, lq, lr, rad, out) {
   }
 }
 
-// Shortest hex path made of at most two straight legs along hex axes.
+// Shortest path made of at most two straight legs along grid axes.
 export function carvePath(ctx, aq, ar, bq, br, reverse = false) {
   let dq = bq - aq, dr = br - ar;
   const legs = [];
-  if (dq * dr < 0) {
+  if (!isSquare() && dq * dr < 0) {
     const m = Math.min(Math.abs(dq), Math.abs(dr));
     const sq = Math.sign(dq), sr = Math.sign(dr);
     legs.push([sq, sr, m]);
@@ -132,6 +138,7 @@ export function openEdgePortals(ctx) {
 // shortest tunnel (BFS through walls). Tiny, unimportant regions may be filled.
 export function ensureConnected(ctx) {
   const { type, reserved, keep } = ctx;
+  const neigh = getNeigh();
   const walk = (i) => !reserved[i] && type[i] === CELL.FLOOR;
   const comp = new Int32Array(N).fill(-1);
   const comps = [];
@@ -142,7 +149,7 @@ export function ensureConnected(ctx) {
     comp[i] = id;
     let kept = !!keep[i];
     for (let h = 0; h < cells.length; h++) {
-      for (const j of NEIGH[cells[h]]) {
+      for (const j of neigh[cells[h]]) {
         if (comp[j] >= 0 || !walk(j)) continue;
         comp[j] = id;
         cells.push(j);
@@ -174,7 +181,7 @@ export function ensureConnected(ctx) {
     let hit = -1;
     for (let h = 0; h < queue.length && hit < 0; h++) {
       const cur = queue[h];
-      for (const j of NEIGH[cur]) {
+      for (const j of neigh[cur]) {
         if (prev[j] !== -2 || reserved[j]) continue;
         prev[j] = cur;
         if (comp[j] === main) { hit = j; break; }
@@ -209,10 +216,12 @@ export function finalize(ctx) {
   ensureConnected(ctx);
 
   // Cracked walls (scale with distance).
+  const neigh = getNeigh();
+  const nDirs = dirCount();
   const crackRatio = Math.min(G.crackedMax, G.crackedBase + G.crackedPerTier * tier);
   for (let i = 0; i < N; i++) {
     if (type[i] !== CELL.WALL || reserved[i]) continue;
-    if (NEIGH[i].some((j) => type[j] === CELL.FLOOR) && rng.chance(crackRatio)) type[i] = CELL.CRACKED;
+    if (neigh[i].some((j) => type[j] === CELL.FLOOR) && rng.chance(crackRatio)) type[i] = CELL.CRACKED;
   }
 
   // Seal pockets: 1-2 cracked walls (preferring ones facing open floor), rest solid.
@@ -221,11 +230,12 @@ export function finalize(ctx) {
     const ring = new Set(DIRS.map(([dq, dr]) => localIndex(lq + dq, lr + dr)));
     const touches = (d) => {
       const j = localIndex(lq + DIRS[d][0], lr + DIRS[d][1]);
-      return NEIGH[j].some((x) => x !== p && !ring.has(x) && type[x] === CELL.FLOOR) ? 1 : 0;
+      return neigh[j].some((x) => x !== p && !ring.has(x) && type[x] === CELL.FLOOR) ? 1 : 0;
     };
-    const order = rng.shuffle([0, 1, 2, 3, 4, 5]).sort((a, b) => touches(b) - touches(a));
+    const indices = Array.from({ length: nDirs }, (_, idx) => idx);
+    const order = rng.shuffle(indices).sort((a, b) => touches(b) - touches(a));
     const n = rng.int(1, 2);
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < nDirs; k++) {
       const [dq, dr] = DIRS[order[k]];
       type[localIndex(lq + dq, lr + dr)] = k < n ? CELL.CRACKED : CELL.WALL;
     }
@@ -238,7 +248,7 @@ export function finalize(ctx) {
     const lq = colOf(i), lr = rowOf(i);
     if (lq === 0 || lr === 0 || lq === S - 1 || lr === S - 1) continue;
     let n = 0;
-    for (const j of NEIGH[i]) if (type[j] === CELL.FLOOR) n++;
+    for (const j of neigh[i]) if (type[j] === CELL.FLOOR) n++;
     if (n === 1) deadEnds.push(i);
   }
 

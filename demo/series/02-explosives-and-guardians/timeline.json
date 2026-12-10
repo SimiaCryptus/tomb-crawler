@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-explosives-and-guardians",
+  "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T20:56:17.903Z",
+  "clockOriginEpochMs": 1796936064869,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 91640,
+    "rawVideoDurationMs": 91120
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 19,
+      "endMs": 2561,
+      "durationMs": 2542,
+      "label": "Explosives & Guardians"
+    },
+    "gameplay": {
+      "startMs": 2561,
+      "endMs": 89053,
+      "durationMs": 86492,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 89053,
+      "endMs": 92972,
+      "durationMs": 3919,
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Tactical explosives, cracked wall breach & guardian defeat",
+        "status": "passed",
+        "startMs": 1,
+        "endMs": 92974,
+        "durationMs": 93019
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Explosives & Guardians",
+      "startMs": 19,
+      "endMs": 2561,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Explosives & Guardians",
+        "subtitle": "Shatter cracked walls with Bombs, seal corridors with Incendiaries, and blast roaming guardians.",
+        "commands": [
+          "1–3 / Tab Select",
+          "Space Deploy",
+          "Cracked Walls"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2542
+    },
+    {
+      "kind": "click",
+      "label": "play-btn",
+      "startMs": 7398,
+      "endMs": 8568,
+      "point": {
+        "x": 720,
+        "y": 519.6,
+        "normX": 0.5,
+        "normY": 0.5196
+      },
+      "box": {
+        "x": 531,
+        "y": 495.6,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.4956,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "play-btn",
+        "text": "Enter the Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 3272
+      },
+      "id": 2,
+      "durationMs": 1170
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 8634,
+      "endMs": 16714,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 1,
+        "text": "Tomb Crawler gives you three tactical explosives: radial Bombs, corridor-flooding Incendiaries, and directional Shaped Charges.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "screenshot",
+      "label": "explosives-ready",
+      "startMs": 17194,
+      "endMs": 21208,
+      "data": {
+        "slug": "explosives-ready",
+        "narrative": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
+        "imageRelPath": "screenshots/01-explosives-ready.png",
+        "index": 1
+      },
+      "id": 4,
+      "durationMs": 4014
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 21208,
+      "endMs": 32488,
+      "durationMs": 11280,
+      "data": {
+        "cueIndex": 2,
+        "text": "Press one, two, or three — or click the inventory slots — to switch devices. Let's drop a Bomb right next to this cracked sandstone wall and retreat down the corridor before the fuse runs out.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
+    },
+    {
+      "kind": "key",
+      "label": "Space",
+      "startMs": 21208,
+      "endMs": 21546,
+      "data": {
+        "key": "Space"
+      },
+      "id": 6,
+      "durationMs": 338
+    },
+    {
+      "kind": "screenshot",
+      "label": "bomb-fuse",
+      "startMs": 32960,
+      "endMs": 36986,
+      "data": {
+        "slug": "bomb-fuse",
+        "narrative": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
+        "imageRelPath": "screenshots/02-bomb-fuse.png",
+        "index": 2
+      },
+      "id": 7,
+      "durationMs": 4026
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 36986,
+      "endMs": 46906,
+      "durationMs": 9920,
+      "data": {
+        "cueIndex": 3,
+        "text": "Boom! The shockwave shatters the cracked wall into walkable rubble, carving a permanent shortcut — though any gold caught in the blast radius is vaporized.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 8
+    },
+    {
+      "kind": "screenshot",
+      "label": "rubble-breach",
+      "startMs": 47388,
+      "endMs": 51513,
+      "data": {
+        "slug": "rubble-breach",
+        "narrative": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
+        "imageRelPath": "screenshots/03-rubble-breach.png",
+        "index": 3
+      },
+      "id": 9,
+      "durationMs": 4125
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 51513,
+      "endMs": 62473,
+      "durationMs": 10960,
+      "data": {
+        "cueIndex": 4,
+        "text": "Next, let's switch to slot two and deploy an Incendiary. After a short fuse, it floods the corridor with lingering flames that block pursuit and burn anything that steps through.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "click",
+      "label": "Incendiary (2)",
+      "startMs": 54164,
+      "endMs": 54998,
+      "point": {
+        "x": 1251,
+        "y": 959,
+        "normX": 0.8688,
+        "normY": 0.959
+      },
+      "box": {
+        "x": 1224,
+        "y": 932,
+        "width": 54,
+        "height": 54,
+        "normX": 0.85,
+        "normY": 0.932,
+        "normWidth": 0.0375,
+        "normHeight": 0.054
+      },
+      "target": {
+        "tag": "button",
+        "className": "slot",
+        "ariaLabel": "Incendiary (2)",
+        "text": "2 🔥 2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 51513
+      },
+      "id": 11,
+      "durationMs": 834
+    },
+    {
+      "kind": "key",
+      "label": "Space",
+      "startMs": 55010,
+      "endMs": 55315,
+      "data": {
+        "key": "Space"
+      },
+      "id": 12,
+      "durationMs": 305
+    },
+    {
+      "kind": "screenshot",
+      "label": "incendiary-fire",
+      "startMs": 62941,
+      "endMs": 66762,
+      "data": {
+        "slug": "incendiary-fire",
+        "narrative": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
+        "imageRelPath": "screenshots/04-incendiary-fire.png",
+        "index": 4
+      },
+      "id": 13,
+      "durationMs": 3821
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 66762,
+      "endMs": 76282,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 5,
+        "text": "Blasts are also your best weapon against roaming tomb guardians. Catching a patrolling scarab in a Shaped Charge cone eliminates it for a hundred-point kill bonus.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "Shaped charge (3)",
+      "startMs": 69534,
+      "endMs": 70247,
+      "point": {
+        "x": 1311,
+        "y": 959,
+        "normX": 0.9104,
+        "normY": 0.959
+      },
+      "box": {
+        "x": 1284,
+        "y": 932,
+        "width": 54,
+        "height": 54,
+        "normX": 0.8917,
+        "normY": 0.932,
+        "normWidth": 0.0375,
+        "normHeight": 0.054
+      },
+      "target": {
+        "tag": "button",
+        "className": "slot",
+        "ariaLabel": "Shaped charge (3)",
+        "text": "3 🔺 2"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 66762
+      },
+      "id": 15,
+      "durationMs": 713
+    },
+    {
+      "kind": "screenshot",
+      "label": "guardian-eliminated",
+      "startMs": 76756,
+      "endMs": 81062,
+      "data": {
+        "slug": "guardian-eliminated",
+        "narrative": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
+        "imageRelPath": "screenshots/05-guardian-eliminated.png",
+        "index": 5
+      },
+      "id": 16,
+      "durationMs": 4306
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 81062,
+      "endMs": 88582,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 6,
+        "text": "Every explosive is scarce and can hurt you if you mistime the fuse — making each blast a high-stakes tactical choice.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+      "startMs": 89053,
+      "endMs": 92972,
+      "box": {
+        "x": 168.4,
+        "y": 237.5,
+        "width": 1103.2,
+        "height": 560.9,
+        "normX": 0.1169,
+        "normY": 0.2375,
+        "normWidth": 0.7661,
+        "normHeight": 0.5609
+      },
+      "data": {
+        "heading": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+        "repoUrl": "https://games.cognotik.com/games/tomb-crawler/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 18,
+      "durationMs": 3919
+    }
+  ]
+}

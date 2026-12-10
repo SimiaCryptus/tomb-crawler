@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Tomb Crawler — an endless, torch-lit hexagonal maze where every coin you sweep up is gone for good.",
+  "durationMs": 7520,
+  "createdAt": "2026-12-10T20:23:47.990Z"
+}

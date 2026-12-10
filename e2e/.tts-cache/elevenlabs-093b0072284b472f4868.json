@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Pressing P or clicking the pause button freezes the descent. Inside Settings, you can fine-tune camera tilt, distance, wall height, and fog, or switch the layout for your next run.",
+  "durationMs": 11600,
+  "createdAt": "2026-12-10T20:26:53.105Z"
+}

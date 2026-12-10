@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-hex-tomb-basics",
+  "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T20:25:15.555Z",
+  "clockOriginEpochMs": 1796934241564,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 62360,
+    "rawVideoDurationMs": 61840
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 16,
+      "endMs": 2534,
+      "durationMs": 2518,
+      "label": "Hexagonal Tomb & Gold Sweep"
+    },
+    "gameplay": {
+      "startMs": 2534,
+      "endMs": 58547,
+      "durationMs": 56013,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 58547,
+      "endMs": 62435,
+      "durationMs": 3888,
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Hexagonal tomb exploration, gold sweep & multipliers",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 62437,
+        "durationMs": 62549
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Hexagonal Tomb & Gold Sweep",
+      "startMs": 16,
+      "endMs": 2534,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Hexagonal Tomb & Gold Sweep",
+        "subtitle": "Navigate six-way hex corridors, sweep non-respawning gold, and chain timed score multipliers.",
+        "commands": [
+          "Q/W · E · A · D · Z · X/C",
+          "Seeded Lattice",
+          "×2 Multiplier"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2518
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 4774,
+      "endMs": 12294,
+      "durationMs": 7520,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Tomb Crawler — an endless, torch-lit hexagonal maze where every coin you sweep up is gone for good.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "title-screen",
+      "startMs": 12759,
+      "endMs": 13821,
+      "data": {
+        "slug": "title-screen",
+        "narrative": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb.",
+        "imageRelPath": "screenshots/01-title-screen.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 1062
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13821,
+      "endMs": 22621,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's step into a seeded Lattice tomb. Your explorer starts in the origin chamber surrounded by six-way corridors of sandstone and gold.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Enter the Tomb",
+      "startMs": 15969,
+      "endMs": 16719,
+      "point": {
+        "x": 720,
+        "y": 450.5,
+        "normX": 0.5,
+        "normY": 0.4505
+      },
+      "box": {
+        "x": 536,
+        "y": 426,
+        "width": 368,
+        "height": 49,
+        "normX": 0.3722,
+        "normY": 0.426,
+        "normWidth": 0.2556,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "button",
+        "text": "Enter the Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 13821
+      },
+      "id": 5,
+      "durationMs": 750
+    },
+    {
+      "kind": "screenshot",
+      "label": "origin-chamber",
+      "startMs": 23085,
+      "endMs": 24156,
+      "data": {
+        "slug": "origin-chamber",
+        "narrative": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD.",
+        "imageRelPath": "screenshots/02-origin-chamber.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 1071
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 24156,
+      "endMs": 36076,
+      "durationMs": 11920,
+      "data": {
+        "cueIndex": 3,
+        "text": "Gliding along the six hex axes with Q, W, E, A, D, Z, and X lets you weave cleanly around corners, collecting coins and treasure piles as your depth climbs.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "screenshot",
+      "label": "gold-sweep",
+      "startMs": 36540,
+      "endMs": 37699,
+      "data": {
+        "slug": "gold-sweep",
+        "narrative": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice.",
+        "imageRelPath": "screenshots/03-gold-sweep.png",
+        "index": 3
+      },
+      "id": 8,
+      "durationMs": 1159
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 37699,
+      "endMs": 46019,
+      "durationMs": 8320,
+      "data": {
+        "cueIndex": 4,
+        "text": "Grabbing a score multiplier lights up the countdown ring beside your score — doubling every coin and pile you sweep before the ring runs dry.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "screenshot",
+      "label": "multiplier-active",
+      "startMs": 46488,
+      "endMs": 47602,
+      "data": {
+        "slug": "multiplier-active",
+        "narrative": "Active ×2 score multiplier with radial countdown ring and boosted gold collection.",
+        "imageRelPath": "screenshots/04-multiplier-active.png",
+        "index": 4
+      },
+      "id": 10,
+      "durationMs": 1114
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 47602,
+      "endMs": 58082,
+      "durationMs": 10480,
+      "data": {
+        "cueIndex": 5,
+        "text": "Because collected gold never respawns, the tomb always pulls you deeper into uncharted corridors. Next, let's see how tactical explosives reshape the maze.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+      "startMs": 58547,
+      "endMs": 62435,
+      "box": {
+        "x": 168.4,
+        "y": 237.5,
+        "width": 1103.2,
+        "height": 560.9,
+        "normX": 0.1169,
+        "normY": 0.2375,
+        "normWidth": 0.7661,
+        "normHeight": 0.5609
+      },
+      "data": {
+        "heading": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+        "repoUrl": "https://games.cognotik.com/games/tomb-crawler/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 12,
+      "durationMs": 3888
+    }
+  ]
+}

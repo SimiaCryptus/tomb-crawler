@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-explosives-and-guardians",
+  "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
+  "projectName": "Tomb Crawler",
+  "generatedAt": "2026-12-10T20:56:17.908Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 91.64,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Tactical explosives, cracked wall breach & guardian defeat",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
+          "imageRelPath": "screenshots/01-explosives-ready.png",
+          "alt": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
+          "imageRelPath": "screenshots/02-bomb-fuse.png",
+          "alt": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
+          "imageRelPath": "screenshots/03-rubble-breach.png",
+          "alt": "Cracked wall shattered into walkable rubble after the Bomb detonation."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
+          "imageRelPath": "screenshots/04-incendiary-fire.png",
+          "alt": "Incendiary detonation flooding adjacent hex cells with glowing flames."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
+          "imageRelPath": "screenshots/05-guardian-eliminated.png",
+          "alt": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater."
+        }
+      ],
+      "durationMs": 93019
+    }
+  ]
+}

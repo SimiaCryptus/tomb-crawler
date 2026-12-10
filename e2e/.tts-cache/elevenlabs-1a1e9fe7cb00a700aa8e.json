@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Tomb Crawler gives you three tactical explosives: radial Bombs, corridor-flooding Incendiaries, and directional Shaped Charges.",
+  "durationMs": 8080,
+  "createdAt": "2026-12-10T20:25:18.791Z"
+}

@@ -1,7 +1,7 @@
 // Catacombs: rooms placed on a coarse grid, joined by straight axis-aligned
 // passages (spanning tree + a few loops), with small dead-end alcoves.
 import { CONFIG } from '../../config.js';
-import { DIRS, distance } from '../../hex/Hex.js';
+import { DIRS, dirCount, distance } from '../../hex/Hex.js';
 import { S, localIndex, carve, isOpen, carveHex, carvePath, addPocket, openEdgePortals } from './Context.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -86,7 +86,7 @@ export const CatacombsGenerator = {
       for (let tries = 0; tries < 12; tries++) {
         const q = rng.int(2, S - 3), r = rng.int(2, S - 3);
         if (!isOpen(ctx, q, r)) continue;
-        const [dq, dr] = DIRS[rng.int(0, 5)];
+        const [dq, dr] = DIRS[rng.int(0, dirCount() - 1)];
         const len = rng.int(1, 3);
         let aq = q, ar = r;
         for (let s = 0; s < len; s++) {

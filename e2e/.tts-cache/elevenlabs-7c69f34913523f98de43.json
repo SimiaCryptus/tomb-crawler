@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Finally, Daily Tomb generates the exact same seeded layout for every player each day, turning the descent into a shared daily challenge.",
+  "durationMs": 8720,
+  "createdAt": "2026-12-10T20:26:59.381Z"
+}

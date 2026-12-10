@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "That wraps up our tour of Tomb Crawler. Grab your torch, watch your fuse, and see how deep you can go!",
+  "durationMs": 6320,
+  "createdAt": "2026-12-10T20:29:09.497Z"
+}
