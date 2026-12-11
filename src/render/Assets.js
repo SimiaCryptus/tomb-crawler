@@ -47,23 +47,35 @@ function drawWall(g, w, h, palette) {
   g.fillStyle = palette.css('wall');
   g.fillRect(0, 0, w, h);
   speckle(
-    g, w, h, 400,
+    g,
+    w,
+    h,
+    400,
     [
       palette.tweakCss('wall', -0.09, 0.9),
       palette.tweakCss('wall', 0.08, 1.05),
       palette.tweakCss('wall', -0.15, 0.8),
     ],
-    0.5, 2, rand,
+    0.5,
+    2,
+    rand
   );
   g.strokeStyle = palette.tweakCss('canvas', -0.05, 0.8, 0, 0.6);
   g.lineWidth = 2;
-  const rows = 6, rh = h / rows;
+  const rows = 6,
+    rh = h / rows;
   for (let r = 0; r < rows; r++) {
     const y = r * rh;
-    g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(w, y);
+    g.stroke();
     const off = (r % 2) * 16;
     for (let x = off; x < w; x += 32) {
-      g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rh); g.stroke();
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x, y + rh);
+      g.stroke();
     }
   }
   g.fillStyle = palette.tweakCss('canvas', -0.05, 0.8, 0, 0.45);
@@ -71,7 +83,9 @@ function drawWall(g, w, h, palette) {
     const x = 10 + rand() * (w - 30);
     const y = rh * (1 + ((rand() * (rows - 2)) | 0)) + 4;
     g.fillRect(x, y, 4, rh - 8);
-    g.beginPath(); g.arc(x + 12, y + rh / 2 - 4, 4, 0, Math.PI * 2); g.fill();
+    g.beginPath();
+    g.arc(x + 12, y + rh / 2 - 4, 4, 0, Math.PI * 2);
+    g.fill();
   }
 }
 
@@ -80,21 +94,27 @@ function drawFloor(g, w, h, palette) {
   g.fillStyle = palette.css('floor');
   g.fillRect(0, 0, w, h);
   speckle(
-    g, w, h, 500,
+    g,
+    w,
+    h,
+    500,
     [
-      palette.tweakCss('floor', -0.10, 0.9),
+      palette.tweakCss('floor', -0.1, 0.9),
       palette.tweakCss('floor', 0.08, 1.0),
       palette.tweakCss('floor', -0.05, 0.95),
       palette.tweakCss('floor', 0.12, 0.9),
     ],
-    0.5, 2.5, rand,
+    0.5,
+    2.5,
+    rand
   );
   g.strokeStyle = palette.tweakCss('wall', -0.14, 0.9, 0, 0.35);
   g.lineWidth = 2;
   g.beginPath();
   for (let k = 0; k < 3; k++) {
     const y = 20 + k * 40 + rand() * 10;
-    g.moveTo(0, y); g.lineTo(w, y + rand() * 6 - 3);
+    g.moveTo(0, y);
+    g.lineTo(w, y + rand() * 6 - 3);
   }
   g.stroke();
 }
@@ -105,12 +125,15 @@ function drawCracked(g, w, h, palette) {
   g.strokeStyle = palette.tweakCss('canvas', -0.08, 0.6);
   g.lineWidth = 2.5;
   for (let b = 0; b < 5; b++) {
-    let x = w / 2, y = h / 2;
-    g.beginPath(); g.moveTo(x, y);
+    let x = w / 2,
+      y = h / 2;
+    g.beginPath();
+    g.moveTo(x, y);
     const a0 = rand() * Math.PI * 2;
     for (let s = 0; s < 7; s++) {
       const a = a0 + (rand() - 0.5) * 1.2;
-      x += Math.cos(a) * 10; y += Math.sin(a) * 10;
+      x += Math.cos(a) * 10;
+      y += Math.sin(a) * 10;
       g.lineTo(x, y);
     }
     g.stroke();
@@ -159,26 +182,46 @@ export class Assets {
     this.flameTex = new THREE.CanvasTexture(this._flameCanvas);
     this.flameTex.colorSpace = THREE.SRGBColorSpace;
 
-    this.floorMat = new THREE.MeshStandardMaterial({ map: this.floorTex, roughness: 0.95, metalness: 0 });
-    this.wallMat = new THREE.MeshStandardMaterial({ map: this.wallTex, roughness: 0.9, metalness: 0 });
+    this.floorMat = new THREE.MeshStandardMaterial({
+      map: this.floorTex,
+      roughness: 0.95,
+      metalness: 0,
+    });
+    this.wallMat = new THREE.MeshStandardMaterial({
+      map: this.wallTex,
+      roughness: 0.9,
+      metalness: 0,
+    });
     this.crackedMat = new THREE.MeshStandardMaterial({
-      map: this.crackTex, roughness: 0.85, emissiveIntensity: 0.6,
+      map: this.crackTex,
+      roughness: 0.85,
+      emissiveIntensity: 0.6,
     });
 
     this.coinMat = new THREE.MeshStandardMaterial({
-      metalness: 0.35, roughness: 0.35, emissiveIntensity: 0.7,
+      metalness: 0.35,
+      roughness: 0.35,
+      emissiveIntensity: 0.7,
     });
     const tu = this.timeUniform;
     this.coinMat.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = tu;
-      shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader
-        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+      shader.vertexShader =
+        'uniform float uTime;\n' +
+        shader.vertexShader
+          .replace(
+            '#include <beginnormal_vertex>',
+            `#include <beginnormal_vertex>
           float spinA = uTime * 2.4 + float(gl_InstanceID) * 0.9;
           mat3 spinM = mat3(cos(spinA), 0.0, -sin(spinA), 0.0, 1.0, 0.0, sin(spinA), 0.0, cos(spinA));
-          objectNormal = spinM * objectNormal;`)
-        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          objectNormal = spinM * objectNormal;`
+          )
+          .replace(
+            '#include <begin_vertex>',
+            `#include <begin_vertex>
           transformed = spinM * transformed;
-          transformed.y += sin(uTime * 2.0 + float(gl_InstanceID)) * 0.04;`);
+          transformed.y += sin(uTime * 2.0 + float(gl_InstanceID)) * 0.04;`
+          );
     };
     this.coinMat.customProgramCacheKey = () => 'spinning-coin';
 
@@ -186,8 +229,16 @@ export class Assets {
     // Unit-height wall; ChunkView scales it by the configurable wall height.
     this.hexWallGeo = new THREE.CylinderGeometry(R * 0.95, R * 1.0, 1, 6).translate(0, 0.5, 0);
     const sqStep = R * SQRT3;
-    this.squareFloorGeo = new THREE.BoxGeometry(sqStep * 0.96, 0.2, sqStep * 0.96).translate(0, -0.1, 0);
-    this.squareWallGeo = new THREE.BoxGeometry(sqStep * 0.98, 1, sqStep * 0.98).translate(0, 0.5, 0);
+    this.squareFloorGeo = new THREE.BoxGeometry(sqStep * 0.96, 0.2, sqStep * 0.96).translate(
+      0,
+      -0.1,
+      0
+    );
+    this.squareWallGeo = new THREE.BoxGeometry(sqStep * 0.98, 1, sqStep * 0.98).translate(
+      0,
+      0.5,
+      0
+    );
     this.floorGeo = this.hexFloorGeo;
     this.wallGeo = this.hexWallGeo;
     this.wallHeight = CONFIG.VIEW.wallHeight;
@@ -195,7 +246,11 @@ export class Assets {
     this.pileGeo = new THREE.CylinderGeometry(0.18, 0.46, 0.34, 10).translate(0, -0.28, 0);
 
     this.fireMat = new THREE.MeshBasicMaterial({
-      map: this.flameTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+      map: this.flameTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
     });
     this.houndEyeMat = this._std('houndEye', { emissiveIntensity: 1.5 });
     this.houndHuntMat = this._std('houndHunt', { emissiveIntensity: 3 });
@@ -211,13 +266,20 @@ export class Assets {
   _pickupColorHex(type) {
     const p = this.palette;
     switch (type) {
-      case PICKUP.BOMB: return p.hex('warning');
-      case PICKUP.INCENDIARY: return p.hex('fire');
-      case PICKUP.SHAPED: return p.hex('success');
-      case PICKUP.MULT2: return p.hex('mult2');
-      case PICKUP.MULT3: return p.hex('mult3');
-      case PICKUP.ANKH: return p.hex('coin');
-      default: return p.hex('brand');
+      case PICKUP.BOMB:
+        return p.hex('warning');
+      case PICKUP.INCENDIARY:
+        return p.hex('fire');
+      case PICKUP.SHAPED:
+        return p.hex('success');
+      case PICKUP.MULT2:
+        return p.hex('mult2');
+      case PICKUP.MULT3:
+        return p.hex('mult3');
+      case PICKUP.ANKH:
+        return p.hex('coin');
+      default:
+        return p.hex('brand');
     }
   }
 
@@ -272,7 +334,14 @@ export class Assets {
     this._applyMatColor('arrow', palette.hex('mult2'));
     this._applyMatColor('ankhGold', palette.hex('coin'), palette.hex('coin', -0.35));
 
-    for (const type of [PICKUP.BOMB, PICKUP.INCENDIARY, PICKUP.SHAPED, PICKUP.MULT2, PICKUP.MULT3, PICKUP.ANKH]) {
+    for (const type of [
+      PICKUP.BOMB,
+      PICKUP.INCENDIARY,
+      PICKUP.SHAPED,
+      PICKUP.MULT2,
+      PICKUP.MULT3,
+      PICKUP.ANKH,
+    ]) {
       const hex = this._pickupColorHex(type);
       this._applyMatColor('glow' + type, hex);
       this._applyMatColor('mult' + type, hex, hex);
@@ -286,21 +355,32 @@ export class Assets {
     }
   }
 
-  update(t) { this.timeUniform.value = t; }
+  update(t) {
+    this.timeUniform.value = t;
+  }
 
   _geo(name, f) {
     let g = this._geos.get(name);
-    if (!g) { g = f(); this._geos.set(name, g); }
+    if (!g) {
+      g = f();
+      this._geos.set(name, g);
+    }
     return g;
   }
   _std(name, params) {
     let m = this._mats.get(name);
-    if (!m) { m = new THREE.MeshStandardMaterial(params); this._mats.set(name, m); }
+    if (!m) {
+      m = new THREE.MeshStandardMaterial(params);
+      this._mats.set(name, m);
+    }
     return m;
   }
   _basic(name, params) {
     let m = this._mats.get(name);
-    if (!m) { m = new THREE.MeshBasicMaterial(params); this._mats.set(name, m); }
+    if (!m) {
+      m = new THREE.MeshBasicMaterial(params);
+      this._mats.set(name, m);
+    }
     return m;
   }
   _mesh(geo, mat, x = 0, y = 0, z = 0) {
@@ -313,7 +393,14 @@ export class Assets {
     let m = this._mats.get(name);
     if (!m) {
       const canvas = makeCanvas(128, 64);
-      drawLabel(canvas.getContext('2d'), 128, 64, text, this.palette.css(tokenName), this.palette.css('canvas'));
+      drawLabel(
+        canvas.getContext('2d'),
+        128,
+        64,
+        text,
+        this.palette.css(tokenName),
+        this.palette.css('canvas')
+      );
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
       this._labels.set(text, { canvas, tex });
@@ -327,7 +414,10 @@ export class Assets {
 
   _spark() {
     const mat = this._basic('spark', { color: this.palette.hex('torch', 0.1) });
-    return this._mesh(this._geo('spark', () => new THREE.SphereGeometry(0.06, 8, 6)), mat);
+    return this._mesh(
+      this._geo('spark', () => new THREE.SphereGeometry(0.06, 8, 6)),
+      mat
+    );
   }
 
   // ---------- player ----------
@@ -337,13 +427,65 @@ export class Assets {
     const cloth = this._std('cloth', { color: p.hex('player'), roughness: 0.8 });
     const skin = this._std('skin', { color: p.hex('player', 0.06, 0.75), roughness: 0.7 });
     const leather = this._std('leather', { color: p.hex('wall', -0.14, 1.0), roughness: 0.8 });
-    const glow = this._std('lantern', { color: p.hex('torch', 0.06), emissive: p.hex('torch'), emissiveIntensity: 2.4 });
-    g.add(this._mesh(this._geo('pBody', () => new THREE.CylinderGeometry(0.2, 0.3, 0.62, 10)), cloth, 0, 0.31, 0));
-    g.add(this._mesh(this._geo('pHead', () => new THREE.SphereGeometry(0.17, 14, 10)), skin, 0, 0.76, 0));
-    g.add(this._mesh(this._geo('pBrim', () => new THREE.CylinderGeometry(0.32, 0.32, 0.03, 18)), leather, 0, 0.88, 0));
-    g.add(this._mesh(this._geo('pCrown', () => new THREE.CylinderGeometry(0.15, 0.18, 0.16, 14)), leather, 0, 0.96, 0));
-    g.add(this._mesh(this._geo('pPack', () => new THREE.BoxGeometry(0.2, 0.3, 0.3)), leather, -0.24, 0.42, 0));
-    g.add(this._mesh(this._geo('pLantern', () => new THREE.SphereGeometry(0.09, 10, 8)), glow, 0.3, 0.42, 0.14));
+    const glow = this._std('lantern', {
+      color: p.hex('torch', 0.06),
+      emissive: p.hex('torch'),
+      emissiveIntensity: 2.4,
+    });
+    g.add(
+      this._mesh(
+        this._geo('pBody', () => new THREE.CylinderGeometry(0.2, 0.3, 0.62, 10)),
+        cloth,
+        0,
+        0.31,
+        0
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('pHead', () => new THREE.SphereGeometry(0.17, 14, 10)),
+        skin,
+        0,
+        0.76,
+        0
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('pBrim', () => new THREE.CylinderGeometry(0.32, 0.32, 0.03, 18)),
+        leather,
+        0,
+        0.88,
+        0
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('pCrown', () => new THREE.CylinderGeometry(0.15, 0.18, 0.16, 14)),
+        leather,
+        0,
+        0.96,
+        0
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('pPack', () => new THREE.BoxGeometry(0.2, 0.3, 0.3)),
+        leather,
+        -0.24,
+        0.42,
+        0
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('pLantern', () => new THREE.SphereGeometry(0.09, 10, 8)),
+        glow,
+        0.3,
+        0.42,
+        0.14
+      )
+    );
     return g;
   }
 
@@ -353,43 +495,128 @@ export class Assets {
     const g = new THREE.Group();
     switch (type) {
       case 'scarab': {
-        const bronze = this._std('bronze', { color: p.hex('warning', -0.14, 0.9), metalness: 0.6, roughness: 0.35, emissive: p.hex('canvas', 0.06) });
-        const dark = this._std('beetleDark', { color: p.hex('surface1', -0.04, 0.8), roughness: 0.6 });
-        const body = this._mesh(this._geo('scBody', () => new THREE.SphereGeometry(0.28, 14, 10)), bronze, 0, 0.2, 0);
+        const bronze = this._std('bronze', {
+          color: p.hex('warning', -0.14, 0.9),
+          metalness: 0.6,
+          roughness: 0.35,
+          emissive: p.hex('canvas', 0.06),
+        });
+        const dark = this._std('beetleDark', {
+          color: p.hex('surface1', -0.04, 0.8),
+          roughness: 0.6,
+        });
+        const body = this._mesh(
+          this._geo('scBody', () => new THREE.SphereGeometry(0.28, 14, 10)),
+          bronze,
+          0,
+          0.2,
+          0
+        );
         body.scale.set(1.25, 0.55, 0.95);
         g.add(body);
-        g.add(this._mesh(this._geo('scHead', () => new THREE.SphereGeometry(0.12, 10, 8)), dark, 0.32, 0.18, 0));
+        g.add(
+          this._mesh(
+            this._geo('scHead', () => new THREE.SphereGeometry(0.12, 10, 8)),
+            dark,
+            0.32,
+            0.18,
+            0
+          )
+        );
         const legGeo = this._geo('scLeg', () => new THREE.BoxGeometry(0.04, 0.04, 0.66));
         for (const x of [-0.14, 0.02, 0.18]) g.add(this._mesh(legGeo, dark, x, 0.1, 0));
         break;
       }
       case 'sentinel': {
-        const stone = this._std('stone', { color: p.hex('textMuted', -0.15, 0.4), roughness: 0.95 });
-        const eye = this._std('sentEye', { color: p.hex('pickup'), emissive: p.hex('pickup', -0.05), emissiveIntensity: 2.5 });
-        g.add(this._mesh(this._geo('stPlinth', () => new THREE.BoxGeometry(0.7, 0.22, 0.7)), stone, 0, 0.11, 0));
-        g.add(this._mesh(this._geo('stBody', () => new THREE.CylinderGeometry(0.18, 0.26, 0.62, 8)), stone, 0, 0.53, 0));
-        g.add(this._mesh(this._geo('stHead', () => new THREE.BoxGeometry(0.32, 0.3, 0.3)), stone, 0, 1.0, 0));
+        const stone = this._std('stone', {
+          color: p.hex('textMuted', -0.15, 0.4),
+          roughness: 0.95,
+        });
+        const eye = this._std('sentEye', {
+          color: p.hex('pickup'),
+          emissive: p.hex('pickup', -0.05),
+          emissiveIntensity: 2.5,
+        });
+        g.add(
+          this._mesh(
+            this._geo('stPlinth', () => new THREE.BoxGeometry(0.7, 0.22, 0.7)),
+            stone,
+            0,
+            0.11,
+            0
+          )
+        );
+        g.add(
+          this._mesh(
+            this._geo('stBody', () => new THREE.CylinderGeometry(0.18, 0.26, 0.62, 8)),
+            stone,
+            0,
+            0.53,
+            0
+          )
+        );
+        g.add(
+          this._mesh(
+            this._geo('stHead', () => new THREE.BoxGeometry(0.32, 0.3, 0.3)),
+            stone,
+            0,
+            1.0,
+            0
+          )
+        );
         const eg = this._geo('stEye', () => new THREE.BoxGeometry(0.03, 0.05, 0.06));
         g.add(this._mesh(eg, eye, 0.165, 1.03, 0.07));
         g.add(this._mesh(eg, eye, 0.165, 1.03, -0.07));
         break;
       }
       case 'cobra': {
-        const scales = this._std('cobraScale', { color: p.hex('enemy', -0.16, 1.0), roughness: 0.5 });
+        const scales = this._std('cobraScale', {
+          color: p.hex('enemy', -0.16, 1.0),
+          roughness: 0.5,
+        });
         const belly = this._std('cobraBelly', { color: p.hex('coin', 0.02, 0.7), roughness: 0.6 });
-        const eye = this._std('cobraEye', { color: p.hex('danger'), emissive: p.hex('danger', -0.05), emissiveIntensity: 2.5 });
-        const coil = this._mesh(this._geo('cbCoil', () => new THREE.TorusGeometry(0.22, 0.08, 8, 18)), scales, 0, 0.09, 0);
+        const eye = this._std('cobraEye', {
+          color: p.hex('danger'),
+          emissive: p.hex('danger', -0.05),
+          emissiveIntensity: 2.5,
+        });
+        const coil = this._mesh(
+          this._geo('cbCoil', () => new THREE.TorusGeometry(0.22, 0.08, 8, 18)),
+          scales,
+          0,
+          0.09,
+          0
+        );
         coil.rotation.x = Math.PI / 2;
         g.add(coil);
         const neck = new THREE.Group();
         neck.position.set(0.05, 0.1, 0);
-        neck.add(this._mesh(this._geo('cbNeck', () => new THREE.CylinderGeometry(0.06, 0.09, 0.5, 8)), scales, 0, 0.28, 0));
+        neck.add(
+          this._mesh(
+            this._geo('cbNeck', () => new THREE.CylinderGeometry(0.06, 0.09, 0.5, 8)),
+            scales,
+            0,
+            0.28,
+            0
+          )
+        );
         const hood = new THREE.Group();
         hood.position.y = 0.56;
-        const hoodMesh = this._mesh(this._geo('cbHood', () => new THREE.SphereGeometry(0.2, 12, 10)), scales);
+        const hoodMesh = this._mesh(
+          this._geo('cbHood', () => new THREE.SphereGeometry(0.2, 12, 10)),
+          scales
+        );
         hoodMesh.scale.set(0.3, 1, 0.9);
         hood.add(hoodMesh);
-        hood.add(this._mesh(this._geo('cbBelly', () => new THREE.SphereGeometry(0.12, 10, 8)), belly, 0.04, -0.02, 0));
+        hood.add(
+          this._mesh(
+            this._geo('cbBelly', () => new THREE.SphereGeometry(0.12, 10, 8)),
+            belly,
+            0.04,
+            -0.02,
+            0
+          )
+        );
         const eg = this._geo('cbEye', () => new THREE.SphereGeometry(0.025, 6, 4));
         hood.add(this._mesh(eg, eye, 0.1, 0.1, 0.05));
         hood.add(this._mesh(eg, eye, 0.1, 0.1, -0.05));
@@ -401,16 +628,57 @@ export class Assets {
       }
       case 'hound': {
         const dark = this._std('houndDark', { color: p.hex('canvas', 0.04, 0.5), roughness: 0.6 });
-        const gold = this._std('gold', { color: p.hex('coin', -0.05, 1.0), metalness: 0.6, roughness: 0.3, emissive: p.hex('coin', -0.4) });
-        g.add(this._mesh(this._geo('hdBody', () => new THREE.BoxGeometry(0.56, 0.26, 0.26)), dark, 0, 0.45, 0));
+        const gold = this._std('gold', {
+          color: p.hex('coin', -0.05, 1.0),
+          metalness: 0.6,
+          roughness: 0.3,
+          emissive: p.hex('coin', -0.4),
+        });
+        g.add(
+          this._mesh(
+            this._geo('hdBody', () => new THREE.BoxGeometry(0.56, 0.26, 0.26)),
+            dark,
+            0,
+            0.45,
+            0
+          )
+        );
         const legGeo = this._geo('hdLeg', () => new THREE.BoxGeometry(0.07, 0.34, 0.07));
-        for (const [x, z] of [[0.2, 0.09], [0.2, -0.09], [-0.2, 0.09], [-0.2, -0.09]]) g.add(this._mesh(legGeo, dark, x, 0.17, z));
-        g.add(this._mesh(this._geo('hdHead', () => new THREE.BoxGeometry(0.24, 0.2, 0.2)), dark, 0.38, 0.66, 0));
-        g.add(this._mesh(this._geo('hdSnout', () => new THREE.BoxGeometry(0.16, 0.1, 0.12)), dark, 0.54, 0.62, 0));
+        for (const [x, z] of [
+          [0.2, 0.09],
+          [0.2, -0.09],
+          [-0.2, 0.09],
+          [-0.2, -0.09],
+        ])
+          g.add(this._mesh(legGeo, dark, x, 0.17, z));
+        g.add(
+          this._mesh(
+            this._geo('hdHead', () => new THREE.BoxGeometry(0.24, 0.2, 0.2)),
+            dark,
+            0.38,
+            0.66,
+            0
+          )
+        );
+        g.add(
+          this._mesh(
+            this._geo('hdSnout', () => new THREE.BoxGeometry(0.16, 0.1, 0.12)),
+            dark,
+            0.54,
+            0.62,
+            0
+          )
+        );
         const earGeo = this._geo('hdEar', () => new THREE.ConeGeometry(0.05, 0.2, 4));
         g.add(this._mesh(earGeo, gold, 0.36, 0.84, 0.06));
         g.add(this._mesh(earGeo, gold, 0.36, 0.84, -0.06));
-        const tail = this._mesh(this._geo('hdTail', () => new THREE.BoxGeometry(0.25, 0.05, 0.05)), gold, -0.38, 0.52, 0);
+        const tail = this._mesh(
+          this._geo('hdTail', () => new THREE.BoxGeometry(0.25, 0.05, 0.05)),
+          gold,
+          -0.38,
+          0.52,
+          0
+        );
         tail.rotation.z = 0.5;
         g.add(tail);
         const eg = this._geo('hdEye', () => new THREE.BoxGeometry(0.03, 0.03, 0.03));
@@ -421,12 +689,22 @@ export class Assets {
         break;
       }
       case 'swarm': {
-        const loc = this._std('locust', { color: p.hex('warning', -0.25, 0.75), roughness: 0.6, emissive: p.hex('canvas', 0.04) });
+        const loc = this._std('locust', {
+          color: p.hex('warning', -0.25, 0.75),
+          roughness: 0.6,
+          emissive: p.hex('canvas', 0.04),
+        });
         const pg = this._geo('swPart', () => new THREE.SphereGeometry(0.06, 6, 4));
         const parts = [];
         for (let i = 0; i < 14; i++) {
           const m = this._mesh(pg, loc);
-          const pt = { m, bx: (Math.random() - 0.5) * 0.6, by: 0.2 + Math.random() * 0.45, bz: (Math.random() - 0.5) * 0.6, ph: Math.random() * 10 };
+          const pt = {
+            m,
+            bx: (Math.random() - 0.5) * 0.6,
+            by: 0.2 + Math.random() * 0.45,
+            bz: (Math.random() - 0.5) * 0.6,
+            ph: Math.random() * 10,
+          };
           m.scale.set(1.4, 0.7, 0.7);
           parts.push(pt);
           g.add(m);
@@ -442,10 +720,30 @@ export class Assets {
   // ---------- devices ----------
   _bombBody(parent, s = 1) {
     const p = this.palette;
-    const black = this._std('bombBlack', { color: p.hex('canvas', 0.02, 0.25), metalness: 0.5, roughness: 0.4 });
+    const black = this._std('bombBlack', {
+      color: p.hex('canvas', 0.02, 0.25),
+      metalness: 0.5,
+      roughness: 0.4,
+    });
     const fuse = this._std('fuse', { color: p.hex('wall', -0.04), roughness: 0.9 });
-    parent.add(this._mesh(this._geo('bombBody', () => new THREE.SphereGeometry(0.26, 16, 12)), black, 0, 0.27 * s, 0));
-    parent.add(this._mesh(this._geo('bombFuse', () => new THREE.CylinderGeometry(0.03, 0.03, 0.14, 6)), fuse, 0, 0.56 * s, 0));
+    parent.add(
+      this._mesh(
+        this._geo('bombBody', () => new THREE.SphereGeometry(0.26, 16, 12)),
+        black,
+        0,
+        0.27 * s,
+        0
+      )
+    );
+    parent.add(
+      this._mesh(
+        this._geo('bombFuse', () => new THREE.CylinderGeometry(0.03, 0.03, 0.14, 6)),
+        fuse,
+        0,
+        0.56 * s,
+        0
+      )
+    );
     const spark = this._spark();
     spark.position.y = 0.64 * s;
     parent.add(spark);
@@ -459,24 +757,85 @@ export class Assets {
     if (type === 'bomb') {
       spark = this._bombBody(g);
     } else if (type === 'incendiary') {
-      const red = this._std('incRed', { color: p.hex('danger', -0.16, 1.05), roughness: 0.5, emissive: p.hex('danger', -0.45) });
-      const cap = this._std('incCap', { color: p.hex('surface2', 0, 0.25), metalness: 0.6, roughness: 0.4 });
-      g.add(this._mesh(this._geo('incBody', () => new THREE.CylinderGeometry(0.15, 0.15, 0.4, 12)), red, 0, 0.2, 0));
-      g.add(this._mesh(this._geo('incCap', () => new THREE.CylinderGeometry(0.16, 0.16, 0.06, 12)), cap, 0, 0.42, 0));
+      const red = this._std('incRed', {
+        color: p.hex('danger', -0.16, 1.05),
+        roughness: 0.5,
+        emissive: p.hex('danger', -0.45),
+      });
+      const cap = this._std('incCap', {
+        color: p.hex('surface2', 0, 0.25),
+        metalness: 0.6,
+        roughness: 0.4,
+      });
+      g.add(
+        this._mesh(
+          this._geo('incBody', () => new THREE.CylinderGeometry(0.15, 0.15, 0.4, 12)),
+          red,
+          0,
+          0.2,
+          0
+        )
+      );
+      g.add(
+        this._mesh(
+          this._geo('incCap', () => new THREE.CylinderGeometry(0.16, 0.16, 0.06, 12)),
+          cap,
+          0,
+          0.42,
+          0
+        )
+      );
       spark = this._spark();
       spark.position.y = 0.5;
       g.add(spark);
     } else {
-      const olive = this._std('shapedOlive', { color: p.hex('success', -0.28, 0.75), roughness: 0.6, metalness: 0.3 });
-      const arrowMat = this._basic('arrow', { color: p.hex('mult2'), transparent: true, opacity: 0.85, depthWrite: false });
-      g.add(this._mesh(this._geo('shBase', () => new THREE.CylinderGeometry(0.3, 0.34, 0.2, 6)), olive, 0, 0.1, 0));
-      g.add(this._mesh(this._geo('shCone', () => new THREE.ConeGeometry(0.2, 0.25, 6)), olive, 0, 0.32, 0));
-      const arrow = this._mesh(this._geo('shArrow', () => {
-        const s = new THREE.Shape();
-        s.moveTo(0.75, 0); s.lineTo(0.38, 0.22); s.lineTo(0.38, 0.08); s.lineTo(0.2, 0.08);
-        s.lineTo(0.2, -0.08); s.lineTo(0.38, -0.08); s.lineTo(0.38, -0.22); s.lineTo(0.75, 0);
-        return new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2);
-      }), arrowMat, 0, 0.03, 0);
+      const olive = this._std('shapedOlive', {
+        color: p.hex('success', -0.28, 0.75),
+        roughness: 0.6,
+        metalness: 0.3,
+      });
+      const arrowMat = this._basic('arrow', {
+        color: p.hex('mult2'),
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false,
+      });
+      g.add(
+        this._mesh(
+          this._geo('shBase', () => new THREE.CylinderGeometry(0.3, 0.34, 0.2, 6)),
+          olive,
+          0,
+          0.1,
+          0
+        )
+      );
+      g.add(
+        this._mesh(
+          this._geo('shCone', () => new THREE.ConeGeometry(0.2, 0.25, 6)),
+          olive,
+          0,
+          0.32,
+          0
+        )
+      );
+      const arrow = this._mesh(
+        this._geo('shArrow', () => {
+          const s = new THREE.Shape();
+          s.moveTo(0.75, 0);
+          s.lineTo(0.38, 0.22);
+          s.lineTo(0.38, 0.08);
+          s.lineTo(0.2, 0.08);
+          s.lineTo(0.2, -0.08);
+          s.lineTo(0.38, -0.08);
+          s.lineTo(0.38, -0.22);
+          s.lineTo(0.75, 0);
+          return new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2);
+        }),
+        arrowMat,
+        0,
+        0.03,
+        0
+      );
       g.add(arrow);
       spark = this._spark();
       spark.position.y = 0.5;
@@ -496,35 +855,96 @@ export class Assets {
     g.userData.inner = inner;
     const hex = this._pickupColorHex(type);
     const glow = this._basic('glow' + type, {
-      color: hex, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false,
+      color: hex,
+      transparent: true,
+      opacity: 0.35,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
     });
-    g.add(this._mesh(this._geo('glowDisc', () => new THREE.CircleGeometry(0.55, 24).rotateX(-Math.PI / 2)), glow, 0, 0.02, 0));
+    g.add(
+      this._mesh(
+        this._geo('glowDisc', () => new THREE.CircleGeometry(0.55, 24).rotateX(-Math.PI / 2)),
+        glow,
+        0,
+        0.02,
+        0
+      )
+    );
 
     switch (type) {
       case PICKUP.BOMB: {
-        const b = new THREE.Group(); b.position.y = -0.3; b.scale.setScalar(0.85);
-        this._bombBody(b); inner.add(b); break;
+        const b = new THREE.Group();
+        b.position.y = -0.3;
+        b.scale.setScalar(0.85);
+        this._bombBody(b);
+        inner.add(b);
+        break;
       }
       case PICKUP.INCENDIARY:
       case PICKUP.SHAPED: {
         const d = this.makeDevice(type === PICKUP.INCENDIARY ? 'incendiary' : 'shapedCharge');
-        d.position.y = -0.3; d.scale.setScalar(0.85);
-        inner.add(d); break;
+        d.position.y = -0.3;
+        d.scale.setScalar(0.85);
+        inner.add(d);
+        break;
       }
       case PICKUP.MULT2:
       case PICKUP.MULT3: {
-        const mat = this._std('mult' + type, { color: hex, emissive: hex, emissiveIntensity: 0.8, metalness: 0.3, roughness: 0.4 });
-        inner.add(this._mesh(this._geo('multRing', () => new THREE.TorusGeometry(0.24, 0.06, 8, 24)), mat));
-        const label = this._label(type === PICKUP.MULT2 ? '×2' : '×3', type === PICKUP.MULT2 ? 'mult2' : 'mult3');
+        const mat = this._std('mult' + type, {
+          color: hex,
+          emissive: hex,
+          emissiveIntensity: 0.8,
+          metalness: 0.3,
+          roughness: 0.4,
+        });
+        inner.add(
+          this._mesh(
+            this._geo('multRing', () => new THREE.TorusGeometry(0.24, 0.06, 8, 24)),
+            mat
+          )
+        );
+        const label = this._label(
+          type === PICKUP.MULT2 ? '×2' : '×3',
+          type === PICKUP.MULT2 ? 'mult2' : 'mult3'
+        );
         label.position.y = 0.45;
         g.add(label);
         break;
       }
       case PICKUP.ANKH: {
-        const gold = this._std('ankhGold', { color: p.hex('coin'), metalness: 0.7, roughness: 0.25, emissive: p.hex('coin', -0.35) });
-        inner.add(this._mesh(this._geo('ankhLoop', () => new THREE.TorusGeometry(0.12, 0.045, 8, 16)), gold, 0, 0.18, 0));
-        inner.add(this._mesh(this._geo('ankhStem', () => new THREE.BoxGeometry(0.08, 0.36, 0.08)), gold, 0, -0.1, 0));
-        inner.add(this._mesh(this._geo('ankhBar', () => new THREE.BoxGeometry(0.34, 0.08, 0.08)), gold, 0, 0.03, 0));
+        const gold = this._std('ankhGold', {
+          color: p.hex('coin'),
+          metalness: 0.7,
+          roughness: 0.25,
+          emissive: p.hex('coin', -0.35),
+        });
+        inner.add(
+          this._mesh(
+            this._geo('ankhLoop', () => new THREE.TorusGeometry(0.12, 0.045, 8, 16)),
+            gold,
+            0,
+            0.18,
+            0
+          )
+        );
+        inner.add(
+          this._mesh(
+            this._geo('ankhStem', () => new THREE.BoxGeometry(0.08, 0.36, 0.08)),
+            gold,
+            0,
+            -0.1,
+            0
+          )
+        );
+        inner.add(
+          this._mesh(
+            this._geo('ankhBar', () => new THREE.BoxGeometry(0.34, 0.08, 0.08)),
+            gold,
+            0,
+            0.03,
+            0
+          )
+        );
         break;
       }
     }

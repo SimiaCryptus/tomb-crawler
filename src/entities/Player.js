@@ -3,8 +3,10 @@ import { neighbor, opposite, dirCount } from '../hex/Hex.js';
 
 export class Player {
   constructor(q, r) {
-    this.cq = q; this.cr = r;     // cell being left / currently in
-    this.nq = q; this.nr = r;     // target cell while moving
+    this.cq = q;
+    this.cr = r; // cell being left / currently in
+    this.nq = q;
+    this.nr = r; // target cell while moving
     this.t = 0;
     this.moving = false;
     this.dir = -1;
@@ -14,7 +16,7 @@ export class Player {
     this.lives = CONFIG.START_LIVES;
     this.invuln = 0;
     this.speed = CONFIG.PLAYER_SPEED;
-    this.autoCorner = false;      // follow single-exit bends (first-person mode)
+    this.autoCorner = false; // follow single-exit bends (first-person mode)
   }
 
   queue(d, buffer = CONFIG.TURN_BUFFER) {
@@ -31,9 +33,12 @@ export class Player {
     }
     // Instant reversal mid-step.
     if (this.moving && this.buffered >= 0 && this.buffered === opposite(this.dir)) {
-      const q = this.cq, r = this.cr;
-      this.cq = this.nq; this.cr = this.nr;
-      this.nq = q; this.nr = r;
+      const q = this.cq,
+        r = this.cr;
+      this.cq = this.nq;
+      this.cr = this.nr;
+      this.nq = q;
+      this.nr = r;
       this.t = 1 - this.t;
       this.dir = this.buffered;
       this.facing = this.dir;
@@ -44,10 +49,14 @@ export class Player {
     this.t += this.speed * dt;
     while (this.t >= 1) {
       this.t -= 1;
-      this.cq = this.nq; this.cr = this.nr;
+      this.cq = this.nq;
+      this.cr = this.nr;
       this.moving = false;
       onEnter(this.cq, this.cr);
-      if (!this._tryStart(world)) { this.t = 0; break; }
+      if (!this._tryStart(world)) {
+        this.t = 0;
+        break;
+      }
     }
   }
 
@@ -55,7 +64,11 @@ export class Player {
     let d = -1;
     if (this.buffered >= 0) {
       const [q, r] = neighbor(this.cq, this.cr, this.buffered);
-      if (world.isWalkable(q, r)) { d = this.buffered; this.buffered = -1; this.bufferTimer = 0; }
+      if (world.isWalkable(q, r)) {
+        d = this.buffered;
+        this.buffered = -1;
+        this.bufferTimer = 0;
+      }
     }
     if (d < 0 && this.dir >= 0) {
       const [q, r] = neighbor(this.cq, this.cr, this.dir);
@@ -64,20 +77,28 @@ export class Player {
     if (d < 0 && this.dir >= 0 && this.autoCorner) {
       // Blocked ahead: if exactly one non-reverse exit exists, take it.
       const back = opposite(this.dir);
-      let only = -1, n = 0;
+      let only = -1,
+        n = 0;
       const nDirs = dirCount();
       for (let k = 0; k < nDirs; k++) {
         if (k === back || k === this.dir) continue;
         const [q, r] = neighbor(this.cq, this.cr, k);
-        if (world.isWalkable(q, r)) { only = k; n++; }
+        if (world.isWalkable(q, r)) {
+          only = k;
+          n++;
+        }
       }
       if (n === 1) d = only;
     }
-    if (d < 0) { this.dir = -1; return false; }
+    if (d < 0) {
+      this.dir = -1;
+      return false;
+    }
     this.dir = d;
     this.facing = d;
     const [q, r] = neighbor(this.cq, this.cr, d);
-    this.nq = q; this.nr = r;
+    this.nq = q;
+    this.nr = r;
     this.moving = true;
     return true;
   }

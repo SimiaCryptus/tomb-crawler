@@ -9,7 +9,10 @@ function lerpAngle(a, b, k) {
 
 export class Renderer {
   constructor(host, palette) {
-    const gl = (this.gl = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }));
+    const gl = (this.gl = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance',
+    }));
     gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.VIEW.maxPixelRatio));
     gl.outputColorSpace = THREE.SRGBColorSpace;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
@@ -112,7 +115,9 @@ export class Renderer {
   }
 
   _applyFog() {
-    const V = CONFIG.VIEW, s = this.view.fog, fog = this.scene.fog;
+    const V = CONFIG.VIEW,
+      s = this.view.fog,
+      fog = this.scene.fog;
     if (this.mode === 'fps') {
       fog.near = V.fpFogNear * s;
       fog.far = V.fpFogFar * s;
@@ -124,7 +129,8 @@ export class Renderer {
   }
 
   resize() {
-    const w = window.innerWidth, h = window.innerHeight;
+    const w = window.innerWidth,
+      h = window.innerHeight;
     this.gl.setSize(w, h);
     this.aspect = w / h;
     for (const cam of [this.persp, this.fpCam]) {
@@ -141,7 +147,8 @@ export class Renderer {
   }
 
   _shake(dt) {
-    let sx = 0, sy = 0;
+    let sx = 0,
+      sy = 0;
     if (this.shakeAmt > 0.001) {
       sx = (Math.random() - 0.5) * this.shakeAmt;
       sy = (Math.random() - 0.5) * this.shakeAmt;
@@ -153,7 +160,8 @@ export class Renderer {
   follow(x, z, dirX, dirZ, dt, snap = false) {
     const C = CONFIG.CAMERA;
     if (snap) this._fpSnap = true;
-    const tx = x + dirX * C.lookAhead, tz = z + dirZ * C.lookAhead;
+    const tx = x + dirX * C.lookAhead,
+      tz = z + dirZ * C.lookAhead;
     const k = snap ? 1 : 1 - Math.exp(-dt * C.damping);
     this.target.x += (tx - this.target.x) * k;
     this.target.z += (tz - this.target.z) * k;
@@ -161,7 +169,11 @@ export class Renderer {
     const D = this.view.distance * (this.aspect < 1 ? 1.35 : 1);
     const [sx, sy] = this._shake(dt);
     const cam = this.camera === this.fpCam ? this.persp : this.camera;
-    cam.position.set(this.target.x + sx, D * Math.cos(tilt) + sy, this.target.z + D * Math.sin(tilt));
+    cam.position.set(
+      this.target.x + sx,
+      D * Math.cos(tilt) + sy,
+      this.target.z + D * Math.sin(tilt)
+    );
     cam.lookAt(this.target.x + sx * 0.5, 0, this.target.z);
   }
 
@@ -171,10 +183,12 @@ export class Renderer {
     const k = this._fpSnap ? 1 : 1 - Math.exp(-dt * C.fpTurnDamping);
     this._fpSnap = false;
     this.fpYaw = lerpAngle(this.fpYaw, yaw, k);
-    const cx = Math.cos(this.fpYaw), cz = Math.sin(this.fpYaw);
+    const cx = Math.cos(this.fpYaw),
+      cz = Math.sin(this.fpYaw);
     const [sx, sy] = this._shake(dt);
     const eye = C.eyeHeight + bob;
-    const px = x - cx * C.fpBack, pz = z - cz * C.fpBack;
+    const px = x - cx * C.fpBack,
+      pz = z - cz * C.fpBack;
     this.fpCam.position.set(px + sx * 0.2, eye + sy * 0.2, pz);
     this.fpCam.lookAt(px + cx * 4, eye - C.fpPitch * 4, pz + cz * 4);
     this.target.set(x, 0, z);
@@ -182,7 +196,8 @@ export class Renderer {
 
   setTorch(x, z, t) {
     this.torch.position.set(x, 2.6, z);
-    this.torch.intensity = this.torchBaseIntensity * (0.92 + 0.05 * Math.sin(t * 13) + 0.03 * Math.sin(t * 29));
+    this.torch.intensity =
+      this.torchBaseIntensity * (0.92 + 0.05 * Math.sin(t * 13) + 0.03 * Math.sin(t * 29));
   }
 
   addShake(a) {

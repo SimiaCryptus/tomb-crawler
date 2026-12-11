@@ -18,9 +18,16 @@ export class Particles {
     this.colAttr = new THREE.BufferAttribute(this.col, 3).setUsage(THREE.DynamicDrawUsage);
     geo.setAttribute('position', this.posAttr);
     geo.setAttribute('color', this.colAttr);
-    this.points = new THREE.Points(geo, new THREE.PointsMaterial({
-      size: 0.25, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    }));
+    this.points = new THREE.Points(
+      geo,
+      new THREE.PointsMaterial({
+        size: 0.25,
+        vertexColors: true,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+    );
     this.points.frustumCulled = false;
     scene.add(this.points);
     this.next = 0;
@@ -36,11 +43,15 @@ export class Particles {
       const a = Math.random() * Math.PI * 2;
       const up = Math.random();
       const s = speed * (0.3 + Math.random() * 0.7);
-      this.pos[j] = x; this.pos[j + 1] = y; this.pos[j + 2] = z;
+      this.pos[j] = x;
+      this.pos[j + 1] = y;
+      this.pos[j + 2] = z;
       this.vel[j] = Math.cos(a) * s * (1 - up * 0.5);
       this.vel[j + 1] = up * s * 1.2 + 1;
       this.vel[j + 2] = Math.sin(a) * s * (1 - up * 0.5);
-      this.base[j] = _c.r; this.base[j + 1] = _c.g; this.base[j + 2] = _c.b;
+      this.base[j] = _c.r;
+      this.base[j + 1] = _c.g;
+      this.base[j + 2] = _c.b;
       this.life[i] = this.maxLife[i] = 0.5 + Math.random() * 0.6;
     }
     this.active = true;
@@ -53,7 +64,10 @@ export class Particles {
       if (this.life[i] <= 0) continue;
       this.life[i] -= dt;
       const j = i * 3;
-      if (this.life[i] <= 0) { this.pos[j + 1] = -1000; continue; }
+      if (this.life[i] <= 0) {
+        this.pos[j + 1] = -1000;
+        continue;
+      }
       any = true;
       this.vel[j + 1] -= 9 * dt;
       this.pos[j] += this.vel[j] * dt;
@@ -62,7 +76,8 @@ export class Particles {
       if (this.pos[j + 1] < 0.05) {
         this.pos[j + 1] = 0.05;
         this.vel[j + 1] *= -0.3;
-        this.vel[j] *= 0.7; this.vel[j + 2] *= 0.7;
+        this.vel[j] *= 0.7;
+        this.vel[j + 2] *= 0.7;
       }
       const f = this.life[i] / this.maxLife[i];
       this.col[j] = this.base[j] * f;
@@ -75,7 +90,10 @@ export class Particles {
   }
 
   clear() {
-    for (let i = 0; i < MAX; i++) { this.life[i] = 0; this.pos[i * 3 + 1] = -1000; }
+    for (let i = 0; i < MAX; i++) {
+      this.life[i] = 0;
+      this.pos[i * 3 + 1] = -1000;
+    }
     this.posAttr.needsUpdate = true;
     this.active = false;
   }

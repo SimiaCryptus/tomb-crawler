@@ -21,19 +21,33 @@ export function hash32(...values) {
     h = (h << 13) | (h >>> 19);
     h = (Math.imul(h, 5) + 0xe6546b64) | 0;
   }
-  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b);
-  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
   h ^= h >>> 16;
   return h >>> 0;
 }
 
 export class Rng {
-  constructor(seed) { this._next = mulberry32(seed); }
-  float() { return this._next(); }
-  range(a, b) { return a + (b - a) * this._next(); }
-  int(a, b) { return a + Math.floor(this._next() * (b - a + 1)); }
-  chance(p) { return this._next() < p; }
-  pick(arr) { return arr[Math.floor(this._next() * arr.length)]; }
+  constructor(seed) {
+    this._next = mulberry32(seed);
+  }
+  float() {
+    return this._next();
+  }
+  range(a, b) {
+    return a + (b - a) * this._next();
+  }
+  int(a, b) {
+    return a + Math.floor(this._next() * (b - a + 1));
+  }
+  chance(p) {
+    return this._next() < p;
+  }
+  pick(arr) {
+    return arr[Math.floor(this._next() * arr.length)];
+  }
   shuffle(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(this._next() * (i + 1));

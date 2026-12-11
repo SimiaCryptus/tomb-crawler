@@ -5,7 +5,17 @@ import { CONFIG } from '../../config.js';
 import { hash32 } from '../../core/Rng.js';
 import { DIRS, dirCount, isSquare } from '../../hex/Hex.js';
 import { CELL } from '../Chunk.js';
-import { S, N, getNeigh, colOf, rowOf, inChunk, localIndex, addPocket, openEdgePortals } from './Context.js';
+import {
+  S,
+  N,
+  getNeigh,
+  colOf,
+  rowOf,
+  inChunk,
+  localIndex,
+  addPocket,
+  openEdgePortals,
+} from './Context.js';
 
 export const CavernsGenerator = {
   id: 'caverns',
@@ -13,9 +23,11 @@ export const CavernsGenerator = {
   description: 'Flooded natural caves: wide organic chambers, narrow squeezes and stone pillars.',
 
   generate(ctx) {
-    const G = CONFIG.GEN, C = G.caverns;
+    const G = CONFIG.GEN,
+      C = G.caverns;
     const { rng, type, reserved } = ctx;
-    const oq = ctx.cq * S, or = ctx.cr * S;
+    const oq = ctx.cq * S,
+      or = ctx.cr * S;
     const noise = (gq, gr) => hash32(ctx.seed, gq, gr, 0xca7e) / 4294967296 < C.fill;
 
     if (!ctx.isOriginChunk && rng.chance(G.pocketChance)) {
@@ -31,15 +43,23 @@ export const CavernsGenerator = {
     const wallAt = isSquare() ? 3 : C.wallAt;
     const floorAt = isSquare() ? 1 : C.floorAt;
 
-    let cur = Uint8Array.from(type), next = new Uint8Array(N);
+    let cur = Uint8Array.from(type),
+      next = new Uint8Array(N);
     for (let s = 0; s < C.steps; s++) {
       for (let i = 0; i < N; i++) {
-        if (reserved[i]) { next[i] = cur[i]; continue; }
-        const lq = colOf(i), lr = rowOf(i);
+        if (reserved[i]) {
+          next[i] = cur[i];
+          continue;
+        }
+        const lq = colOf(i),
+          lr = rowOf(i);
         let walls = 0;
         for (const [dq, dr] of DIRS) {
-          const q = lq + dq, r = lr + dr;
-          const floor = inChunk(q, r) ? cur[localIndex(q, r)] === CELL.FLOOR : noise(oq + q, or + r);
+          const q = lq + dq,
+            r = lr + dr;
+          const floor = inChunk(q, r)
+            ? cur[localIndex(q, r)] === CELL.FLOOR
+            : noise(oq + q, or + r);
           if (!floor) walls++;
         }
         next[i] = walls >= wallAt ? CELL.WALL : walls <= floorAt ? CELL.FLOOR : cur[i];

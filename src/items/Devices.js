@@ -6,7 +6,10 @@ function losClear(world, q1, r1, q2, r2) {
     const pts = line(q1, r1, q2, r2, nudge);
     let ok = true;
     for (let i = 1; i < pts.length - 1; i++) {
-      if (!world.isWalkable(pts[i][0], pts[i][1])) { ok = false; break; }
+      if (!world.isWalkable(pts[i][0], pts[i][1])) {
+        ok = false;
+        break;
+      }
     }
     if (ok) return true;
   }
@@ -66,12 +69,24 @@ export class DeviceManager {
     this.nextId = 1;
   }
 
-  occupied(q, r) { return this.list.some((d) => d.q === q && d.r === r); }
+  occupied(q, r) {
+    return this.list.some((d) => d.q === q && d.r === r);
+  }
 
   place(type, q, r, facing) {
     if (this.occupied(q, r)) return null;
     const cfg = CONFIG.DEVICES[type];
-    const d = { id: this.nextId++, type, q, r, facing, fuse: cfg.fuse, maxFuse: cfg.fuse, tick: 0, done: false };
+    const d = {
+      id: this.nextId++,
+      type,
+      q,
+      r,
+      facing,
+      fuse: cfg.fuse,
+      maxFuse: cfg.fuse,
+      tick: 0,
+      done: false,
+    };
     this.list.push(d);
     this.game.events.emit('devicePlaced', d);
     return d;
@@ -81,7 +96,15 @@ export class DeviceManager {
     const w = this.game.world;
     const C = CONFIG.DEVICES;
     if (d.type === 'bomb') return blastShape(w, d.q, d.r, C.bomb.radius);
-    if (d.type === 'shapedCharge') return blastShape(w, d.q, d.r, C.shapedCharge.radius, d.facing, C.shapedCharge.forwardHalfAngle);
+    if (d.type === 'shapedCharge')
+      return blastShape(
+        w,
+        d.q,
+        d.r,
+        C.shapedCharge.radius,
+        d.facing,
+        C.shapedCharge.forwardHalfAngle
+      );
     return fireShape(w, d.q, d.r, C.incendiary);
   }
 

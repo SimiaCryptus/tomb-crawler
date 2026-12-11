@@ -4,7 +4,12 @@ import { Loop } from './Loop.js';
 import { randomSeed, dailySeed } from './Rng.js';
 import { World } from '../world/World.js';
 import { CELL, ITEM, PICKUP } from '../world/Chunk.js';
-import { getGenerator, generatorForSeed, listGenerators, DEFAULT_GENERATOR } from '../world/gen/registry.js';
+import {
+  getGenerator,
+  generatorForSeed,
+  listGenerators,
+  DEFAULT_GENERATOR,
+} from '../world/gen/registry.js';
 import { Player } from '../entities/Player.js';
 import { EnemyManager } from '../entities/EnemyManager.js';
 import { DeviceManager } from '../items/Devices.js';
@@ -19,7 +24,16 @@ import { Input } from '../input/Input.js';
 import { Hud } from '../ui/Hud.js';
 import { Screens } from '../ui/Screens.js';
 import { AudioFx } from '../audio/Audio.js';
-import { distance, toWorld, dirVector, dirAngle, key, opposite, dirCount, setTopology } from '../hex/Hex.js';
+import {
+  distance,
+  toWorld,
+  dirVector,
+  dirAngle,
+  key,
+  opposite,
+  dirCount,
+  setTopology,
+} from '../hex/Hex.js';
 import { themes, defaultTheme } from '../../themes.js';
 import { createThemeSync } from '../color/themeSync.js';
 import { buildPalette } from '../color/palette.js';
@@ -27,8 +41,12 @@ import { createUrlSettings, parsers } from '../urlSettings.js';
 
 const LS_KEY = 'tombCrawler.v1';
 const PICKUP_LABEL = {
-  [PICKUP.BOMB]: '+Bomb', [PICKUP.INCENDIARY]: '+Incendiary', [PICKUP.SHAPED]: '+Shaped charge',
-  [PICKUP.MULT2]: '×2!', [PICKUP.MULT3]: '×3!', [PICKUP.ANKH]: '+Life',
+  [PICKUP.BOMB]: '+Bomb',
+  [PICKUP.INCENDIARY]: '+Incendiary',
+  [PICKUP.SHAPED]: '+Shaped charge',
+  [PICKUP.MULT2]: '×2!',
+  [PICKUP.MULT3]: '×3!',
+  [PICKUP.ANKH]: '+Life',
 };
 const CAMERA_MODES = ['perspective', 'ortho', 'fps'];
 
@@ -56,7 +74,10 @@ export class Game {
         },
         touch: { default: 'right', parse: parsers.enumOf(['right', 'left'], 'right') },
         tilt: { default: CONFIG.CAMERA.tilt, parse: parsers.int(10, 75, CONFIG.CAMERA.tilt) },
-        distance: { default: CONFIG.CAMERA.distance, parse: parsers.int(10, 32, CONFIG.CAMERA.distance) },
+        distance: {
+          default: CONFIG.CAMERA.distance,
+          parse: parsers.int(10, 32, CONFIG.CAMERA.distance),
+        },
         fov: { default: CONFIG.CAMERA.fov, parse: parsers.int(30, 80, CONFIG.CAMERA.fov) },
         fpFov: { default: CONFIG.CAMERA.fpFov, parse: parsers.int(50, 100, CONFIG.CAMERA.fpFov) },
         wallHeight: {
@@ -85,7 +106,7 @@ export class Game {
           default: null,
           parse: (raw) => {
             const n = Number.parseInt(raw, 10);
-            return Number.isFinite(n) && n >= 0 ? (n >>> 0) : null;
+            return Number.isFinite(n) && n >= 0 ? n >>> 0 : null;
           },
           serialize: (v) => (v === null || v === undefined ? null : String(v >>> 0)),
         },
@@ -116,10 +137,16 @@ export class Game {
     const autostart = parsers.bool(rawParams.get('autostart') || '') || rawParams.has('room');
 
     this.settings = Object.assign(
-      { classic: false, volume: 0.7, camera: 'perspective', touch: 'right', generator: DEFAULT_GENERATOR },
+      {
+        classic: false,
+        volume: 0.7,
+        camera: 'perspective',
+        touch: 'right',
+        generator: DEFAULT_GENERATOR,
+      },
       viewDefaults(),
       this.store.settings || {},
-      urlOverrides,
+      urlOverrides
     );
     this.settings.classic = Boolean(this.settings.classic);
     setTopology(this.settings.classic ? 'square' : 'hex');
@@ -165,7 +192,11 @@ export class Game {
     if (rawParams.get('mode') === 'classic' && !rawParams.has('classic') && this.urlSettings) {
       this.urlSettings.write({ classic: true });
     }
-    const bootSeed = this.daily ? dailySeed() : (this._customSeed !== null ? this._customSeed : randomSeed());
+    const bootSeed = this.daily
+      ? dailySeed()
+      : this._customSeed !== null
+        ? this._customSeed
+        : randomSeed();
     this.newRun(bootSeed, this.daily);
     this.setState(autostart ? 'playing' : 'title');
 
@@ -186,7 +217,7 @@ export class Game {
           fog: next.fog,
         },
         false,
-        false,
+        false
       );
       if (modeChanged) {
         setTopology(this.classic ? 'square' : 'hex');
@@ -201,12 +232,20 @@ export class Game {
       if (document.hidden && this.state === 'playing') this.setState('paused');
     });
 
-    this.loop = new Loop((dt) => this.update(dt), (dt) => this.render(dt), CONFIG.TICK_RATE);
+    this.loop = new Loop(
+      (dt) => this.update(dt),
+      (dt) => this.render(dt),
+      CONFIG.TICK_RATE
+    );
     this.loop.start();
   }
 
-  get firstPerson() { return this.settings.camera === 'fps'; }
-  get classic() { return Boolean(this.settings.classic); }
+  get firstPerson() {
+    return this.settings.camera === 'fps';
+  }
+  get classic() {
+    return Boolean(this.settings.classic);
+  }
 
   setClassicMode(enabled) {
     const next = Boolean(enabled);
@@ -219,7 +258,8 @@ export class Game {
     if (this.state === 'title') this.screens.fillTitle(this.store, this.classic);
     if (this.screens) {
       this.screens.fillSettings(this.settings);
-      if (this.state === 'paused') this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
+      if (this.state === 'paused')
+        this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
     }
   }
 
@@ -234,8 +274,14 @@ export class Game {
 
   closeTopModal() {
     const a = this.screens && this.screens.active;
-    if (a === 'help') { this.action('help-close'); return true; }
-    if (a === 'settings') { this.action('settings-back'); return true; }
+    if (a === 'help') {
+      this.action('help-close');
+      return true;
+    }
+    if (a === 'settings') {
+      this.action('settings-back');
+      return true;
+    }
     return false;
   }
 
@@ -262,10 +308,18 @@ export class Game {
 
   // ---------- persistence ----------
   _load() {
-    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch { return {}; }
+    try {
+      return JSON.parse(localStorage.getItem(LS_KEY)) || {};
+    } catch {
+      return {};
+    }
   }
   _save() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(this.store)); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(this.store));
+    } catch {
+      /* ignore */
+    }
   }
 
   applySettings(s, save = true, syncUrl = save) {
@@ -277,8 +331,11 @@ export class Game {
     const mode = st.camera === 'ortho' ? 'ortho' : st.camera === 'fps' ? 'fps' : 'persp';
     this.renderer.setMode(mode);
     this.renderer.setView({
-      tilt: Number(st.tilt), distance: Number(st.distance), fov: Number(st.fov),
-      fpFov: Number(st.fpFov), fog: Number(st.fog),
+      tilt: Number(st.tilt),
+      distance: Number(st.distance),
+      fov: Number(st.fov),
+      fpFov: Number(st.fpFov),
+      fog: Number(st.fog),
     });
     const wh = Number(st.wallHeight);
     if (Number.isFinite(wh) && wh > 0 && wh !== this.assets.wallHeight) {
@@ -306,7 +363,9 @@ export class Game {
     }
   }
 
-  _autoCorner() { return this.firstPerson && CONFIG.FIRST_PERSON.autoCorner; }
+  _autoCorner() {
+    return this.firstPerson && CONFIG.FIRST_PERSON.autoCorner;
+  }
 
   cycleCamera() {
     const i = CAMERA_MODES.indexOf(this.settings.camera);
@@ -322,9 +381,10 @@ export class Game {
 
     this.seed = seed;
     this.daily = daily;
-    this.generatorId = daily || this.settings.generator === 'random'
-      ? generatorForSeed(seed)
-      : getGenerator(this.settings.generator).id;
+    this.generatorId =
+      daily || this.settings.generator === 'random'
+        ? generatorForSeed(seed)
+        : getGenerator(this.settings.generator).id;
     this.world = new World(seed, this.generatorId);
     this.player = new Player(0, 0);
     this.player.autoCorner = this._autoCorner();
@@ -369,20 +429,29 @@ export class Game {
         this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily);
         this.setState('playing');
         break;
-      case 'resume': if (this.state === 'paused') this.setState('playing'); break;
+      case 'resume':
+        if (this.state === 'paused') this.setState('playing');
+        break;
       case 'quit':
         this._customSeed = null;
         if (this.urlSettings) this.urlSettings.write({ daily: false, seed: null });
         this.newRun(randomSeed(), false);
         this.setState('title');
         break;
-      case 'settings': this.screens.fillSettings(this.settings); this.screens.show('settings'); break;
+      case 'settings':
+        this.screens.fillSettings(this.settings);
+        this.screens.show('settings');
+        break;
       case 'settings-reset-view':
         this.applySettings(viewDefaults());
         this.screens.fillSettings(this.settings);
         break;
-      case 'settings-back': this.setState(this.state); break;
-      case 'help': this.toggleHelp(); break;
+      case 'settings-back':
+        this.setState(this.state);
+        break;
+      case 'help':
+        this.toggleHelp();
+        break;
       case 'help-close': {
         const ret = this._helpReturnState || this.state;
         this._helpReturnState = null;
@@ -398,7 +467,9 @@ export class Game {
   }
 
   // ---------- player commands ----------
-  queueDir(d) { if (this.state === 'playing') this.player.queue(d); }
+  queueDir(d) {
+    if (this.state === 'playing') this.player.queue(d);
+  }
 
   // First-person relative command: -1 left, +1 right, 0 forward, 3 turn back.
   turnRelative(delta) {
@@ -411,8 +482,12 @@ export class Game {
     p.queue(targetDir, CONFIG.FIRST_PERSON.turnBuffer);
   }
 
-  selectSlot(i) { this.inventory.select(i); }
-  cycleSlot() { this.inventory.cycle(); }
+  selectSlot(i) {
+    this.inventory.select(i);
+  }
+  cycleSlot() {
+    this.inventory.cycle();
+  }
 
   deploy() {
     if (this.state !== 'playing') return;
@@ -420,12 +495,18 @@ export class Game {
     let type = inv.selectedType;
     if (inv.counts[type] <= 0) {
       const i = DEVICE_TYPES.findIndex((t) => inv.counts[t] > 0);
-      if (i < 0) { this.events.emit('deployFail'); return; }
+      if (i < 0) {
+        this.events.emit('deployFail');
+        return;
+      }
       inv.select(i);
       type = inv.selectedType;
     }
     const [q, r] = this.player.logicalCell();
-    if (this.devices.occupied(q, r)) { this.events.emit('deployFail'); return; }
+    if (this.devices.occupied(q, r)) {
+      this.events.emit('deployFail');
+      return;
+    }
     inv.consume(type);
     this.devices.place(type, q, r, this.player.facing);
   }
@@ -459,7 +540,10 @@ export class Game {
       if (!e.alive) continue;
       const [eq, er] = e.floatPos();
       const [ex, ez] = toWorld(eq, er);
-      if (Math.hypot(ex - px, ez - pz) < CONFIG.HIT_RADIUS) { this.hurtPlayer('enemy'); break; }
+      if (Math.hypot(ex - px, ez - pz) < CONFIG.HIT_RADIUS) {
+        this.hurtPlayer('enemy');
+        break;
+      }
     }
   }
 
@@ -472,7 +556,10 @@ export class Game {
     const { activated, deactivated } = this.world.updateActive(cq, cr);
     for (const c of deactivated) {
       const v = this.chunkViews.get(c.key);
-      if (v) { v.dispose(); this.chunkViews.delete(c.key); }
+      if (v) {
+        v.dispose();
+        this.chunkViews.delete(c.key);
+      }
       this.enemies.onChunkDeactivated(c);
     }
     for (const c of activated) {
@@ -509,11 +596,18 @@ export class Game {
       return true;
     };
     switch (pk) {
-      case PICKUP.BOMB: return addDevice('bomb');
-      case PICKUP.INCENDIARY: return addDevice('incendiary');
-      case PICKUP.SHAPED: return addDevice('shapedCharge');
-      case PICKUP.MULT2: this.effects.mult.add(2, CONFIG.MULTIPLIERS[2]); return true;
-      case PICKUP.MULT3: this.effects.mult.add(3, CONFIG.MULTIPLIERS[3]); return true;
+      case PICKUP.BOMB:
+        return addDevice('bomb');
+      case PICKUP.INCENDIARY:
+        return addDevice('incendiary');
+      case PICKUP.SHAPED:
+        return addDevice('shapedCharge');
+      case PICKUP.MULT2:
+        this.effects.mult.add(2, CONFIG.MULTIPLIERS[2]);
+        return true;
+      case PICKUP.MULT3:
+        this.effects.mult.add(3, CONFIG.MULTIPLIERS[3]);
+        return true;
       case PICKUP.ANKH:
         if (this.player.lives >= CONFIG.MAX_LIVES) return false;
         this.player.lives++;
@@ -551,7 +645,10 @@ export class Game {
     const w = this.world;
     this.effects.fire.ignite(cells, this.time, CONFIG.DEVICES.incendiary.burnTime);
     for (const [q, r] of cells) {
-      if (w.getItem(q, r) !== ITEM.NONE) { w.setItem(q, r, ITEM.NONE); this.stats.wasted++; }
+      if (w.getItem(q, r) !== ITEM.NONE) {
+        w.setItem(q, r, ITEM.NONE);
+        this.stats.wasted++;
+      }
     }
     this.events.emit('fireStarted', { q: d.q, r: d.r, cells });
   }
@@ -582,8 +679,14 @@ export class Game {
     this._save();
     this.screens.fillGameOver({
       classic: this.classic,
-      score: this.score, best: this.store[bestKey] || 0, dist: this.stats.maxDist, bonus,
-      coins: this.stats.coins, wasted: this.stats.wasted, kills: this.stats.kills, newBest,
+      score: this.score,
+      best: this.store[bestKey] || 0,
+      dist: this.stats.maxDist,
+      bonus,
+      coins: this.stats.coins,
+      wasted: this.stats.wasted,
+      kills: this.stats.kills,
+      newBest,
       layout: getGenerator(this.generatorId).name,
     });
     this.audio.gameOver();
@@ -597,11 +700,13 @@ export class Game {
   }
 
   _bindEvents() {
-    const E = this.events, A = this.audio;
+    const E = this.events,
+      A = this.audio;
     E.on('coinCollected', (c) => {
       A.coin(c.mult, c.pile);
       const [x, z] = toWorld(c.q, c.r);
-      if (c.pile || c.mult > 1) this.hud.floater('+' + c.value, x, z, c.mult >= 3 ? 'x3' : c.mult >= 2 ? 'x2' : 'gold');
+      if (c.pile || c.mult > 1)
+        this.hud.floater('+' + c.value, x, z, c.mult >= 3 ? 'x3' : c.mult >= 2 ? 'x2' : 'gold');
       this.particles.burst(x, 0.5, z, this.palette.hex('coin'), c.pile ? 14 : 4, 1.5);
     });
     E.on('pickup', (p) => {
@@ -641,9 +746,17 @@ export class Game {
       this.hud.floater('+' + points, x, z, 'kill');
       this.particles.burst(x, 0.5, z, this.palette.hex('enemy'), 16, 2.5);
     });
-    E.on('playerHit', () => { A.hurt(); this.hud.hurt(); this.renderer.addShake(0.5); });
-    E.on('cobraHiss', ({ enemy }) => { if (this._near(enemy)) A.hiss(); });
-    E.on('houndGrowl', ({ enemy }) => { if (this._near(enemy, 12)) A.growl(); });
+    E.on('playerHit', () => {
+      A.hurt();
+      this.hud.hurt();
+      this.renderer.addShake(0.5);
+    });
+    E.on('cobraHiss', ({ enemy }) => {
+      if (this._near(enemy)) A.hiss();
+    });
+    E.on('houndGrowl', ({ enemy }) => {
+      if (this._near(enemy, 12)) A.growl();
+    });
     E.on('scarabClick', () => A.click());
   }
 
@@ -663,7 +776,8 @@ export class Game {
       const bob = p.moving ? Math.sin(t * 15) * 0.03 : 0;
       this.renderer.followFirstPerson(x, z, dirAngle(p.facing), dt, bob);
     } else {
-      let dx = 0, dz = 0;
+      let dx = 0,
+        dz = 0;
       if (p.moving && p.dir >= 0) [dx, dz] = dirVector(p.dir);
       this.renderer.follow(x, z, dx, dz, dt);
     }
@@ -676,11 +790,19 @@ export class Game {
   _updateFireLight(t) {
     const cells = this.effects.fire.cells;
     const light = this.renderer.fireLight;
-    if (!cells.size) { light.intensity = 0; return; }
-    let sx = 0, sz = 0, n = 0, inten = 0;
+    if (!cells.size) {
+      light.intensity = 0;
+      return;
+    }
+    let sx = 0,
+      sz = 0,
+      n = 0,
+      inten = 0;
     for (const c of cells.values()) {
       const [x, z] = toWorld(c.q, c.r);
-      sx += x; sz += z; n++;
+      sx += x;
+      sz += z;
+      n++;
       inten += this.effects.fire.intensity(c, this.time);
     }
     light.position.set(sx / n, 1.5, sz / n);

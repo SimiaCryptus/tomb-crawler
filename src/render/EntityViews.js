@@ -55,7 +55,10 @@ export class EntityViews {
       this._animate(e, g, time);
     }
     for (const [id, g] of this.enemies) {
-      if (!seen.has(id)) { this.scene.remove(g); this.enemies.delete(id); }
+      if (!seen.has(id)) {
+        this.scene.remove(g);
+        this.enemies.delete(id);
+      }
     }
 
     // Devices.
@@ -76,7 +79,10 @@ export class EntityViews {
       g.scale.setScalar(fast ? 1 + 0.12 * Math.sin(time * 40) : 1);
     }
     for (const [id, g] of this.devices) {
-      if (!seenD.has(id)) { this.scene.remove(g); this.devices.delete(id); }
+      if (!seenD.has(id)) {
+        this.scene.remove(g);
+        this.devices.delete(id);
+      }
     }
 
     // Fire.
@@ -98,7 +104,10 @@ export class EntityViews {
       g.rotation.y = time * 0.6 + ph;
     }
     for (const [key, g] of this.fires) {
-      if (!fire.cells.has(key)) { this.scene.remove(g); this.fires.delete(key); }
+      if (!fire.cells.has(key)) {
+        this.scene.remove(g);
+        this.fires.delete(key);
+      }
     }
   }
 
@@ -121,7 +130,7 @@ export class EntityViews {
           p.m.position.set(
             p.bx + Math.sin(time * 9 + p.ph) * 0.12,
             p.by + Math.sin(time * 13 + p.ph) * 0.07,
-            p.bz + Math.cos(time * 11 + p.ph) * 0.12,
+            p.bz + Math.cos(time * 11 + p.ph) * 0.12
           );
         }
         break;

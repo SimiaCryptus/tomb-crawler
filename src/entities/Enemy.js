@@ -8,7 +8,10 @@ export class Enemy {
   constructor(type, q, r, speed, opts = {}) {
     this.id = NEXT_ID++;
     this.type = type;
-    this.cq = q; this.cr = r; this.nq = q; this.nr = r;
+    this.cq = q;
+    this.cr = r;
+    this.nq = q;
+    this.nr = r;
     this.t = 0;
     this.moving = false;
     this.dir = -1;
@@ -25,7 +28,9 @@ export class Enemy {
     this.small = !!opts.small;
   }
 
-  logicalCell() { return this.moving && this.t >= 0.5 ? [this.nq, this.nr] : [this.cq, this.cr]; }
+  logicalCell() {
+    return this.moving && this.t >= 0.5 ? [this.nq, this.nr] : [this.cq, this.cr];
+  }
   floatPos() {
     if (!this.moving) return [this.cq, this.cr];
     return [this.cq + (this.nq - this.cq) * this.t, this.cr + (this.nr - this.cr) * this.t];
@@ -34,7 +39,8 @@ export class Enemy {
   begin(d) {
     this.dir = d;
     const [q, r] = neighbor(this.cq, this.cr, d);
-    this.nq = q; this.nr = r;
+    this.nq = q;
+    this.nr = r;
     this.moving = true;
   }
 
@@ -56,21 +62,31 @@ export class Enemy {
       }
     }
     if (!this.moving) {
-      if (this.wait > 0) { this.wait -= dt; return; }
+      if (this.wait > 0) {
+        this.wait -= dt;
+        return;
+      }
       const d = chooseDir(this, ctx);
-      if (d < 0) { this.wait = 0.25; return; }
+      if (d < 0) {
+        this.wait = 0.25;
+        return;
+      }
       this.begin(d);
     }
     this.t += this.speed * dt;
     if (this.t >= 1) {
       const over = this.t - 1;
-      this.cq = this.nq; this.cr = this.nr;
+      this.cq = this.nq;
+      this.cr = this.nr;
       this.t = 0;
       this.moving = false;
       ctx.onEnemyEnter(this);
       if (!this.alive) return;
       const d = chooseDir(this, ctx);
-      if (d >= 0) { this.begin(d); this.t = Math.min(over, 0.5); }
+      if (d >= 0) {
+        this.begin(d);
+        this.t = Math.min(over, 0.5);
+      }
     }
   }
 }
@@ -78,12 +94,14 @@ export class Enemy {
 // ---------- behaviours ----------
 
 function openDirs(e, ctx) {
-  const open = [], burning = [];
+  const open = [],
+    burning = [];
   const nDirs = dirCount();
   for (let d = 0; d < nDirs; d++) {
     const [q, r] = neighbor(e.cq, e.cr, d);
     if (!ctx.world.isWalkable(q, r)) continue;
-    if (ctx.fire.isBurning(q, r)) burning.push(d); else open.push(d);
+    if (ctx.fire.isBurning(q, r)) burning.push(d);
+    else open.push(d);
   }
   return { open, burning };
 }
@@ -125,10 +143,15 @@ function cobra(e, ctx) {
     const [pq, pr] = ctx.player.logicalCell();
     const ax = axisTo(e.cq, e.cr, pq, pr);
     if (ax && ax.dist <= cfg.sight) {
-      let clear = true, q = e.cq, r = e.cr;
+      let clear = true,
+        q = e.cq,
+        r = e.cr;
       for (let s = 1; s < ax.dist; s++) {
         [q, r] = neighbor(q, r, ax.dir);
-        if (!ctx.world.isWalkable(q, r)) { clear = false; break; }
+        if (!ctx.world.isWalkable(q, r)) {
+          clear = false;
+          break;
+        }
       }
       if (clear) {
         e.dir = ax.dir;
@@ -170,7 +193,10 @@ function hound(e, ctx) {
   if (distance(e.cq, e.cr, pq, pr) <= cfg.huntRadius) {
     const step = bfsFirstStep(ctx.world, ctx.fire, e.cq, e.cr, pq, pr, cfg.bfsBudget);
     if (step >= 0) {
-      if (e.state !== 'hunt') { e.state = 'hunt'; ctx.emit('houndGrowl', { enemy: e }); }
+      if (e.state !== 'hunt') {
+        e.state = 'hunt';
+        ctx.emit('houndGrowl', { enemy: e });
+      }
       return step;
     }
   }
@@ -189,11 +215,17 @@ function swarm(e, ctx) {
 
 export function chooseDir(e, ctx) {
   switch (e.type) {
-    case 'scarab': return wander(e, ctx, 0.5);
-    case 'sentinel': return patrol(e, ctx);
-    case 'cobra': return cobra(e, ctx);
-    case 'hound': return hound(e, ctx);
-    case 'swarm': return swarm(e, ctx);
-    default: return wander(e, ctx, 0.5);
+    case 'scarab':
+      return wander(e, ctx, 0.5);
+    case 'sentinel':
+      return patrol(e, ctx);
+    case 'cobra':
+      return cobra(e, ctx);
+    case 'hound':
+      return hound(e, ctx);
+    case 'swarm':
+      return swarm(e, ctx);
+    default:
+      return wander(e, ctx, 0.5);
   }
 }

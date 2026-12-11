@@ -41,7 +41,7 @@ export function createCatalogDisplay({ THREE, group, accentColor }) {
   for (let i = 0; i < 14; i++) {
     const coin = new THREE.Mesh(coinGeo, coinMat);
     coin.rotation.x = Math.PI / 2;
-    const x = -8.2 + (i * 1.32);
+    const x = -8.2 + i * 1.32;
     const y = 2.0 + ((i * 1.4) % 4.4);
     const z = -4.2 - (i % 4) * 1.2;
     coin.position.set(x, y, z);

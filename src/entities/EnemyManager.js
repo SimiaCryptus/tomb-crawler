@@ -39,7 +39,10 @@ export class EnemyManager {
     const [pq, pr] = this.game.player.logicalCell();
     for (const c of this.game.world.activeChunks()) {
       let set = this.spawned.get(c.key);
-      if (!set) { set = new Set(); this.spawned.set(c.key, set); }
+      if (!set) {
+        set = new Set();
+        this.spawned.set(c.key, set);
+      }
       c.spawns.forEach((s, i) => {
         if (set.has(i) || c.killedSpawns.has(i)) return;
         if (distance(s.q, s.r, pq, pr) < CONFIG.ENEMY_SPAWN_MIN_DIST) return;
@@ -67,13 +70,17 @@ export class EnemyManager {
     if (chunk && e.spawnIdx >= 0) chunk.killedSpawns.add(e.spawnIdx);
     this.game.events.emit('enemyKilled', { enemy: e, cause, points });
     if (e.type === 'swarm' && !e.small && cause === 'blast') {
-      for (let k = 0; k < 2; k++) this.spawn('scarab', e.cq, e.cr, { small: true, home: e.home, wait: 0.3 + k * 0.2 });
+      for (let k = 0; k < 2; k++)
+        this.spawn('scarab', e.cq, e.cr, { small: true, home: e.home, wait: 0.3 + k * 0.2 });
     }
   }
 
   update(dt) {
     this.spawnTimer -= dt;
-    if (this.spawnTimer <= 0) { this.spawnTimer = 0.5; this.trySpawns(); }
+    if (this.spawnTimer <= 0) {
+      this.spawnTimer = 0.5;
+      this.trySpawns();
+    }
 
     const fire = this.game.effects.fire;
     const [pq, pr] = this.game.player.logicalCell();
@@ -82,7 +89,10 @@ export class EnemyManager {
       e.update(dt, this.ctx);
       if (!e.alive) continue;
       const [q, r] = e.logicalCell();
-      if (fire.isBurning(q, r)) { this.game.killEnemy(e, 'fire'); continue; }
+      if (fire.isBurning(q, r)) {
+        this.game.killEnemy(e, 'fire');
+        continue;
+      }
       if (distance(q, r, pq, pr) > CONFIG.ENEMY_DESPAWN_DIST) {
         e.alive = false; // despawn quietly; its marker can respawn later
         this.spawned.get(e.home)?.delete(e.spawnIdx);

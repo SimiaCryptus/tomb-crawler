@@ -1,88 +1,85 @@
 # Tomb Crawler
 
-**Explore an endless, torch-lit honeycomb tomb where gold never respawns and
-every explosive blast permanently reshapes the maze.**
+[![CI](https://github.com/Simiacryptus/tomb-crawler/actions/workflows/ci.yml/badge.svg)](https://github.com/Simiacryptus/tomb-crawler/actions/workflows/ci.yml)
+[![Play on GitHub Pages](https://img.shields.io/badge/Play-GitHub%20Pages-brightgreen)](https://simiacryptus.github.io/tomb-crawler/)
+[![Cognotik Games](https://img.shields.io/badge/Arcade-Cognotik%20Games-blue)](https://games.cognotik.com/games/tomb-crawler/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## What is this?
+> **Explore an endless, torch-lit 3D honeycomb tomb — sweep up gold, outsmart depth-scaling guardians, and blast shortcuts through cracked sandstone walls.**
 
-Tomb Crawler is a 3D browser arcade game set inside an infinite, torch-lit ruin
-built on a six-sided honeycomb floor. You guide a lone explorer through
-sandstone corridors, carved chambers, and open caverns, sweeping up gold coins
-and treasure piles while staying one step ahead of the guardians patrolling the
-dark.
+![Tomb Crawler gameplay screenshot](demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png)
 
-There is no finish line and no closing wall chasing you from behind. Instead,
-the tomb quietly raises the stakes the further you venture from your starting
-chamber: coins thin out behind you, tougher guardians emerge at greater depths,
-and every choice to press deeper or spend a scarce explosive carries real
-weight.
+## Play Online
 
-Runs typically last between two and ten minutes and end when your last life is
-lost. At the end of a descent, your score, deepest distance, distance bonus,
-coins collected, coins destroyed, and creatures defeated are tallied alongside
-your personal bests.
+- **Play this repo (GitHub Pages):** https://simiacryptus.github.io/tomb-crawler/
+- **Play in the arcade:** https://games.cognotik.com/games/tomb-crawler/
+- **Player guide & game overview:** See [`COGNOTIK.md`](COGNOTIK.md).
 
-## The idea in brief
+## Quick Start (Local Development)
 
-Tomb Crawler takes the classic "grab treasure and outrun monsters through a
-maze" arcade loop and moves it onto an endless six-sided floor. Every junction
-offers six directions of travel rather than four, and new corridors unfold
-seamlessly as you explore—built from a shareable world code, including a shared
-**Daily Tomb** that gives every player the exact same ruin to tackle each day.
+Requires **Node.js 20+** ([download here](https://nodejs.org/)).
 
-Because collected coins are gone for good, you cannot camp in a safe corner; the
-maze naturally pulls you outward into deeper, riskier territory. Rather than a
-single invincibility power-up, you carry a small toolkit of three distinct
-explosives alongside timed score multipliers (`×2` and `×3`) and rare Ankh
-extra lives.
+```bash
+git clone https://github.com/Simiacryptus/tomb-crawler.git
+cd tomb-crawler
+./setup
+./serve
+```
 
-## Why it's interesting
+Open **http://localhost:8080** in your browser.
+_(On Windows PowerShell/CMD, run `npm run setup` and `npm run serve`.)_
 
-- **Six-way honeycomb navigation.** Moving across six-sided tiles makes every
-  intersection feel more open and unpredictable than a square maze, especially
-  when weaving past lunging cobras or slipping through narrow catacombs.
-- **Tactical explosives with real trade-offs.** **Bombs** clear a tight ring,
-  **Incendiaries** flood corridors with lingering fire, and **Shaped Charges**
-  blast a focused cone ahead of you. Explosions shatter cracked walls to carve
-  shortcuts and take out pursuing guardians, but they also vaporize any gold
-  caught in the blast—and will cost you a life if you misjudge the fuse.
-- **Three distinct tomb styles.** Switch between tight crisscrossing **Lattice**
-  mazes, room-and-corridor **Catacombs**, and winding open **Caverns**—or let
-  each run pick a style at random. Pair any layout with angled 3D
-  (Perspective), crisp overhead (Orthographic), or down-in-the-corridors
-  First-Person camera views.
-- **Escalating, depth-based guardians.** The deeper you travel, the nastier the
-  opposition: wandering scarabs give way to patrolling sentinels, straight-line
-  dashing cobras, relentless jackal hounds that hunt you around corners, and
-  fast-moving swarms.
+## Fork & Make It Yours
 
-## Who might enjoy this
+This repo is designed to be forked, customized, and self-hosted for free on GitHub Pages:
 
-- Fans of classic arcade maze-chase games looking for a fresh six-way twist and
-  clever explosive tactics.
-- Players who enjoy risk-reward decisions, destructible shortcuts, and "just one
-  more run" high-score chasing.
-- Anyone who loves exploring fresh, unmapped ruins—or comparing runs with
-  friends on the exact same Daily Tomb layout.
+1. Click **Fork** at the top right of this repository.
+2. In your fork, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push any change to `main` — your live playable version will automatically deploy to `https://<your-username>.github.io/tomb-crawler/`!
 
-## Playing a game
+### Easy First Tweaks (5-Minute Experiments)
 
-Move in any of the six directions with `Q`/`W`, `E`, `A`, `D`, `Z`, `X`/`C` (or
-the arrow keys, or swipes on touch screens). Press `Space` to drop your selected
-explosive, `Tab` or `1`–`3` to switch devices, `V` to cycle between Perspective,
-Orthographic, and First-Person cameras (in first person, use `←`/`→` to turn,
-`↑` to advance, and `↓` to turn around), and `P` or `Esc` to pause.
+- **Change the tomb palettes:** Edit `theme.themecad.js` and run `npm run solve:theme`.
+- **Rebalance explosives, speed, or guardians:** Tweak `PLAYER_SPEED`, `DEVICES`, `ENEMIES`, or `INVENTORY_CAPS` in `src/config.js`.
+- **Reshape procedural mazes:** Adjust room density, cavern fill, or cracked-wall rates in `src/config.js` (`CONFIG.GEN`) and `src/world/gen/`.
+- **Experiment with grid math:** Inspect `src/hex/Hex.js` (6-way hex & 4-way Classic square topology) and add matching unit tests in `tests/`.
 
-Camera mode, tomb style, view sliders, touch-control side, and daily or custom
-world codes are all configurable in Settings and synced to the page URL, so any
-favorite setup can be bookmarked or shared directly. Tomb Crawler plays right in
-your browser with no installs or accounts required.
+## Project Map
 
-## Have an idea? Make it real on GitHub
+```text
+├── index.html          # Main entry page
+├── style.css           # HUD, overlays, and responsive styling
+├── src/
+│   ├── config.js       # Tunable game constants, difficulty, and camera defaults
+│   ├── hex/            # 6-way hex & 4-way square grid math (Hex.js)
+│   ├── core/           # Game loop, seeded RNG, event bus, main controller
+│   ├── world/          # Infinite chunked world & Lattice/Catacombs/Caverns generators
+│   ├── entities/       # Player and depth-scaling guardian AI
+│   ├── items/          # Bombs, incendiaries, shaped charges, and inventory
+│   ├── render/         # Three.js 3D renderer, chunk meshes, and particles
+│   ├── color/          # OKLab palette utilities & theme sync
+│   ├── audio/          # Web Audio SFX & site-wide mute sync
+│   └── ui/             # HUD and title/settings/endgame screens
+├── tests/              # Fast unit tests (run with ./test)
+├── e2e/                # Narrated Playwright E2E demo suite
+├── theme.themecad.js   # ThemeCAD color palette definitions
+├── COGNOTIK.md         # Player-facing arcade description
+├── setup / serve / build / test / check  # Standard lifecycle scripts
+└── .github/workflows/  # CI validation & GitHub Pages auto-deploy
+```
 
-Tomb Crawler is open source on [GitHub](https://github.com/Simiacryptus/tomb-crawler).
-Whether you spotted a bug, have feedback on a guardian or explosive, want to
-pitch a wild new tomb style or game mode, or feel like forking the project to
-bring your own twist to life, you're warmly invited to jump in—opening an issue
-with a rough idea is just as welcome as a pull request, no coding background
-required.
+## Scripts
+
+| Command   | Windows / npm   | What it does                                            |
+| :-------- | :-------------- | :------------------------------------------------------ |
+| `./setup` | `npm run setup` | Checks Node version and installs dev dependencies       |
+| `./serve` | `npm run serve` | Starts local dev server at `http://localhost:8080`      |
+| `./test`  | `npm test`      | Runs fast unit tests (`./test --coverage` for coverage) |
+| `./build` | `npm run build` | Builds standalone static bundle in `dist/`              |
+| `./check` | `npm run check` | Runs format, lint, theme checks, tests, and build       |
+
+## Contributing & License
+
+Ideas, bug reports, custom maze styles, and pull requests are all welcome! See [`CONTRIBUTING.md`](CONTRIBUTING.md) for a beginner-friendly walkthrough.
+
+Licensed under the [Apache License 2.0](LICENSE).

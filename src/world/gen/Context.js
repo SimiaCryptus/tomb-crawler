@@ -3,7 +3,15 @@
 // post-processing (origin chamber, connectivity repair, cracks, pockets, dead ends).
 import { CONFIG } from '../../config.js';
 import { Rng, hash32 } from '../../core/Rng.js';
-import { DIRS, HEX_DIRS, SQUARE_DIRS, dirCount, isSquare, distance, cellsInRadius } from '../../hex/Hex.js';
+import {
+  DIRS,
+  HEX_DIRS,
+  SQUARE_DIRS,
+  dirCount,
+  isSquare,
+  distance,
+  cellsInRadius,
+} from '../../hex/Hex.js';
 import { CELL } from '../Chunk.js';
 
 export const S = CONFIG.CHUNK_SIZE;
@@ -17,7 +25,8 @@ function buildNeigh(dirs) {
   return Array.from({ length: N }, (_, i) => {
     const out = [];
     for (const [dq, dr] of dirs) {
-      const q = colOf(i) + dq, r = rowOf(i) + dr;
+      const q = colOf(i) + dq,
+        r = rowOf(i) + dr;
       if (inChunk(q, r)) out.push(localIndex(q, r));
     }
     return out;
@@ -27,7 +36,9 @@ function buildNeigh(dirs) {
 // In-chunk neighbour indices for every local cell (hex vs square).
 export const NEIGH = buildNeigh(HEX_DIRS);
 export const NEIGH_SQUARE = buildNeigh(SQUARE_DIRS);
-export function getNeigh() { return isSquare() ? NEIGH_SQUARE : NEIGH; }
+export function getNeigh() {
+  return isSquare() ? NEIGH_SQUARE : NEIGH;
+}
 
 export function chunkTier(cq, cr) {
   const d = distance(cq * S + S / 2, cr * S + S / 2, 0, 0);
@@ -53,17 +64,19 @@ export function edgeOpenings(seed, cq, cr, side) {
 
 export function createContext(seed, cq, cr) {
   return {
-    seed, cq, cr,
+    seed,
+    cq,
+    cr,
     rng: new Rng(hash32(seed, cq, cr, 0x51ed)),
     tier: chunkTier(cq, cr),
     isOriginChunk: cq === 0 && cr === 0,
     type: new Uint8Array(N).fill(CELL.WALL),
-    reserved: new Uint8Array(N),   // never touched by carving (treasure pockets)
+    reserved: new Uint8Array(N), // never touched by carving (treasure pockets)
     portal: new Uint8Array(N),
-    keep: new Uint8Array(N),       // cells whose region must never be filled in
+    keep: new Uint8Array(N), // cells whose region must never be filled in
     pockets: [],
     chamberCells: [],
-    minRegion: 0,                  // >0: isolated regions smaller than this get filled
+    minRegion: 0, // >0: isolated regions smaller than this get filled
   };
 }
 
@@ -87,21 +100,29 @@ export function carveHex(ctx, lq, lr, rad, out) {
 
 // Shortest path made of at most two straight legs along grid axes.
 export function carvePath(ctx, aq, ar, bq, br, reverse = false) {
-  let dq = bq - aq, dr = br - ar;
+  let dq = bq - aq,
+    dr = br - ar;
   const legs = [];
   if (!isSquare() && dq * dr < 0) {
     const m = Math.min(Math.abs(dq), Math.abs(dr));
-    const sq = Math.sign(dq), sr = Math.sign(dr);
+    const sq = Math.sign(dq),
+      sr = Math.sign(dr);
     legs.push([sq, sr, m]);
-    dq -= sq * m; dr -= sr * m;
+    dq -= sq * m;
+    dr -= sr * m;
   }
   if (dq) legs.push([Math.sign(dq), 0, Math.abs(dq)]);
   if (dr) legs.push([0, Math.sign(dr), Math.abs(dr)]);
   if (reverse) legs.reverse();
-  let q = aq, r = ar;
+  let q = aq,
+    r = ar;
   carve(ctx, q, r);
   for (const [sq, sr, n] of legs) {
-    for (let s = 0; s < n; s++) { q += sq; r += sr; carve(ctx, q, r); }
+    for (let s = 0; s < n; s++) {
+      q += sq;
+      r += sr;
+      carve(ctx, q, r);
+    }
   }
 }
 
@@ -164,7 +185,10 @@ export function ensureConnected(ctx) {
     live = [];
     for (const c of comps) {
       if (c.cells.length < ctx.minRegion && !c.kept) {
-        for (const i of c.cells) { type[i] = CELL.WALL; comp[i] = -1; }
+        for (const i of c.cells) {
+          type[i] = CELL.WALL;
+          comp[i] = -1;
+        }
       } else live.push(c);
     }
   }
@@ -177,14 +201,20 @@ export function ensureConnected(ctx) {
     const c = live[k];
     prev.fill(-2);
     const queue = [];
-    for (const i of c.cells) { prev[i] = -1; queue.push(i); }
+    for (const i of c.cells) {
+      prev[i] = -1;
+      queue.push(i);
+    }
     let hit = -1;
     for (let h = 0; h < queue.length && hit < 0; h++) {
       const cur = queue[h];
       for (const j of neigh[cur]) {
         if (prev[j] !== -2 || reserved[j]) continue;
         prev[j] = cur;
-        if (comp[j] === main) { hit = j; break; }
+        if (comp[j] === main) {
+          hit = j;
+          break;
+        }
         queue.push(j);
       }
     }
@@ -221,12 +251,14 @@ export function finalize(ctx) {
   const crackRatio = Math.min(G.crackedMax, G.crackedBase + G.crackedPerTier * tier);
   for (let i = 0; i < N; i++) {
     if (type[i] !== CELL.WALL || reserved[i]) continue;
-    if (neigh[i].some((j) => type[j] === CELL.FLOOR) && rng.chance(crackRatio)) type[i] = CELL.CRACKED;
+    if (neigh[i].some((j) => type[j] === CELL.FLOOR) && rng.chance(crackRatio))
+      type[i] = CELL.CRACKED;
   }
 
   // Seal pockets: 1-2 cracked walls (preferring ones facing open floor), rest solid.
   for (const p of ctx.pockets) {
-    const lq = colOf(p), lr = rowOf(p);
+    const lq = colOf(p),
+      lr = rowOf(p);
     const ring = new Set(DIRS.map(([dq, dr]) => localIndex(lq + dq, lr + dr)));
     const touches = (d) => {
       const j = localIndex(lq + DIRS[d][0], lr + DIRS[d][1]);
@@ -245,7 +277,8 @@ export function finalize(ctx) {
   const deadEnds = [];
   for (let i = 0; i < N; i++) {
     if (type[i] !== CELL.FLOOR) continue;
-    const lq = colOf(i), lr = rowOf(i);
+    const lq = colOf(i),
+      lr = rowOf(i);
     if (lq === 0 || lr === 0 || lq === S - 1 || lr === S - 1) continue;
     let n = 0;
     for (const j of neigh[i]) if (type[j] === CELL.FLOOR) n++;
@@ -253,7 +286,9 @@ export function finalize(ctx) {
   }
 
   return {
-    type, rng, tier,
+    type,
+    rng,
+    tier,
     pockets: ctx.pockets,
     chamberCells: ctx.chamberCells,
     deadEnds,

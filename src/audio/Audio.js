@@ -81,7 +81,9 @@ export class AudioFx {
     }
   }
 
-  get ready() { return !!this.ctx && this.ctx.state === 'running' && !this.muted && !this.sfxMuted; }
+  get ready() {
+    return !!this.ctx && this.ctx.state === 'running' && !this.muted && !this.sfxMuted;
+  }
 
   setVolume(v) {
     const clamped = Math.min(1, Math.max(0, Number(v) || 0));
@@ -104,8 +106,10 @@ export class AudioFx {
 
   tone(freq, dur, { type = 'sine', vol = 0.2, slide = 0, delay = 0 } = {}) {
     if (!this.ready) return;
-    const c = this.ctx, t = c.currentTime + delay;
-    const o = c.createOscillator(), g = c.createGain();
+    const c = this.ctx,
+      t = c.currentTime + delay;
+    const o = c.createOscillator(),
+      g = c.createGain();
     o.type = type;
     o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, slide), t + dur);
@@ -120,7 +124,8 @@ export class AudioFx {
 
   noise(dur, { vol = 0.2, freq = 1000, q = 1, type = 'lowpass', slide = 0, delay = 0 } = {}) {
     if (!this.ready) return;
-    const c = this.ctx, t = c.currentTime + delay;
+    const c = this.ctx,
+      t = c.currentTime + delay;
     const src = c.createBufferSource();
     src.buffer = this._noise;
     src.loop = true;
@@ -169,10 +174,21 @@ export class AudioFx {
       this.tone(base * 2.5, 0.2, { vol: 0.06, delay: 0.14 });
     }
   }
-  pickup() { this.tone(500, 0.25, { type: 'triangle', vol: 0.18, slide: 1000 }); this.tone(750, 0.2, { vol: 0.08, delay: 0.08, slide: 1500 }); }
-  place() { this.noise(0.06, { vol: 0.15, freq: 2500, type: 'highpass' }); this.tone(220, 0.08, { type: 'square', vol: 0.05 }); }
-  tick(fast) { if (this._throttle('tick', 50)) this.tone(fast ? 1800 : 1400, 0.03, { type: 'square', vol: 0.04 }); }
-  fail() { if (this._throttle('fail', 150)) this.tone(160, 0.12, { type: 'square', vol: 0.06 }); }
+  pickup() {
+    this.tone(500, 0.25, { type: 'triangle', vol: 0.18, slide: 1000 });
+    this.tone(750, 0.2, { vol: 0.08, delay: 0.08, slide: 1500 });
+  }
+  place() {
+    this.noise(0.06, { vol: 0.15, freq: 2500, type: 'highpass' });
+    this.tone(220, 0.08, { type: 'square', vol: 0.05 });
+  }
+  tick(fast) {
+    if (this._throttle('tick', 50))
+      this.tone(fast ? 1800 : 1400, 0.03, { type: 'square', vol: 0.04 });
+  }
+  fail() {
+    if (this._throttle('fail', 150)) this.tone(160, 0.12, { type: 'square', vol: 0.06 });
+  }
   boom() {
     this.noise(0.9, { vol: 0.6, freq: 900, slide: 60 });
     this.tone(95, 0.7, { vol: 0.5, slide: 30 });
@@ -183,17 +199,30 @@ export class AudioFx {
   }
   fire() {
     this.noise(1.6, { vol: 0.2, freq: 1500, type: 'bandpass', q: 0.6, slide: 600 });
-    for (let i = 0; i < 8; i++) this.noise(0.03, { vol: 0.15, freq: 3000, type: 'highpass', delay: Math.random() * 1.5 });
+    for (let i = 0; i < 8; i++)
+      this.noise(0.03, { vol: 0.15, freq: 3000, type: 'highpass', delay: Math.random() * 1.5 });
   }
-  kill() { if (this._throttle('kill', 40)) this.tone(320, 0.25, { type: 'sawtooth', vol: 0.12, slide: 80 }); }
-  hurt() { this.tone(230, 0.35, { type: 'square', vol: 0.15, slide: 100 }); }
-  hiss() { if (this._throttle('hiss', 300)) this.noise(0.45, { vol: 0.15, freq: 4000, type: 'highpass' }); }
-  growl() { if (this._throttle('growl', 800)) this.tone(75, 0.6, { type: 'sawtooth', vol: 0.12, slide: 55 }); }
+  kill() {
+    if (this._throttle('kill', 40))
+      this.tone(320, 0.25, { type: 'sawtooth', vol: 0.12, slide: 80 });
+  }
+  hurt() {
+    this.tone(230, 0.35, { type: 'square', vol: 0.15, slide: 100 });
+  }
+  hiss() {
+    if (this._throttle('hiss', 300)) this.noise(0.45, { vol: 0.15, freq: 4000, type: 'highpass' });
+  }
+  growl() {
+    if (this._throttle('growl', 800))
+      this.tone(75, 0.6, { type: 'sawtooth', vol: 0.12, slide: 55 });
+  }
   click() {
     this.noise(0.02, { vol: 0.08, freq: 3200, type: 'bandpass', q: 4 });
     this.noise(0.02, { vol: 0.06, freq: 2800, type: 'bandpass', q: 4, delay: 0.07 });
   }
   gameOver() {
-    [392, 330, 262, 196].forEach((f, i) => this.tone(f, 0.4, { type: 'triangle', vol: 0.15, delay: i * 0.22 }));
+    [392, 330, 262, 196].forEach((f, i) =>
+      this.tone(f, 0.4, { type: 'triangle', vol: 0.15, delay: i * 0.22 })
+    );
   }
 }

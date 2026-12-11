@@ -30,7 +30,8 @@ export function buildChunk(worldSeed, cq, cr, generatorId) {
   const { rng, type, tier } = m;
   const G = CONFIG.GEN;
   const N = S * S;
-  const oq = cq * S, or = cr * S;
+  const oq = cq * S,
+    or = cr * S;
   const item = new Uint8Array(N);
   const pickup = new Uint8Array(N);
   const isPocket = new Uint8Array(N);
@@ -48,7 +49,7 @@ export function buildChunk(worldSeed, cq, cr, generatorId) {
 
   // Coin piles, preferring chambers and dead ends.
   const pileCands = rng.shuffle(
-    [...new Set([...m.chamberCells, ...m.deadEnds])].filter((i) => open(i) && !isPocket[i]),
+    [...new Set([...m.chamberCells, ...m.deadEnds])].filter((i) => open(i) && !isPocket[i])
   );
   const nPiles = rng.int(G.piles[0], G.piles[1]);
   for (let k = 0; k < nPiles && k < pileCands.length; k++) item[pileCands[k]] = ITEM.PILE;
@@ -62,17 +63,22 @@ export function buildChunk(worldSeed, cq, cr, generatorId) {
   // Pickups, never adjacent to a portal.
   const nearPortal = (i) => {
     if (m.portal[i]) return true;
-    const lq = i % S, lr = (i / S) | 0;
+    const lq = i % S,
+      lr = (i / S) | 0;
     for (const [dq, dr] of DIRS) {
-      const q = lq + dq, r = lr + dr;
+      const q = lq + dq,
+        r = lr + dr;
       if (inChunk(q, r) && m.portal[localIndex(q, r)]) return true;
     }
     return false;
   };
-  const pickCands = rng.shuffle(floorCells.filter((i) => {
-    const lq = i % S, lr = (i / S) | 0;
-    return lq > 0 && lr > 0 && lq < S - 1 && lr < S - 1 && !nearPortal(i);
-  }));
+  const pickCands = rng.shuffle(
+    floorCells.filter((i) => {
+      const lq = i % S,
+        lr = (i / S) | 0;
+      return lq > 0 && lr > 0 && lq < S - 1 && lr < S - 1 && !nearPortal(i);
+    })
+  );
   let nPick = rng.int(G.pickups[0], G.pickups[1]);
   if (rng.chance(Math.min(0.5, tier * G.extraPickupPerTier))) nPick++;
   let pc = 0;
@@ -98,11 +104,15 @@ export function buildChunk(worldSeed, cq, cr, generatorId) {
   // Enemy spawn markers.
   const D = CONFIG.DIFFICULTY;
   const spawns = [];
-  const count = Math.min(D.maxEnemiesPerChunk, Math.floor(1 + tier * D.enemiesPerTier + rng.float()));
+  const count = Math.min(
+    D.maxEnemiesPerChunk,
+    Math.floor(1 + tier * D.enemiesPerTier + rng.float())
+  );
   for (const i of rng.shuffle(floorCells.slice())) {
     if (spawns.length >= count) break;
     if (pickup[i]) continue;
-    const q = oq + (i % S), r = or + ((i / S) | 0);
+    const q = oq + (i % S),
+      r = or + ((i / S) | 0);
     const d = distance(q, r, 0, 0);
     if (d < G.originSafeRadius) continue;
     spawns.push({ q, r, type: rollEnemy(rng, d) });

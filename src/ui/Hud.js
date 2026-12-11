@@ -23,25 +23,43 @@ export class Hud {
     this.cache = {};
 
     this.multRing.style.strokeDasharray = String(CIRC);
-    this.slots.forEach((b, i) => b.addEventListener('click', () => { b.blur(); game.selectSlot(i); }));
+    this.slots.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        b.blur();
+        game.selectSlot(i);
+      })
+    );
     const deploy = $('deploy-btn');
-    deploy.addEventListener('click', () => { deploy.blur(); game.deploy(); });
+    deploy.addEventListener('click', () => {
+      deploy.blur();
+      game.deploy();
+    });
     const pause = $('pause-btn');
-    pause.addEventListener('click', () => { pause.blur(); game.togglePause(); });
+    pause.addEventListener('click', () => {
+      pause.blur();
+      game.togglePause();
+    });
     const help = $('help-btn');
-    if (help) help.addEventListener('click', () => { help.blur(); game.toggleHelp(); });
+    if (help)
+      help.addEventListener('click', () => {
+        help.blur();
+        game.toggleHelp();
+      });
 
     // First-person left/right turn controls.
-    const turn = (el, d) => el.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      el.blur();
-      game.turnRelative(d);
-    });
+    const turn = (el, d) =>
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        el.blur();
+        game.turnRelative(d);
+      });
     turn(this.fpLeft, -1);
     turn(this.fpRight, 1);
   }
 
-  show(v) { this.root.classList.toggle('hidden', !v); }
+  show(v) {
+    this.root.classList.toggle('hidden', !v);
+  }
 
   _set(name, value, fn) {
     if (this.cache[name] === value) return;
@@ -52,10 +70,16 @@ export class Hud {
   update() {
     const g = this.game;
     if (!g.player) return;
-    this._set('score', g.score, (v) => { this.scoreEl.textContent = String(v); });
-    this._set('lives', g.player.lives, (v) => { this.livesEl.textContent = '☥'.repeat(Math.max(0, v)); });
+    this._set('score', g.score, (v) => {
+      this.scoreEl.textContent = String(v);
+    });
+    this._set('lives', g.player.lives, (v) => {
+      this.livesEl.textContent = '☥'.repeat(Math.max(0, v));
+    });
     const [q, r] = g.player.logicalCell();
-    this._set('dist', distance(q, r, 0, 0), (v) => { this.distEl.textContent = 'Depth ' + v; });
+    this._set('dist', distance(q, r, 0, 0), (v) => {
+      this.distEl.textContent = 'Depth ' + v;
+    });
 
     const m = g.effects.mult;
     const cur = m.current;
@@ -78,7 +102,7 @@ export class Hud {
     if (g.firstPerson && p.buffered >= 0) {
       const n = dirCount();
       const d = (p.buffered - p.facing + n) % n;
-      side = (d === 1 || (n === 6 && d === 2)) ? 1 : (d === n - 1 || (n === 6 && d === n - 2)) ? -1 : 0;
+      side = d === 1 || (n === 6 && d === 2) ? 1 : d === n - 1 || (n === 6 && d === n - 2) ? -1 : 0;
     }
     this._set('fpQueued', side, (v) => {
       this.fpLeft.classList.toggle('queued', v < 0);

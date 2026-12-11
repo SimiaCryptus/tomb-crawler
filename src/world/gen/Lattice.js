@@ -10,17 +10,19 @@ import { CELL } from '../Chunk.js';
 import { S, N, localIndex, inChunk, addPocket } from './Context.js';
 
 function connectorEnds(lq, lr) {
-  const oddQ = lq & 1, oddR = lr & 1;
-  if (oddQ && !oddR) return [lq - 1, lr, lq + 1, lr];     // E-W axis
-  if (!oddQ && oddR) return [lq, lr - 1, lq, lr + 1];     // S-N / SE-NW axis
-  if (isSquare()) return null;                            // square corner pillar
-  return [lq - 1, lr + 1, lq + 1, lr - 1];                // SW-NE axis (hex)
+  const oddQ = lq & 1,
+    oddR = lr & 1;
+  if (oddQ && !oddR) return [lq - 1, lr, lq + 1, lr]; // E-W axis
+  if (!oddQ && oddR) return [lq, lr - 1, lq, lr + 1]; // S-N / SE-NW axis
+  if (isSquare()) return null; // square corner pillar
+  return [lq - 1, lr + 1, lq + 1, lr - 1]; // SW-NE axis (hex)
 }
 
 export const LatticeGenerator = {
   id: 'lattice',
   name: 'Lattice Crypts',
-  description: 'Winding corridors over a regular node lattice, with loops and small crypt chambers.',
+  description:
+    'Winding corridors over a regular node lattice, with loops and small crypt chambers.',
 
   generate(ctx) {
     const G = CONFIG.GEN;
@@ -48,7 +50,8 @@ export const LatticeGenerator = {
     const frontier = [];
     const nDirs = dirCount();
     const addEdges = (i) => {
-      const lq = i % S, lr = (i / S) | 0;
+      const lq = i % S,
+        lr = (i / S) | 0;
       for (let d = 0; d < nDirs; d++) frontier.push([lq, lr, d]);
     };
     addEdges(start);
@@ -58,7 +61,8 @@ export const LatticeGenerator = {
       frontier[k] = frontier[frontier.length - 1];
       frontier.pop();
       const [dq, dr] = DIRS[d];
-      const nq = lq + 2 * dq, nr = lr + 2 * dr;
+      const nq = lq + 2 * dq,
+        nr = lr + 2 * dr;
       if (!inChunk(nq, nr)) continue;
       const ni = localIndex(nq, nr);
       if (visited[ni] || reserved[ni]) continue;
@@ -68,15 +72,23 @@ export const LatticeGenerator = {
     }
 
     // Portals: border connectors owned by this chunk (east and south edges).
-    const internal = [], boundary = [], east = [], south = [];
+    const internal = [],
+      boundary = [],
+      east = [],
+      south = [];
     for (let i = 0; i < N; i++) {
       if (isNode[i]) continue;
-      const lq = i % S, lr = (i / S) | 0;
+      const lq = i % S,
+        lr = (i / S) | 0;
       const ends = connectorEnds(lq, lr);
       if (!ends) continue;
       const [aq, ar, bq, br] = ends;
-      const ia = inChunk(aq, ar), ib = inChunk(bq, br);
-      if (ia && ib) { internal.push(i); continue; }
+      const ia = inChunk(aq, ar),
+        ib = inChunk(bq, br);
+      if (ia && ib) {
+        internal.push(i);
+        continue;
+      }
       boundary.push(i);
       if (lq === S - 1 && (ia || ib)) east.push(i);
       else if (lr === S - 1 && (ia || ib)) south.push(i);
@@ -94,7 +106,8 @@ export const LatticeGenerator = {
     // Crypt chambers.
     const nCh = rng.int(G.chambers[0], G.chambers[1]);
     for (let c = 0; c < nCh; c++) {
-      const lq = 2 + 2 * rng.int(0, 5), lr = 2 + 2 * rng.int(0, 5);
+      const lq = 2 + 2 * rng.int(0, 5),
+        lr = 2 + 2 * rng.int(0, 5);
       const rad = rng.chance(G.bigChamberChance) ? 2 : 1;
       if (ctx.pockets.some((p) => distance(lq, lr, p % S, (p / S) | 0) <= rad + 1)) continue;
       for (const [cq, cr] of cellsInRadius(lq, lr, rad)) {

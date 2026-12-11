@@ -25,7 +25,10 @@ export class Screens {
     };
     this.active = null;
     document.querySelectorAll('[data-action]').forEach((b) => {
-      b.addEventListener('click', () => { b.blur(); game.action(b.dataset.action); });
+      b.addEventListener('click', () => {
+        b.blur();
+        game.action(b.dataset.action);
+      });
     });
 
     // Mode segmented switcher on Title screen.
@@ -66,11 +69,14 @@ export class Screens {
     this.inputs = [...document.querySelectorAll('[data-setting]')];
     for (const el of this.inputs) {
       const name = el.dataset.setting;
-      const evt = (el.tagName === 'SELECT' || el.type === 'checkbox') ? 'change' : 'input';
+      const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
       el.addEventListener(evt, () => {
-        const v = el.type === 'checkbox'
-          ? Boolean(el.checked)
-          : el.type === 'range' ? Number(el.value) : el.value;
+        const v =
+          el.type === 'checkbox'
+            ? Boolean(el.checked)
+            : el.type === 'range'
+              ? Number(el.value)
+              : el.value;
         this._label(name, v);
         if (name === 'classic') game.setClassicMode(v);
         else game.applySettings({ [name]: v });
@@ -118,7 +124,11 @@ export class Screens {
 
     const darkDef = themes.find((t) => t.id === 'mainMenu') || themes[0];
     const lightDef = themes.find((t) => t.id === 'newGame') || themes[0];
-    makeChip('auto', 'Auto', [darkDef.swatches.canvas, lightDef.swatches.canvas, darkDef.swatches.brand]);
+    makeChip('auto', 'Auto', [
+      darkDef.swatches.canvas,
+      lightDef.swatches.canvas,
+      darkDef.swatches.brand,
+    ]);
     for (const t of themes) {
       makeChip(t.id, t.label, [t.swatches.canvas, t.swatches.brand, t.swatches.accent]);
     }
@@ -149,13 +159,16 @@ export class Screens {
     const focusId = name && focusMap[name];
     if (focusId) {
       const target = $(focusId);
-      if (target) setTimeout(() => { if (this.active === name) target.focus({ preventScroll: true }); }, 0);
+      if (target)
+        setTimeout(() => {
+          if (this.active === name) target.focus({ preventScroll: true });
+        }, 0);
     }
   }
 
   fillTitle(store, isClassic = false) {
-    const best = isClassic ? (store.classicBest || 0) : (store.best || 0);
-    const dist = isClassic ? (store.classicBestDist || 0) : (store.bestDist || 0);
+    const best = isClassic ? store.classicBest || 0 : store.best || 0;
+    const dist = isClassic ? store.classicBestDist || 0 : store.bestDist || 0;
     $('title-best').textContent = String(best);
     $('title-dist').textContent = String(dist);
     for (const btn of this.modeButtons) {

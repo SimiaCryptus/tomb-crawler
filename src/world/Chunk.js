@@ -38,13 +38,20 @@ export class Chunk {
     this.typeVersion++;
   }
 
-  unload() { this.data = null; }
+  unload() {
+    this.data = null;
+  }
 
-  localIndex(q, r) { return (r - this.or) * S + (q - this.oq); }
+  localIndex(q, r) {
+    return (r - this.or) * S + (q - this.oq);
+  }
 
   _record(i, field, v) {
     let d = this.diff.get(i);
-    if (!d) { d = {}; this.diff.set(i, d); }
+    if (!d) {
+      d = {};
+      this.diff.set(i, d);
+    }
     d[field] = v;
   }
 

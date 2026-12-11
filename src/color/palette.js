@@ -34,7 +34,8 @@ const TOKEN_KEYS = {
  * 2D procedural Canvas textures (oklab CSS strings) and Three.js materials/lights (24-bit hex).
  */
 export function buildPalette(themeId) {
-  const entry = themes.find((t) => t.id === themeId) || themes.find((t) => t.id === defaultTheme) || themes[0];
+  const entry =
+    themes.find((t) => t.id === themeId) || themes.find((t) => t.id === defaultTheme) || themes[0];
   const isLight = entry.colorScheme === 'light';
   const lab = {};
   for (const [name, prop] of Object.entries(TOKEN_KEYS)) {
@@ -57,9 +58,10 @@ export function buildPalette(themeId) {
       return oklabToCss(tweakOklab(lab[name], dL, chromaScale, hueShiftDeg), alpha);
     },
     hex(name, dL = 0, chromaScale = 1, hueShiftDeg = 0) {
-      const c = dL === 0 && chromaScale === 1 && hueShiftDeg === 0
-        ? lab[name]
-        : tweakOklab(lab[name], dL, chromaScale, hueShiftDeg);
+      const c =
+        dL === 0 && chromaScale === 1 && hueShiftDeg === 0
+          ? lab[name]
+          : tweakOklab(lab[name], dL, chromaScale, hueShiftDeg);
       return oklabToHex(c);
     },
     mixHex(nameA, nameB, t) {

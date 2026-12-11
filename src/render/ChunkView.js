@@ -35,7 +35,10 @@ export class ChunkView {
   }
 
   _clear() {
-    for (const m of this.meshes) { this.group.remove(m); m.dispose(); }
+    for (const m of this.meshes) {
+      this.group.remove(m);
+      m.dispose();
+    }
     for (const p of this.pickupMeshes.values()) this.group.remove(p);
     this.meshes = [];
     this.coinSlots.clear();
@@ -44,9 +47,16 @@ export class ChunkView {
 
   build() {
     this._clear();
-    const c = this.chunk, d = c.data, A = this.assets;
-    const floors = [], walls = [], cracked = [], coins = [], piles = [];
-    const gq = (i) => c.oq + (i % S), gr = (i) => c.or + ((i / S) | 0);
+    const c = this.chunk,
+      d = c.data,
+      A = this.assets;
+    const floors = [],
+      walls = [],
+      cracked = [],
+      coins = [],
+      piles = [];
+    const gq = (i) => c.oq + (i % S),
+      gr = (i) => c.or + ((i / S) | 0);
     for (let i = 0; i < S * S; i++) {
       const t = d.type[i];
       if (isWalkableType(t)) floors.push(i);

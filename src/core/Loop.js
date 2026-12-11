@@ -15,7 +15,7 @@ export class Loop {
   _frame(now) {
     let dt = (now - this.last) / 1000;
     this.last = now;
-     if (dt < 0) dt = 0; // rAF timestamp can precede performance.now() on the first frame
+    if (dt < 0) dt = 0; // rAF timestamp can precede performance.now() on the first frame
     if (dt > 0.25) dt = 0.25;
     this.acc += dt;
     let steps = 0;
