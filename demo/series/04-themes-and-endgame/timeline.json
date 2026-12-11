@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Themes & Endgame",
         "subtitle": "Switch perceptual OKLab themes live across the 3D tomb, tally your run stats, and descend again.",
-        "commands": [
-          "Synthwave",
-          "New Game",
-          "Jungle Biome",
-          "Game Over"
-        ],
+        "commands": ["Synthwave", "New Game", "Jungle Biome", "Game Over"],
         "theme": "system"
       },
       "id": 1,

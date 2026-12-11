@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Cameras, Layouts & Settings",
         "subtitle": "Cycle Perspective, Orthographic, and First-Person views, customize sliders, and try Catacombs and Daily Tomb.",
-        "commands": [
-          "V Cycle Camera",
-          "P / Esc Pause",
-          "Catacombs · Daily Tomb"
-        ],
+        "commands": ["V Cycle Camera", "P / Esc Pause", "Catacombs · Daily Tomb"],
         "theme": "system"
       },
       "id": 1,

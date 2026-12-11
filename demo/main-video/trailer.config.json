@@ -19,11 +19,7 @@
     "eyebrow": "Cognotik Games",
     "title": "Tomb Crawler",
     "subtitle": "Endless torch-lit hexagonal dungeons, roaming guardians, and explosive sandstone shortcuts.",
-    "badges": [
-      "Hexagonal Tomb Grid",
-      "Bombs & Fire Shortcuts",
-      "8 ThemeCAD Palettes"
-    ]
+    "badges": ["Hexagonal Tomb Grid", "Bombs & Fire Shortcuts", "8 ThemeCAD Palettes"]
   },
   "outro": {
     "durationSec": 3.8,

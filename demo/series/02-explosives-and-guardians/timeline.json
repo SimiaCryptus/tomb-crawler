@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Explosives & Guardians",
         "subtitle": "Shatter cracked walls with Bombs, seal corridors with Incendiaries, and blast roaming guardians.",
-        "commands": [
-          "1–3 / Tab Select",
-          "Space Deploy",
-          "Cracked Walls"
-        ],
+        "commands": ["1–3 / Tab Select", "Space Deploy", "Cracked Walls"],
         "theme": "system"
       },
       "id": 1,

@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "Hexagonal Tomb & Gold Sweep",
         "subtitle": "Navigate six-way hex corridors, sweep non-respawning gold, and chain timed score multipliers.",
-        "commands": [
-          "Q/W · E · A · D · Z · X/C",
-          "Seeded Lattice",
-          "×2 Multiplier"
-        ],
+        "commands": ["Q/W · E · A · D · Z · X/C", "Seeded Lattice", "×2 Multiplier"],
         "theme": "system"
       },
       "id": 1,
