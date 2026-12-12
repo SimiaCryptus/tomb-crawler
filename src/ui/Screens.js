@@ -86,12 +86,18 @@ export class Screens {
                 : el.value;
         this._label(name, v);
         if (name === 'classic') game.setClassicMode(v);
+        else if (name === 'difficulty') game.setDifficulty(v);
         else game.applySettings({ [name]: v });
       });
     }
 
     this.themeChips = [];
     this._buildThemePicker();
+  }
+
+  populateDifficulty(difficultySync) {
+    const diffEl = $('set-difficulty');
+    if (diffEl && difficultySync) difficultySync.populateSelect(diffEl);
   }
 
   _buildThemePicker() {
@@ -202,17 +208,22 @@ export class Screens {
     }
   }
 
-  fillPause(isClassic = false, layoutName = '') {
+  fillPause(isClassic = false, layoutName = '', difficultyLabel = '') {
     const info = $('pause-mode-info');
     if (info) {
       const modeLabel = isClassic ? 'Classic · 4-Way Square' : 'Signature · Hex';
-      info.textContent = layoutName ? `${modeLabel} · ${layoutName}` : modeLabel;
+      const parts = [modeLabel];
+      if (layoutName) parts.push(layoutName);
+      if (difficultyLabel) parts.push(difficultyLabel);
+      info.textContent = parts.join(' · ');
     }
   }
 
   fillGameOver(d) {
     const modeEl = $('go-mode');
     if (modeEl) modeEl.textContent = d.classic ? 'Classic (4-Way)' : 'Signature (Hex)';
+    const diffEl = $('go-difficulty');
+    if (diffEl && d.difficultyLabel) diffEl.textContent = d.difficultyLabel;
     $('go-score').textContent = String(d.score);
     $('go-best').textContent = String(d.best);
     $('go-dist').textContent = String(d.dist);

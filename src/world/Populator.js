@@ -1,4 +1,5 @@
 import { CONFIG } from '../config.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 import { CELL, ITEM, PICKUP } from './Chunk.js';
 import { generateMaze, localIndex, inChunk } from './MazeGenerator.js';
 import { DIRS, distance } from '../hex/Hex.js';
@@ -34,7 +35,7 @@ export function buildChunk(worldSeed, cq, cr, generatorId, opts = {}) {
     or = cr * S;
   const powerupsEnabled = opts.powerupsEnabled !== false;
   const enemiesEnabled = opts.enemiesEnabled !== false;
-  const difficulty = CONFIG.DIFFICULTY_PRESETS[opts.difficulty] || CONFIG.DIFFICULTY_PRESETS.normal;
+  const difficulty = getDifficultyConfig(opts.difficulty);
   const item = new Uint8Array(N);
   const pickup = new Uint8Array(N);
   const isPocket = new Uint8Array(N);
@@ -91,7 +92,10 @@ export function buildChunk(worldSeed, cq, cr, generatorId, opts = {}) {
       pickup[i] = rollPickup(rng, tier);
       item[i] = ITEM.NONE;
     }
-    if (rng.chance(G.ankhChance) && pc < pickCands.length) {
+    if (
+      rng.chance(Math.min(1, G.ankhChance * difficulty.ankhChanceMult)) &&
+      pc < pickCands.length
+    ) {
       const i = pickCands[pc++];
       pickup[i] = PICKUP.ANKH;
       item[i] = ITEM.NONE;
@@ -123,7 +127,7 @@ export function buildChunk(worldSeed, cq, cr, generatorId, opts = {}) {
       const q = oq + (i % S),
         r = or + ((i / S) | 0);
       const d = distance(q, r, 0, 0);
-      if (d < G.originSafeRadius) continue;
+      if (d < difficulty.originSafeRadius) continue;
       spawns.push({ q, r, type: rollEnemy(rng, d) });
     }
   }

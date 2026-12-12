@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CONFIG } from '../src/config.js';
+import {
+  DIFFICULTY_LEVELS,
+  DEFAULT_DIFFICULTY,
+  normalizeDifficulty,
+  getDifficultyConfig,
+} from '../src/difficultyConfig.js';
 import { mulberry32, hash32, Rng, dailySeed } from '../src/core/Rng.js';
 import { EventBus } from '../src/core/Events.js';
 import { Inventory, DEVICE_TYPES } from '../src/items/Inventory.js';
@@ -158,4 +164,96 @@ test('Fireball travels in a straight line and hits walls and enemies', () => {
   for (let i = 0; i < 30; i++) dm.update(0.05);
   assert.deepEqual(wallHits, [[4, 0]]);
   assert.equal(dm.fireballs.length, 0);
+});
+
+test('11-level difficulty calibration is monotonic, valid, and anchored at grade-10', () => {
+  assert.equal(DIFFICULTY_LEVELS.length, 11);
+  assert.equal(DEFAULT_DIFFICULTY, 'grade-10');
+
+  const configs = DIFFICULTY_LEVELS.map((lvl) => getDifficultyConfig(lvl.id));
+  const numericFields = [
+    'enemySpeed',
+    'enemyDensity',
+    'startLives',
+    'pickupMult',
+    'invulnTime',
+    'turnBuffer',
+    'cobraWindupMult',
+    'houndHuntMult',
+    'ankhChanceMult',
+    'originSafeRadius',
+    'tierDistance',
+    'speedCap',
+  ];
+
+  for (const cfg of configs) {
+    assert.ok(cfg.id && cfg.label && cfg.shortLabel);
+    for (const field of numericFields) {
+      assert.ok(
+        typeof cfg[field] === 'number' && Number.isFinite(cfg[field]),
+        `${cfg.id}.${field} must be a finite number`
+      );
+      assert.ok(cfg[field] > 0, `${cfg.id}.${field} must be positive`);
+    }
+    assert.ok(cfg.startLives >= 2 && cfg.startLives <= CONFIG.MAX_LIVES);
+    assert.ok(cfg.originSafeRadius >= CONFIG.ENEMY_SPAWN_MIN_DIST);
+  }
+
+  // Exact Normal baseline at grade-10
+  const normal = getDifficultyConfig('grade-10');
+  assert.equal(normal.enemySpeed, 1);
+  assert.equal(normal.enemyDensity, 1);
+  assert.equal(normal.startLives, CONFIG.START_LIVES);
+  assert.equal(normal.pickupMult, 1);
+  assert.equal(normal.invulnTime, CONFIG.INVULN_TIME);
+  assert.equal(normal.turnBuffer, CONFIG.TURN_BUFFER);
+  assert.equal(normal.cobraWindupMult, 1);
+  assert.equal(normal.houndHuntMult, 1);
+  assert.equal(normal.ankhChanceMult, 1);
+  assert.equal(normal.originSafeRadius, CONFIG.GEN.originSafeRadius);
+  assert.equal(normal.tierDistance, CONFIG.DIFFICULTY.tierDistance);
+  assert.equal(normal.speedCap, CONFIG.DIFFICULTY.speedCap);
+
+  // Monotonic progression from grade-3 (index 0) to insane (index 10)
+  const increasing = ['enemySpeed', 'enemyDensity', 'houndHuntMult', 'speedCap'];
+  const decreasing = [
+    'startLives',
+    'pickupMult',
+    'invulnTime',
+    'turnBuffer',
+    'cobraWindupMult',
+    'ankhChanceMult',
+    'originSafeRadius',
+    'tierDistance',
+  ];
+
+  for (let i = 1; i < configs.length; i++) {
+    const prev = configs[i - 1];
+    const curr = configs[i];
+    for (const f of increasing) {
+      assert.ok(
+        curr[f] >= prev[f],
+        `${f} should be non-decreasing: ${prev.id}=${prev[f]} -> ${curr.id}=${curr[f]}`
+      );
+    }
+    for (const f of decreasing) {
+      assert.ok(
+        curr[f] <= prev[f],
+        `${f} should be non-increasing: ${prev.id}=${prev[f]} -> ${curr.id}=${curr[f]}`
+      );
+    }
+  }
+
+  // Legacy aliases map cleanly
+  assert.equal(normalizeDifficulty('easy'), 'grade-6');
+  assert.equal(normalizeDifficulty('normal'), 'grade-10');
+  assert.equal(normalizeDifficulty('hard'), 'hard');
+  assert.equal(normalizeDifficulty('insane'), 'insane');
+  assert.equal(getDifficultyConfig('normal').id, 'grade-10');
+
+  // World generation works across canonical tiers
+  setTopology('hex');
+  const g3 = buildChunk(999, 2, 2, 'lattice', { difficulty: 'grade-3' });
+  const ins = buildChunk(999, 2, 2, 'lattice', { difficulty: 'insane' });
+  assert.ok(g3.spawns.length <= ins.spawns.length);
 });

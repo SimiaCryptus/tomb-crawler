@@ -1,11 +1,7 @@
 {
   "id": "tomb-crawler",
   "title": "Tomb Crawler",
-  "tags": [
-    "3D & Voxel",
-    "Arcade & Rhythm",
-    "Strategy"
-  ],
+  "tags": ["3D & Voxel", "Arcade & Rhythm", "Strategy"],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
@@ -27,15 +23,8 @@
   "pitch": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep up gold, dodge roaming guardians, and blast shortcuts through cracked sandstone walls with bombs and fire.",
   "xr": {
     "tier": "native-xr",
-    "modes": [
-      "immersive-ar",
-      "immersive-vr"
-    ],
-    "inputs": [
-      "hand-tracking",
-      "controllers",
-      "gaze-pinch"
-    ],
+    "modes": ["immersive-ar", "immersive-vr"],
+    "inputs": ["hand-tracking", "controllers", "gaze-pinch"],
     "comfort": "comfortable"
   }
 }

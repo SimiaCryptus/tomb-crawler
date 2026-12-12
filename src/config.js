@@ -1,3 +1,5 @@
+import { DIFFICULTY_PRESETS } from './difficultyConfig.js';
+
 // All tunable constants live here.
 export const CONFIG = {
   HEX_SIZE: 1,
@@ -67,36 +69,7 @@ export const CONFIG = {
     speedCap: 0.95, // fraction of player speed (cobra dashes excepted)
   },
 
-  DIFFICULTY_PRESETS: {
-    easy: {
-      label: 'Easy',
-      enemySpeed: 0.75,
-      enemyDensity: 0.6,
-      startLives: 4,
-      pickupMult: 1.25,
-    },
-    normal: {
-      label: 'Normal',
-      enemySpeed: 1.0,
-      enemyDensity: 1.0,
-      startLives: 3,
-      pickupMult: 1.0,
-    },
-    hard: {
-      label: 'Hard',
-      enemySpeed: 1.2,
-      enemyDensity: 1.35,
-      startLives: 3,
-      pickupMult: 0.9,
-    },
-    insane: {
-      label: 'Insane',
-      enemySpeed: 1.45,
-      enemyDensity: 1.75,
-      startLives: 2,
-      pickupMult: 0.8,
-    },
-  },
+  DIFFICULTY_PRESETS,
 
   ENEMY_SPAWN_MIN_DIST: 6,
   ENEMY_DESPAWN_DIST: 26,

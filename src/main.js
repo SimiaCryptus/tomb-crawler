@@ -69,5 +69,7 @@ if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'func
   });
 }
 document.addEventListener('cognotik:xrrequest', (ev) => {
-  enterTombCrawlerXR((ev && ev.detail) || {}).catch((err) => console.warn('[tomb-crawler XR]', err));
+  enterTombCrawlerXR((ev && ev.detail) || {}).catch((err) =>
+    console.warn('[tomb-crawler XR]', err)
+  );
 });

@@ -38,6 +38,14 @@ import { themes, defaultTheme } from '../../themes.js';
 import { createThemeSync } from '../color/themeSync.js';
 import { buildPalette } from '../color/palette.js';
 import { createUrlSettings, parsers } from '../urlSettings.js';
+import {
+  createDifficultySync,
+  DEFAULT_DIFFICULTY,
+  DIFFICULTY_STORAGE_KEY,
+  normalizeDifficulty,
+  describeDifficulty,
+} from '../difficultySync.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 
 const LS_KEY = 'tombCrawler.v1';
 const PICKUP_LABEL = {
@@ -56,8 +64,6 @@ export const CAMERA_LABELS = {
   fps: '1st',
   ortho: 'Ortho',
 };
-const DIFFICULTY_IDS = Object.keys(CONFIG.DIFFICULTY_PRESETS);
-
 const viewDefaults = () => ({
   tilt: CONFIG.CAMERA.tilt,
   distance: CONFIG.CAMERA.distance,
@@ -68,7 +74,7 @@ const viewDefaults = () => ({
 });
 
 const gameplayDefaults = () => ({
-  difficulty: 'normal',
+  difficulty: DEFAULT_DIFFICULTY,
   enemiesEnabled: true,
   powerupsEnabled: true,
   pickupCharges: CONFIG.PICKUP_CHARGES,
@@ -117,8 +123,8 @@ export class Game {
           serialize: (v) => (v ? '1' : null),
         },
         difficulty: {
-          default: 'normal',
-          parse: parsers.enumOf(DIFFICULTY_IDS, 'normal'),
+          default: DEFAULT_DIFFICULTY,
+          parse: (raw) => normalizeDifficulty(raw),
         },
         enemiesEnabled: {
           key: 'enemies',
@@ -208,6 +214,18 @@ export class Game {
     }
     const autostart = parsers.bool(rawParams.get('autostart') || '') || rawParams.has('room');
 
+    if (this.store.settings && this.store.settings.difficulty) {
+      const migrated = normalizeDifficulty(this.store.settings.difficulty);
+      this.store.settings.difficulty = migrated;
+      try {
+        if (!localStorage.getItem(DIFFICULTY_STORAGE_KEY) && migrated !== DEFAULT_DIFFICULTY) {
+          localStorage.setItem(DIFFICULTY_STORAGE_KEY, migrated);
+        }
+      } catch {
+        /* storage unavailable */
+      }
+    }
+
     this.settings = Object.assign(
       {
         classic: false,
@@ -221,6 +239,7 @@ export class Game {
       this.store.settings || {},
       urlOverrides
     );
+    this.settings.difficulty = normalizeDifficulty(this.settings.difficulty);
     this.settings.classic = Boolean(this.settings.classic);
     setTopology(this.settings.classic ? 'square' : 'hex');
 
@@ -251,6 +270,11 @@ export class Game {
       themes,
       onApply: (themeId, meta) => this.applyTheme(themeId, meta),
     });
+
+    this.difficultySync = createDifficultySync({
+      onApply: (info, { source }) => this.applyDifficulty(info, source),
+    });
+    this.screens.populateDifficulty(this.difficultySync);
 
     this.chunkViews = new Map();
     this.clock = 0;
@@ -306,6 +330,9 @@ export class Game {
         this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily);
         if (this.state === 'title') this.screens.fillTitle(this.store, this.classic);
       }
+      if (this.difficultySync && next.difficulty !== this.difficultySync.get()) {
+        this.difficultySync.set(next.difficulty);
+      }
       if (this.screens) this.screens.fillSettings(this.settings);
     });
 
@@ -347,7 +374,11 @@ export class Game {
     if (this.screens) {
       this.screens.fillSettings(this.settings);
       if (this.state === 'paused')
-        this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
+        this.screens.fillPause(
+          this.classic,
+          getGenerator(this.generatorId).name,
+          describeDifficulty(this.settings.difficulty).label
+        );
     }
   }
 
@@ -392,6 +423,51 @@ export class Game {
     this.renderer.applyTheme(this.palette);
     this.assets.applyTheme(this.palette);
     if (this.screens) this.screens.updateThemeSelection(meta ? meta.choice : themeId);
+  }
+
+  setDifficulty(id) {
+    if (this.difficultySync) this.difficultySync.set(id);
+    else this.applySettings({ difficulty: normalizeDifficulty(id) });
+  }
+
+  applyDifficulty(info, source) {
+    const nextId = info ? info.id : DEFAULT_DIFFICULTY;
+    const prevId = this.settings.difficulty;
+    this.settings.difficulty = nextId;
+    const diff = getDifficultyConfig(nextId);
+
+    if (this.player) {
+      this.player.invulnTime = diff.invulnTime;
+      this.player.turnBuffer = diff.turnBuffer;
+    }
+    if (this.enemies) this.enemies.applySettings();
+
+    this.store.settings = this.settings;
+    if (source === 'game') this._save();
+
+    if (this.urlSettings && (source === 'game' || source === 'bar' || source === 'storage')) {
+      this.urlSettings.write({ difficulty: nextId });
+    }
+
+    if (this.screens) {
+      this.screens.fillSettings(this.settings);
+      if (this.state === 'paused' && this.generatorId) {
+        this.screens.fillPause(
+          this.classic,
+          getGenerator(this.generatorId).name,
+          info ? info.label : diff.label
+        );
+      }
+    }
+
+    if (
+      prevId !== nextId &&
+      this.world &&
+      this.state === 'title' &&
+      (source === 'bar' || source === 'storage' || source === 'game')
+    ) {
+      this.newRun(this.daily ? dailySeed() : randomSeed(), this.daily);
+    }
   }
 
   // ---------- persistence ----------
@@ -494,18 +570,20 @@ export class Game {
     this.particles.clear();
 
     const st = this.settings;
-    const diff = CONFIG.DIFFICULTY_PRESETS[st.difficulty] || CONFIG.DIFFICULTY_PRESETS.normal;
+    const diff = getDifficultyConfig(st.difficulty);
     this.seed = seed;
     this.daily = daily;
     this.generatorId =
       daily || st.generator === 'random' ? generatorForSeed(seed) : getGenerator(st.generator).id;
     this.world = new World(seed, this.generatorId, {
-      difficulty: st.difficulty,
+      difficulty: diff.id,
       enemiesEnabled: Boolean(st.enemiesEnabled),
       powerupsEnabled: Boolean(st.powerupsEnabled),
     });
     this.player = new Player(0, 0);
     this.player.lives = diff.startLives;
+    this.player.invulnTime = diff.invulnTime;
+    this.player.turnBuffer = diff.turnBuffer;
     this.player.speed = CONFIG.PLAYER_SPEED * (Number(st.playerSpeed) || 1);
     this.player.autoCorner = this._autoCorner();
     this.effects = { fire: new FireGrid(), mult: new Multiplier() };
@@ -526,7 +604,12 @@ export class Game {
     this.screens.show(screen);
     this.hud.show(s !== 'title');
     if (s === 'title') this.screens.fillTitle(this.store, this.classic);
-    if (s === 'paused') this.screens.fillPause(this.classic, getGenerator(this.generatorId).name);
+    if (s === 'paused')
+      this.screens.fillPause(
+        this.classic,
+        getGenerator(this.generatorId).name,
+        describeDifficulty(this.settings.difficulty).label
+      );
   }
 
   action(name) {
@@ -564,6 +647,7 @@ export class Game {
         break;
       case 'settings-reset-view':
         this.applySettings({ ...viewDefaults(), ...gameplayDefaults() });
+        if (this.difficultySync) this.difficultySync.set(DEFAULT_DIFFICULTY);
         this.screens.fillSettings(this.settings);
         break;
       case 'settings-back':
@@ -845,6 +929,7 @@ export class Game {
       kills: this.stats.kills,
       newBest,
       layout: getGenerator(this.generatorId).name,
+      difficultyLabel: describeDifficulty(this.settings.difficulty).label,
     });
     this.audio.gameOver();
     this.setState('gameover');

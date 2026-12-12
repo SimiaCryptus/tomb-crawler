@@ -1,5 +1,6 @@
 import { DEVICE_TYPES } from '../items/Inventory.js';
 import { CAMERA_LABELS } from '../core/Game.js';
+import { DEFAULT_DIFFICULTY, describeDifficulty } from '../difficultySync.js';
 import { distance, dirCount } from '../hex/Hex.js';
 
 const CIRC = 2 * Math.PI * 16;
@@ -16,6 +17,7 @@ export class Hud {
     this.livesEl = $('lives');
     this.distEl = $('distance');
     this.classicBadge = $('classic-badge');
+    this.difficultyBadge = $('difficulty-badge');
     this.floaters = $('floaters');
     this.hurtEl = $('hurt-flash');
     this.slots = [...document.querySelectorAll('#inventory .slot')];
@@ -102,6 +104,18 @@ export class Hud {
 
     this._set('classic', Boolean(g.classic), (v) => {
       if (this.classicBadge) this.classicBadge.classList.toggle('hidden', !v);
+    });
+
+    this._set('difficulty', g.settings.difficulty || DEFAULT_DIFFICULTY, (v) => {
+      if (!this.difficultyBadge) return;
+      const info = describeDifficulty(v);
+      const isDefault = info.id === DEFAULT_DIFFICULTY;
+      this.difficultyBadge.classList.toggle('hidden', isDefault);
+      if (!isDefault) {
+        this.difficultyBadge.textContent = info.shortLabel;
+        this.difficultyBadge.setAttribute('aria-label', `Difficulty: ${info.label}`);
+        this.difficultyBadge.title = `Difficulty: ${info.label}`;
+      }
     });
 
     this._set('camera', g.settings.camera, (v) => {

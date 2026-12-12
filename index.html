@@ -58,6 +58,7 @@
         <span id="classic-badge" class="mode-badge hidden" aria-label="Classic 4-Way Mode"
           >CLASSIC</span
         >
+        <span id="difficulty-badge" class="mode-badge hidden" aria-label="Difficulty"></span>
       </div>
       <div id="hud-tc">
         <button id="pause-btn" type="button" aria-label="Pause (Esc / P)" title="Pause (Esc / P)">
@@ -204,6 +205,10 @@
             <td id="go-mode">Signature (Hex)</td>
           </tr>
           <tr>
+            <td>Difficulty</td>
+            <td id="go-difficulty">Grade 10 (Normal)</td>
+          </tr>
+          <tr>
             <td>Score</td>
             <td id="go-score">0</td>
           </tr>
@@ -264,12 +269,7 @@
         </label>
         <label class="row"
           ><span>Difficulty <em>(next run)</em></span>
-          <select id="set-difficulty" data-setting="difficulty">
-            <option value="easy">Easy</option>
-            <option value="normal">Normal</option>
-            <option value="hard">Hard</option>
-            <option value="insane">Insane</option>
-          </select>
+          <select id="set-difficulty" data-setting="difficulty"></select>
         </label>
         <label class="row"
           ><span>Enemies enabled</span>

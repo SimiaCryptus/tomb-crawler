@@ -154,9 +154,10 @@ function cobra(e, ctx) {
         }
       }
       if (clear) {
+        const diff = typeof ctx.difficulty === 'function' ? ctx.difficulty() : null;
         e.dir = ax.dir;
         e.state = 'windup';
-        e.timer = cfg.windup;
+        e.timer = cfg.windup * (diff ? diff.cobraWindupMult : 1);
         ctx.emit('cobraHiss', { enemy: e });
         return -1;
       }
@@ -189,8 +190,10 @@ export function bfsFirstStep(world, fire, sq, sr, tq, tr, budget) {
 
 function hound(e, ctx) {
   const cfg = CONFIG.ENEMIES.hound;
+  const diff = typeof ctx.difficulty === 'function' ? ctx.difficulty() : null;
+  const huntRadius = cfg.huntRadius * (diff ? diff.houndHuntMult : 1);
   const [pq, pr] = ctx.player.logicalCell();
-  if (distance(e.cq, e.cr, pq, pr) <= cfg.huntRadius) {
+  if (distance(e.cq, e.cr, pq, pr) <= huntRadius) {
     const step = bfsFirstStep(ctx.world, ctx.fire, e.cq, e.cr, pq, pr, cfg.bfsBudget);
     if (step >= 0) {
       if (e.state !== 'hunt') {

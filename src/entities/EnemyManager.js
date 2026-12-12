@@ -1,4 +1,5 @@
 import { CONFIG } from '../config.js';
+import { getDifficultyConfig } from '../difficultyConfig.js';
 import { Enemy } from './Enemy.js';
 import { distance } from '../hex/Hex.js';
 
@@ -13,6 +14,7 @@ export class EnemyManager {
       world: game.world,
       fire: game.effects.fire,
       player: game.player,
+      difficulty: () => getDifficultyConfig(game.settings?.difficulty),
       emit: (n, d) => game.events.emit(n, d),
       onEnemyEnter: (e) => this.onEnter(e),
     };
@@ -20,13 +22,16 @@ export class EnemyManager {
 
   tierAt(q, r) {
     const D = CONFIG.DIFFICULTY;
-    return Math.floor(distance(q, r, 0, 0) / D.tierDistance + this.game.time / D.timeTierSeconds);
+    const diff = getDifficultyConfig(this.game.settings?.difficulty);
+    return Math.floor(
+      distance(q, r, 0, 0) / diff.tierDistance + this.game.time / D.timeTierSeconds
+    );
   }
 
   speedFor(type, q, r) {
     const D = CONFIG.DIFFICULTY;
     const st = this.game.settings || {};
-    const diff = CONFIG.DIFFICULTY_PRESETS[st.difficulty] || CONFIG.DIFFICULTY_PRESETS.normal;
+    const diff = getDifficultyConfig(st.difficulty);
     const enemySpeedMult = Number(st.enemySpeed) || 1;
     const playerSpeed = CONFIG.PLAYER_SPEED * (Number(st.playerSpeed) || 1);
     const base =
@@ -34,7 +39,10 @@ export class EnemyManager {
       (1 + D.speedPerTier * this.tierAt(q, r)) *
       diff.enemySpeed *
       enemySpeedMult;
-    return Math.min(base, Math.max(playerSpeed, CONFIG.PLAYER_SPEED) * D.speedCap * enemySpeedMult);
+    return Math.min(
+      base,
+      Math.max(playerSpeed, CONFIG.PLAYER_SPEED) * diff.speedCap * enemySpeedMult
+    );
   }
 
   applySettings() {
@@ -70,7 +78,8 @@ export class EnemyManager {
       c.spawns.forEach((s, i) => {
         if (set.has(i) || c.killedSpawns.has(i)) return;
         if (distance(s.q, s.r, pq, pr) < CONFIG.ENEMY_SPAWN_MIN_DIST) return;
-        if (distance(s.q, s.r, 0, 0) < CONFIG.GEN.originSafeRadius) return;
+        const diff = getDifficultyConfig(this.game.settings?.difficulty);
+        if (distance(s.q, s.r, 0, 0) < diff.originSafeRadius) return;
         set.add(i);
         this.spawn(s.type, s.q, s.r, { home: c.key, spawnIdx: i });
       });

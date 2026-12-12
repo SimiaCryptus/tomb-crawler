@@ -15,11 +15,13 @@ export class Player {
     this.bufferTimer = 0;
     this.lives = CONFIG.START_LIVES;
     this.invuln = 0;
+    this.invulnTime = CONFIG.INVULN_TIME;
+    this.turnBuffer = CONFIG.TURN_BUFFER;
     this.speed = CONFIG.PLAYER_SPEED;
     this.autoCorner = false; // follow single-exit bends (first-person mode)
   }
 
-  queue(d, buffer = CONFIG.TURN_BUFFER) {
+  queue(d, buffer = this.turnBuffer) {
     this.buffered = d;
     this.bufferTimer = buffer;
     if (!this.moving) this.facing = d;
@@ -115,7 +117,7 @@ export class Player {
   hurt() {
     if (this.invuln > 0 || this.lives <= 0) return false;
     this.lives--;
-    this.invuln = CONFIG.INVULN_TIME;
+    this.invuln = this.invulnTime;
     return true;
   }
 }
