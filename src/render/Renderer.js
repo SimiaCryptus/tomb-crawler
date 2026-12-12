@@ -73,7 +73,9 @@ export class Renderer {
 
   applyTheme(palette) {
     const bgHex = palette.hex('canvas');
-    this.scene.background.setHex(bgHex);
+    if (this.scene.background && typeof this.scene.background.setHex === 'function') {
+      this.scene.background.setHex(bgHex);
+    }
     this.scene.fog.color.setHex(bgHex);
 
     if (palette.isLight) {
@@ -272,6 +274,7 @@ export class Renderer {
   render(dt) {
     if (this.flashT > 0) this.flashT = Math.max(0, this.flashT - dt * 3.5);
     this.flashLight.intensity = 70 * this.flashT * this.flashT;
+    if (this.xrUpdater) this.xrUpdater(dt);
     this.gl.render(this.scene, this.camera);
   }
 }

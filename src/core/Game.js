@@ -316,7 +316,8 @@ export class Game {
     this.loop = new Loop(
       (dt) => this.update(dt),
       (dt) => this.render(dt),
-      CONFIG.TICK_RATE
+      CONFIG.TICK_RATE,
+      this.renderer.gl
     );
     this.loop.start();
   }
@@ -961,7 +962,7 @@ export class Game {
       let dx = 0,
         dz = 0;
       if (p.moving && p.dir >= 0) [dx, dz] = dirVector(p.dir);
-      this.renderer.follow(x, z, dx, dz, dt);
+      if (!this.renderer.xrActive) this.renderer.follow(x, z, dx, dz, dt);
     }
     this.renderer.setTorch(x, z, t);
     this._updateFireLight(t);

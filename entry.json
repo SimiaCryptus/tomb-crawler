@@ -24,5 +24,18 @@
   "section": "games",
   "icon": "TC",
   "launchLabel": "Open Tomb Crawler",
-  "pitch": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep up gold, dodge roaming guardians, and blast shortcuts through cracked sandstone walls with bombs and fire."
+  "pitch": "Guide a lone explorer through an endless torch-lit honeycomb tomb—sweep up gold, dodge roaming guardians, and blast shortcuts through cracked sandstone walls with bombs and fire.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }
