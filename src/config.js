@@ -67,6 +67,37 @@ export const CONFIG = {
     speedCap: 0.95, // fraction of player speed (cobra dashes excepted)
   },
 
+  DIFFICULTY_PRESETS: {
+    easy: {
+      label: 'Easy',
+      enemySpeed: 0.75,
+      enemyDensity: 0.6,
+      startLives: 4,
+      pickupMult: 1.25,
+    },
+    normal: {
+      label: 'Normal',
+      enemySpeed: 1.0,
+      enemyDensity: 1.0,
+      startLives: 3,
+      pickupMult: 1.0,
+    },
+    hard: {
+      label: 'Hard',
+      enemySpeed: 1.2,
+      enemyDensity: 1.35,
+      startLives: 3,
+      pickupMult: 0.9,
+    },
+    insane: {
+      label: 'Insane',
+      enemySpeed: 1.45,
+      enemyDensity: 1.75,
+      startLives: 2,
+      pickupMult: 0.8,
+    },
+  },
+
   ENEMY_SPAWN_MIN_DIST: 6,
   ENEMY_DESPAWN_DIST: 26,
   ENEMIES: {
@@ -85,20 +116,21 @@ export const CONFIG = {
     swarm: { speed: 4.2, minDist: 80, weight: 2 },
   },
 
+  PICKUP_CHARGES: 3,
   DEVICES: {
     bomb: { fuse: 1.5, radius: 2 },
-    incendiary: { fuse: 1.0, spread: 3, budget: 24, burnTime: 5 },
-    shapedCharge: { fuse: 1.0, radius: 3, forwardHalfAngle: 59 },
+    fireball: { speed: 14, maxDist: 24, hitRadius: 0.95 },
+    strength: {},
   },
-  INVENTORY_CAPS: { bomb: 5, incendiary: 3, shapedCharge: 3 },
+  INVENTORY_CAPS: { bomb: 9, fireball: 9, strength: 9 },
   MULTIPLIERS: { 2: 10, 3: 8 },
 
   PICKUP_WEIGHTS: {
-    bomb: { base: 45, perTier: -1, min: 25 },
-    incendiary: { base: 20, perTier: 1 },
-    shapedCharge: { base: 15, perTier: 1 },
-    mult2: { base: 15, perTier: 0 },
-    mult3: { base: 5, perTier: 0.5 },
+    bomb: { base: 36, perTier: -0.5, min: 22 },
+    fireball: { base: 24, perTier: 0.5 },
+    strength: { base: 20, perTier: 0.5 },
+    mult2: { base: 14, perTier: 0 },
+    mult3: { base: 6, perTier: 0.5 },
   },
 
   // Defaults for the user-adjustable view settings (see Settings screen).
@@ -109,17 +141,24 @@ export const CONFIG = {
     damping: 5,
     lookAhead: 1.8,
     orthoHeight: 20,
+    topDownHeight: 22,
     fpFov: 75, // first-person field of view
     eyeHeight: 0.75, // first-person eye height
     fpBack: 0.3, // first-person camera offset behind the cell centre
     fpPitch: 0.1, // slight downward look
     fpTurnDamping: 10,
+    trailFov: 64,
+    trailBack: 5.5,
+    trailHeight: 4.2,
+    trailLookAhead: 3.5,
   },
   VIEW: {
     fogNear: 16,
     fogFar: 38,
     fpFogNear: 1.5,
     fpFogFar: 15,
+    trailFogNear: 8,
+    trailFogFar: 30,
     wallHeight: 1.4,
     maxPixelRatio: 2,
   },

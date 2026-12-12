@@ -15,11 +15,12 @@ export class EntityViews {
     scene.add(this.player);
     this.enemies = new Map();
     this.devices = new Map();
+    this.fireballs = new Map();
     this.fires = new Map();
   }
 
   reset() {
-    for (const map of [this.enemies, this.devices, this.fires]) {
+    for (const map of [this.enemies, this.devices, this.fireballs, this.fires]) {
       for (const g of map.values()) this.scene.remove(g);
       map.clear();
     }
@@ -30,11 +31,23 @@ export class EntityViews {
 
     // Player.
     const p = game.player;
+    const pScale = Number(game.settings.playerScale) || 1;
+    const eScale = Number(game.settings.enemyScale) || 1;
     const [fq, fr] = p.floatPos();
     const [px, pz] = toWorld(fq, fr);
-    this.player.position.set(px, p.moving ? Math.abs(Math.sin(time * 16)) * 0.05 : 0, pz);
+    this.player.position.set(px, p.moving ? Math.abs(Math.sin(time * 16)) * 0.05 * pScale : 0, pz);
+    this.player.scale.setScalar(pScale);
     this.player.rotation.y = lerpAngle(this.player.rotation.y, -dirAngle(p.facing), k);
     this.player.visible = !game.firstPerson && (p.invuln <= 0 || Math.floor(time * 14) % 2 === 0);
+    const aura = this.player.userData.strengthAura;
+    if (aura) {
+      const hasStr = game.inventory && game.inventory.counts.strength > 0;
+      aura.visible = hasStr;
+      if (hasStr) {
+        const pulse = 1 + 0.1 * Math.sin(time * 7);
+        aura.scale.set(pulse, pulse, 1);
+      }
+    }
 
     // Enemies.
     const seen = new Set();
@@ -48,6 +61,7 @@ export class EntityViews {
         this.scene.add(g);
         this.enemies.set(e.id, g);
       }
+      g.scale.setScalar((e.small ? 0.7 : 1) * eScale);
       const [eq, er] = e.floatPos();
       const [x, z] = toWorld(eq, er);
       g.position.set(x, 0, z);
@@ -82,6 +96,28 @@ export class EntityViews {
       if (!seenD.has(id)) {
         this.scene.remove(g);
         this.devices.delete(id);
+      }
+    }
+
+    // Fireballs.
+    const seenFb = new Set();
+    for (const fb of game.devices.fireballs) {
+      seenFb.add(fb.id);
+      let g = this.fireballs.get(fb.id);
+      if (!g) {
+        g = this.assets.makeFireball();
+        this.scene.add(g);
+        this.fireballs.set(fb.id, g);
+      }
+      const [fx, fz] = toWorld(fb.sq + fb.dq * fb.dist, fb.sr + fb.dr * fb.dist);
+      g.position.set(fx, 0, fz);
+      const pulse = 0.92 + 0.16 * Math.sin(time * 28 + fb.id);
+      g.scale.setScalar(pulse);
+    }
+    for (const [id, g] of this.fireballs) {
+      if (!seenFb.has(id)) {
+        this.scene.remove(g);
+        this.fireballs.delete(id);
       }
     }
 

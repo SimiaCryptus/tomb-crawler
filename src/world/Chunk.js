@@ -2,7 +2,15 @@ import { CONFIG } from '../config.js';
 
 export const CELL = { FLOOR: 0, WALL: 1, CRACKED: 2, RUBBLE: 3 };
 export const ITEM = { NONE: 0, COIN: 1, PILE: 2 };
-export const PICKUP = { NONE: 0, BOMB: 1, INCENDIARY: 2, SHAPED: 3, MULT2: 4, MULT3: 5, ANKH: 6 };
+export const PICKUP = {
+  NONE: 0,
+  BOMB: 1,
+  FIRE_MUSHROOM: 2,
+  STRENGTH: 3,
+  MULT2: 4,
+  MULT3: 5,
+  ANKH: 6,
+};
 export const isWalkableType = (t) => t === CELL.FLOOR || t === CELL.RUBBLE;
 
 const S = CONFIG.CHUNK_SIZE;

@@ -202,6 +202,20 @@ export class AudioFx {
     for (let i = 0; i < 8; i++)
       this.noise(0.03, { vol: 0.15, freq: 3000, type: 'highpass', delay: Math.random() * 1.5 });
   }
+  fireball() {
+    this.noise(0.22, { vol: 0.22, freq: 1800, type: 'bandpass', q: 0.8, slide: 600 });
+    this.tone(420, 0.16, { type: 'sawtooth', vol: 0.1, slide: 180 });
+  }
+  fireballHit(wall = false) {
+    this.noise(0.35, { vol: 0.32, freq: 1100, slide: 120 });
+    this.tone(wall ? 130 : 210, 0.24, { type: 'triangle', vol: 0.18, slide: 55 });
+    if (wall) this.crumble();
+  }
+  smash() {
+    this.noise(0.18, { vol: 0.28, freq: 700, slide: 90 });
+    this.tone(180, 0.2, { type: 'sawtooth', vol: 0.18, slide: 65 });
+    this.tone(520, 0.12, { type: 'triangle', vol: 0.12, delay: 0.03, slide: 780 });
+  }
   kill() {
     if (this._throttle('kill', 40))
       this.tone(320, 0.25, { type: 'sawtooth', vol: 0.12, slide: 80 });

@@ -14,7 +14,7 @@ import { Player } from '../entities/Player.js';
 import { EnemyManager } from '../entities/EnemyManager.js';
 import { DeviceManager } from '../items/Devices.js';
 import { FireGrid, Multiplier } from '../items/Effects.js';
-import { Inventory, DEVICE_TYPES } from '../items/Inventory.js';
+import { Inventory, DEVICE_TYPES, ACTIVE_DEVICE_TYPES } from '../items/Inventory.js';
 import { Renderer } from '../render/Renderer.js';
 import { Assets } from '../render/Assets.js';
 import { ChunkView } from '../render/ChunkView.js';
@@ -41,14 +41,22 @@ import { createUrlSettings, parsers } from '../urlSettings.js';
 
 const LS_KEY = 'tombCrawler.v1';
 const PICKUP_LABEL = {
-  [PICKUP.BOMB]: '+Bomb',
-  [PICKUP.INCENDIARY]: '+Incendiary',
-  [PICKUP.SHAPED]: '+Shaped charge',
+  [PICKUP.BOMB]: 'Bomb',
+  [PICKUP.FIRE_MUSHROOM]: 'Fireball',
+  [PICKUP.STRENGTH]: 'Strength',
   [PICKUP.MULT2]: '×2!',
   [PICKUP.MULT3]: '×3!',
   [PICKUP.ANKH]: '+Life',
 };
-const CAMERA_MODES = ['perspective', 'ortho', 'fps'];
+export const CAMERA_MODES = ['perspective', 'topdown', 'trailing', 'fps', 'ortho'];
+export const CAMERA_LABELS = {
+  perspective: 'Persp',
+  topdown: 'Top',
+  trailing: 'Trail',
+  fps: '1st',
+  ortho: 'Ortho',
+};
+const DIFFICULTY_IDS = Object.keys(CONFIG.DIFFICULTY_PRESETS);
 
 const viewDefaults = () => ({
   tilt: CONFIG.CAMERA.tilt,
@@ -57,6 +65,17 @@ const viewDefaults = () => ({
   fpFov: CONFIG.CAMERA.fpFov,
   wallHeight: CONFIG.VIEW.wallHeight,
   fog: 1,
+});
+
+const gameplayDefaults = () => ({
+  difficulty: 'normal',
+  enemiesEnabled: true,
+  powerupsEnabled: true,
+  pickupCharges: CONFIG.PICKUP_CHARGES,
+  playerSpeed: 1,
+  enemySpeed: 1,
+  playerScale: 1,
+  enemyScale: 1,
 });
 
 export class Game {
@@ -97,6 +116,51 @@ export class Game {
           parse: parsers.bool,
           serialize: (v) => (v ? '1' : null),
         },
+        difficulty: {
+          default: 'normal',
+          parse: parsers.enumOf(DIFFICULTY_IDS, 'normal'),
+        },
+        enemiesEnabled: {
+          key: 'enemies',
+          default: true,
+          parse: (raw) => raw !== '0' && raw !== 'false',
+          serialize: (v) => (v ? null : '0'),
+        },
+        powerupsEnabled: {
+          key: 'powerups',
+          default: true,
+          parse: (raw) => raw !== '0' && raw !== 'false',
+          serialize: (v) => (v ? null : '0'),
+        },
+        pickupCharges: {
+          key: 'charges',
+          default: CONFIG.PICKUP_CHARGES,
+          parse: parsers.int(1, 10, CONFIG.PICKUP_CHARGES),
+        },
+        playerSpeed: {
+          default: 1,
+          parse: parsers.float(0.5, 2.0, 1),
+          serialize: (v) => Number(v).toFixed(1),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
+        enemySpeed: {
+          default: 1,
+          parse: parsers.float(0.5, 2.0, 1),
+          serialize: (v) => Number(v).toFixed(1),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
+        playerScale: {
+          default: 1,
+          parse: parsers.float(0.5, 1.8, 1),
+          serialize: (v) => Number(v).toFixed(1),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
+        enemyScale: {
+          default: 1,
+          parse: parsers.float(0.5, 1.8, 1),
+          serialize: (v) => Number(v).toFixed(1),
+          equals: (a, b) => Math.abs(Number(a) - Number(b)) < 1e-4,
+        },
         daily: {
           default: false,
           parse: parsers.bool,
@@ -126,6 +190,14 @@ export class Game {
       fpFov: 'fpFov',
       wallHeight: 'wallHeight',
       fog: 'fog',
+      difficulty: 'difficulty',
+      enemiesEnabled: 'enemies',
+      powerupsEnabled: 'powerups',
+      pickupCharges: 'charges',
+      playerSpeed: 'playerSpeed',
+      enemySpeed: 'enemySpeed',
+      playerScale: 'playerScale',
+      enemyScale: 'enemyScale',
     };
     const urlOverrides = {};
     for (const [prop, paramKey] of Object.entries(urlSettingKeys)) {
@@ -145,6 +217,7 @@ export class Game {
         generator: DEFAULT_GENERATOR,
       },
       viewDefaults(),
+      gameplayDefaults(),
       this.store.settings || {},
       urlOverrides
     );
@@ -215,6 +288,14 @@ export class Game {
           fpFov: next.fpFov,
           wallHeight: next.wallHeight,
           fog: next.fog,
+          difficulty: next.difficulty,
+          enemiesEnabled: next.enemiesEnabled,
+          powerupsEnabled: next.powerupsEnabled,
+          pickupCharges: next.pickupCharges,
+          playerSpeed: next.playerSpeed,
+          enemySpeed: next.enemySpeed,
+          playerScale: next.playerScale,
+          enemyScale: next.enemyScale,
         },
         false,
         false
@@ -242,6 +323,12 @@ export class Game {
 
   get firstPerson() {
     return this.settings.camera === 'fps';
+  }
+  get trailingCamera() {
+    return this.settings.camera === 'trailing';
+  }
+  get relativeControls() {
+    return this.settings.camera === 'fps' || this.settings.camera === 'trailing';
   }
   get classic() {
     return Boolean(this.settings.classic);
@@ -328,7 +415,14 @@ export class Game {
     if (save && s && 'volume' in s) {
       this.audio.setVolume(Number(st.volume));
     }
-    const mode = st.camera === 'ortho' ? 'ortho' : st.camera === 'fps' ? 'fps' : 'persp';
+    const modeMap = {
+      perspective: 'persp',
+      topdown: 'topdown',
+      trailing: 'trailing',
+      fps: 'fps',
+      ortho: 'ortho',
+    };
+    const mode = modeMap[st.camera] || 'persp';
     this.renderer.setMode(mode);
     this.renderer.setView({
       tilt: Number(st.tilt),
@@ -343,8 +437,18 @@ export class Game {
       for (const v of this.chunkViews.values()) if (v.chunk.data) v.build();
     }
     document.body.classList.toggle('touch-left', st.touch === 'left');
-    document.body.classList.toggle('fp', mode === 'fps');
-    if (this.player) this.player.autoCorner = this._autoCorner();
+    document.body.classList.toggle('fp', this.relativeControls);
+    if (this.player) {
+      this.player.autoCorner = this._autoCorner();
+      this.player.speed = CONFIG.PLAYER_SPEED * (Number(st.playerSpeed) || 1);
+    }
+    if (this.inventory) {
+      this.inventory.chargesPerPickup = Math.max(
+        1,
+        Math.round(Number(st.pickupCharges) || CONFIG.PICKUP_CHARGES)
+      );
+    }
+    if (this.enemies) this.enemies.applySettings();
     this.store.settings = st;
     if (save) this._save();
     if (syncUrl && this.urlSettings) {
@@ -359,17 +463,26 @@ export class Game {
         fpFov: Number(st.fpFov),
         wallHeight: Number(st.wallHeight),
         fog: Number(st.fog),
+        difficulty: st.difficulty,
+        enemiesEnabled: Boolean(st.enemiesEnabled),
+        powerupsEnabled: Boolean(st.powerupsEnabled),
+        pickupCharges: Math.max(1, Math.round(Number(st.pickupCharges) || CONFIG.PICKUP_CHARGES)),
+        playerSpeed: Number(st.playerSpeed) || 1,
+        enemySpeed: Number(st.enemySpeed) || 1,
+        playerScale: Number(st.playerScale) || 1,
+        enemyScale: Number(st.enemyScale) || 1,
       });
     }
   }
 
   _autoCorner() {
-    return this.firstPerson && CONFIG.FIRST_PERSON.autoCorner;
+    return this.relativeControls && CONFIG.FIRST_PERSON.autoCorner;
   }
 
   cycleCamera() {
     const i = CAMERA_MODES.indexOf(this.settings.camera);
     this.applySettings({ camera: CAMERA_MODES[(i + 1) % CAMERA_MODES.length] });
+    if (this.screens) this.screens.fillSettings(this.settings);
   }
 
   // ---------- run lifecycle ----------
@@ -379,17 +492,23 @@ export class Game {
     this.views.reset();
     this.particles.clear();
 
+    const st = this.settings;
+    const diff = CONFIG.DIFFICULTY_PRESETS[st.difficulty] || CONFIG.DIFFICULTY_PRESETS.normal;
     this.seed = seed;
     this.daily = daily;
     this.generatorId =
-      daily || this.settings.generator === 'random'
-        ? generatorForSeed(seed)
-        : getGenerator(this.settings.generator).id;
-    this.world = new World(seed, this.generatorId);
+      daily || st.generator === 'random' ? generatorForSeed(seed) : getGenerator(st.generator).id;
+    this.world = new World(seed, this.generatorId, {
+      difficulty: st.difficulty,
+      enemiesEnabled: Boolean(st.enemiesEnabled),
+      powerupsEnabled: Boolean(st.powerupsEnabled),
+    });
     this.player = new Player(0, 0);
+    this.player.lives = diff.startLives;
+    this.player.speed = CONFIG.PLAYER_SPEED * (Number(st.playerSpeed) || 1);
     this.player.autoCorner = this._autoCorner();
     this.effects = { fire: new FireGrid(), mult: new Multiplier() };
-    this.inventory = new Inventory();
+    this.inventory = new Inventory(Number(st.pickupCharges) || CONFIG.PICKUP_CHARGES);
     this.devices = new DeviceManager(this);
     this.enemies = new EnemyManager(this);
     this.time = 0;
@@ -443,7 +562,7 @@ export class Game {
         this.screens.show('settings');
         break;
       case 'settings-reset-view':
-        this.applySettings(viewDefaults());
+        this.applySettings({ ...viewDefaults(), ...gameplayDefaults() });
         this.screens.fillSettings(this.settings);
         break;
       case 'settings-back':
@@ -493,22 +612,27 @@ export class Game {
     if (this.state !== 'playing') return;
     const inv = this.inventory;
     let type = inv.selectedType;
-    if (inv.counts[type] <= 0) {
-      const i = DEVICE_TYPES.findIndex((t) => inv.counts[t] > 0);
-      if (i < 0) {
+    if (!ACTIVE_DEVICE_TYPES.includes(type) || inv.counts[type] <= 0) {
+      const next = ACTIVE_DEVICE_TYPES.find((t) => inv.counts[t] > 0);
+      if (!next) {
         this.events.emit('deployFail');
         return;
       }
-      inv.select(i);
-      type = inv.selectedType;
+      inv.select(DEVICE_TYPES.indexOf(next));
+      type = next;
     }
     const [q, r] = this.player.logicalCell();
-    if (this.devices.occupied(q, r)) {
-      this.events.emit('deployFail');
-      return;
+    if (type === 'bomb') {
+      if (this.devices.occupied(q, r)) {
+        this.events.emit('deployFail');
+        return;
+      }
+      inv.consume('bomb');
+      this.devices.place('bomb', q, r, this.player.facing);
+    } else if (type === 'fireball') {
+      inv.consume('fireball');
+      this.devices.launchFireball(q, r, this.player.facing);
     }
-    inv.consume(type);
-    this.devices.place(type, q, r, this.player.facing);
   }
 
   // ---------- simulation ----------
@@ -536,13 +660,23 @@ export class Game {
   checkCollisions() {
     const [pq, pr] = this.player.floatPos();
     const [px, pz] = toWorld(pq, pr);
-    for (const e of this.enemies.list) {
+    const pScale = Number(this.settings.playerScale) || 1;
+    const eScale = Number(this.settings.enemyScale) || 1;
+    const hitRadius = CONFIG.HIT_RADIUS * ((pScale + eScale) / 2);
+    for (const e of [...this.enemies.list]) {
       if (!e.alive) continue;
       const [eq, er] = e.floatPos();
       const [ex, ez] = toWorld(eq, er);
-      if (Math.hypot(ex - px, ez - pz) < CONFIG.HIT_RADIUS) {
-        this.hurtPlayer('enemy');
-        break;
+      if (Math.hypot(ex - px, ez - pz) < hitRadius) {
+        if (this.inventory.counts.strength > 0) {
+          this.inventory.consume('strength');
+          this.player.invuln = Math.max(this.player.invuln, 0.25);
+          this.killEnemy(e, 'strength');
+          this.events.emit('strengthSmash', { x: ex, z: ez });
+        } else {
+          this.hurtPlayer('enemy');
+          break;
+        }
       }
     }
   }
@@ -590,18 +724,23 @@ export class Game {
 
   collectPickup(pk) {
     const inv = this.inventory;
-    const addDevice = (type) => {
+    const addPower = (type, autoSelect = false) => {
       if (!inv.add(type)) return false;
-      if (inv.counts[inv.selectedType] <= 0) inv.select(DEVICE_TYPES.indexOf(type));
+      if (
+        autoSelect &&
+        (!ACTIVE_DEVICE_TYPES.includes(inv.selectedType) || inv.counts[inv.selectedType] <= 0)
+      ) {
+        inv.select(DEVICE_TYPES.indexOf(type));
+      }
       return true;
     };
     switch (pk) {
       case PICKUP.BOMB:
-        return addDevice('bomb');
-      case PICKUP.INCENDIARY:
-        return addDevice('incendiary');
-      case PICKUP.SHAPED:
-        return addDevice('shapedCharge');
+        return addPower('bomb', true);
+      case PICKUP.FIRE_MUSHROOM:
+        return addPower('fireball', true);
+      case PICKUP.STRENGTH:
+        return addPower('strength', false);
       case PICKUP.MULT2:
         this.effects.mult.add(2, CONFIG.MULTIPLIERS[2]);
         return true;
@@ -614,6 +753,23 @@ export class Game {
         return true;
     }
     return false;
+  }
+
+  applyFireballWallHit(q, r, fb) {
+    const w = this.world;
+    const t = w.getType(q, r);
+    const brokeWall = t === CELL.WALL || t === CELL.CRACKED;
+    if (brokeWall) {
+      w.setType(q, r, CELL.RUBBLE);
+      this.score += CONFIG.SCORE.wall;
+    }
+    const [x, z] = toWorld(q, r);
+    this.events.emit('fireballImpact', { x, z, q, r, wall: brokeWall, fb });
+  }
+
+  applyFireballEnemyHit(e, x, z, fb) {
+    this.killEnemy(e, 'fireball');
+    this.events.emit('fireballImpact', { x, z, wall: false, fb });
   }
 
   applyBlast(cells, d) {
@@ -713,9 +869,28 @@ export class Game {
       A.pickup();
       const [x, z] = toWorld(p.q, p.r);
       const cls = p.type === PICKUP.MULT2 ? 'x2' : p.type === PICKUP.MULT3 ? 'x3' : 'pickup';
-      this.hud.floater(PICKUP_LABEL[p.type] || '+', x, z, cls);
+      const isPower =
+        p.type === PICKUP.BOMB || p.type === PICKUP.FIRE_MUSHROOM || p.type === PICKUP.STRENGTH;
+      const label = isPower
+        ? `+${this.inventory.chargesPerPickup} ${PICKUP_LABEL[p.type]}`
+        : PICKUP_LABEL[p.type] || '+';
+      this.hud.floater(label, x, z, cls);
     });
     E.on('devicePlaced', () => A.place());
+    E.on('fireballLaunched', () => A.fireball());
+    E.on('fireballImpact', (ev) => {
+      A.fireballHit(ev.wall);
+      const fireHex = this.palette.hex('fire');
+      this.renderer.flash(ev.x, ev.z, fireHex);
+      this.renderer.addShake(ev.wall ? 0.3 : 0.2);
+      this.particles.burst(ev.x, 0.5, ev.z, fireHex, ev.wall ? 18 : 14, 3.2);
+    });
+    E.on('strengthSmash', (ev) => {
+      A.smash();
+      this.renderer.flash(ev.x, ev.z, this.palette.hex('coin'));
+      this.renderer.addShake(0.35);
+      this.particles.burst(ev.x, 0.55, ev.z, this.palette.hex('coin'), 18, 3.4);
+    });
     E.on('fuseTick', (d) => A.tick(d.fuse < 0.5));
     E.on('deployFail', () => A.fail());
     E.on('explosion', (ev) => {
@@ -775,6 +950,13 @@ export class Game {
     if (this.firstPerson) {
       const bob = p.moving ? Math.sin(t * 15) * 0.03 : 0;
       this.renderer.followFirstPerson(x, z, dirAngle(p.facing), dt, bob);
+    } else if (this.trailingCamera) {
+      this.renderer.followTrailing(x, z, dirAngle(p.facing), dt);
+    } else if (this.settings.camera === 'topdown') {
+      let dx = 0,
+        dz = 0;
+      if (p.moving && p.dir >= 0) [dx, dz] = dirVector(p.dir);
+      this.renderer.followTopDown(x, z, dx, dz, dt);
     } else {
       let dx = 0,
         dz = 0;

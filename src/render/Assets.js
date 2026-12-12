@@ -268,9 +268,9 @@ export class Assets {
     switch (type) {
       case PICKUP.BOMB:
         return p.hex('warning');
-      case PICKUP.INCENDIARY:
+      case PICKUP.FIRE_MUSHROOM:
         return p.hex('fire');
-      case PICKUP.SHAPED:
+      case PICKUP.STRENGTH:
         return p.hex('success');
       case PICKUP.MULT2:
         return p.hex('mult2');
@@ -328,16 +328,20 @@ export class Assets {
     this._applyMatColor('locust', palette.hex('warning', -0.25, 0.75), palette.hex('canvas', 0.04));
     this._applyMatColor('bombBlack', palette.hex('canvas', 0.02, 0.25));
     this._applyMatColor('fuse', palette.hex('wall', -0.04));
-    this._applyMatColor('incRed', palette.hex('danger', -0.16, 1.05), palette.hex('danger', -0.45));
-    this._applyMatColor('incCap', palette.hex('surface2', 0, 0.25));
-    this._applyMatColor('shapedOlive', palette.hex('success', -0.28, 0.75));
-    this._applyMatColor('arrow', palette.hex('mult2'));
+    this._applyMatColor('mushStem', palette.hex('text', -0.05, 0.25));
+    this._applyMatColor('mushCap', palette.hex('fire'), palette.hex('fire', -0.25));
+    this._applyMatColor('mushSpot', palette.hex('coin', 0.06), palette.hex('coin', -0.1));
+    this._applyMatColor('strGem', palette.hex('success'), palette.hex('success', -0.1));
+    this._applyMatColor('strRing', palette.hex('coin'), palette.hex('coin', -0.2));
+    this._applyMatColor('strAura', palette.hex('success'));
+    this._applyMatColor('fbCore', palette.hex('torch', 0.1), palette.hex('torch'));
+    this._applyMatColor('fbHalo', palette.hex('fire'));
     this._applyMatColor('ankhGold', palette.hex('coin'), palette.hex('coin', -0.35));
 
     for (const type of [
       PICKUP.BOMB,
-      PICKUP.INCENDIARY,
-      PICKUP.SHAPED,
+      PICKUP.FIRE_MUSHROOM,
+      PICKUP.STRENGTH,
       PICKUP.MULT2,
       PICKUP.MULT3,
       PICKUP.ANKH,
@@ -486,6 +490,24 @@ export class Assets {
         0.14
       )
     );
+    const auraMat = this._basic('strAura', {
+      color: p.hex('success'),
+      transparent: true,
+      opacity: 0.45,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const aura = this._mesh(
+      this._geo('pAura', () => new THREE.TorusGeometry(0.46, 0.06, 8, 24).rotateX(Math.PI / 2)),
+      auraMat,
+      0,
+      0.14,
+      0
+    );
+    aura.visible = false;
+    g.add(aura);
+    g.userData.strengthAura = aura;
     return g;
   }
 
@@ -750,98 +772,131 @@ export class Assets {
     return spark;
   }
 
-  makeDevice(type) {
+  makeDevice() {
+    const g = new THREE.Group();
+    g.userData.spark = this._bombBody(g);
+    return g;
+  }
+
+  makeFireball() {
     const p = this.palette;
     const g = new THREE.Group();
-    let spark;
-    if (type === 'bomb') {
-      spark = this._bombBody(g);
-    } else if (type === 'incendiary') {
-      const red = this._std('incRed', {
-        color: p.hex('danger', -0.16, 1.05),
-        roughness: 0.5,
-        emissive: p.hex('danger', -0.45),
-      });
-      const cap = this._std('incCap', {
-        color: p.hex('surface2', 0, 0.25),
-        metalness: 0.6,
-        roughness: 0.4,
-      });
-      g.add(
-        this._mesh(
-          this._geo('incBody', () => new THREE.CylinderGeometry(0.15, 0.15, 0.4, 12)),
-          red,
-          0,
-          0.2,
-          0
-        )
-      );
-      g.add(
-        this._mesh(
-          this._geo('incCap', () => new THREE.CylinderGeometry(0.16, 0.16, 0.06, 12)),
-          cap,
-          0,
-          0.42,
-          0
-        )
-      );
-      spark = this._spark();
-      spark.position.y = 0.5;
-      g.add(spark);
-    } else {
-      const olive = this._std('shapedOlive', {
-        color: p.hex('success', -0.28, 0.75),
-        roughness: 0.6,
-        metalness: 0.3,
-      });
-      const arrowMat = this._basic('arrow', {
-        color: p.hex('mult2'),
-        transparent: true,
-        opacity: 0.85,
-        depthWrite: false,
-      });
-      g.add(
-        this._mesh(
-          this._geo('shBase', () => new THREE.CylinderGeometry(0.3, 0.34, 0.2, 6)),
-          olive,
-          0,
-          0.1,
-          0
-        )
-      );
-      g.add(
-        this._mesh(
-          this._geo('shCone', () => new THREE.ConeGeometry(0.2, 0.25, 6)),
-          olive,
-          0,
-          0.32,
-          0
-        )
-      );
-      const arrow = this._mesh(
-        this._geo('shArrow', () => {
-          const s = new THREE.Shape();
-          s.moveTo(0.75, 0);
-          s.lineTo(0.38, 0.22);
-          s.lineTo(0.38, 0.08);
-          s.lineTo(0.2, 0.08);
-          s.lineTo(0.2, -0.08);
-          s.lineTo(0.38, -0.08);
-          s.lineTo(0.38, -0.22);
-          s.lineTo(0.75, 0);
-          return new THREE.ShapeGeometry(s).rotateX(-Math.PI / 2);
-        }),
-        arrowMat,
+    const core = this._std('fbCore', {
+      color: p.hex('torch', 0.1),
+      emissive: p.hex('torch'),
+      emissiveIntensity: 2.2,
+      roughness: 0.25,
+    });
+    const halo = this._basic('fbHalo', {
+      color: p.hex('fire'),
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    g.add(
+      this._mesh(
+        this._geo('fbCore', () => new THREE.SphereGeometry(0.22, 12, 10)),
+        core,
         0,
-        0.03,
+        0.45,
         0
-      );
-      g.add(arrow);
-      spark = this._spark();
-      spark.position.y = 0.5;
-      g.add(spark);
+      )
+    );
+    g.add(
+      this._mesh(
+        this._geo('fbHalo', () => new THREE.SphereGeometry(0.36, 12, 10)),
+        halo,
+        0,
+        0.45,
+        0
+      )
+    );
+    return g;
+  }
+
+  _makeFireMushroom() {
+    const p = this.palette;
+    const g = new THREE.Group();
+    const stem = this._std('mushStem', {
+      color: p.hex('text', -0.05, 0.25),
+      roughness: 0.7,
+    });
+    const cap = this._std('mushCap', {
+      color: p.hex('fire'),
+      emissive: p.hex('fire', -0.25),
+      emissiveIntensity: 0.9,
+      roughness: 0.45,
+    });
+    const spot = this._std('mushSpot', {
+      color: p.hex('coin', 0.06),
+      emissive: p.hex('coin', -0.1),
+      emissiveIntensity: 1.2,
+      roughness: 0.35,
+    });
+    g.add(
+      this._mesh(
+        this._geo('mushStem', () => new THREE.CylinderGeometry(0.11, 0.14, 0.24, 10)),
+        stem,
+        0,
+        -0.12,
+        0
+      )
+    );
+    const dome = this._mesh(
+      this._geo(
+        'mushCap',
+        () => new THREE.SphereGeometry(0.28, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58)
+      ),
+      cap,
+      0,
+      -0.02,
+      0
+    );
+    g.add(dome);
+    const spotGeo = this._geo('mushSpot', () => new THREE.SphereGeometry(0.055, 8, 6));
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2 + 0.4;
+      g.add(this._mesh(spotGeo, spot, Math.cos(a) * 0.19, 0.13, Math.sin(a) * 0.19));
     }
-    g.userData.spark = spark;
+    return g;
+  }
+
+  _makeStrengthPickup() {
+    const p = this.palette;
+    const g = new THREE.Group();
+    const gem = this._std('strGem', {
+      color: p.hex('success'),
+      emissive: p.hex('success', -0.1),
+      emissiveIntensity: 1.1,
+      metalness: 0.35,
+      roughness: 0.25,
+    });
+    const ring = this._std('strRing', {
+      color: p.hex('coin'),
+      emissive: p.hex('coin', -0.2),
+      emissiveIntensity: 0.8,
+      metalness: 0.6,
+      roughness: 0.3,
+    });
+    g.add(
+      this._mesh(
+        this._geo('strGem', () => new THREE.OctahedronGeometry(0.22, 0)),
+        gem,
+        0,
+        0.04,
+        0
+      )
+    );
+    const rMesh = this._mesh(
+      this._geo('strRing', () => new THREE.TorusGeometry(0.3, 0.04, 8, 20)),
+      ring,
+      0,
+      0.04,
+      0
+    );
+    rMesh.rotation.x = Math.PI / 3;
+    g.add(rMesh);
     return g;
   }
 
@@ -880,12 +935,12 @@ export class Assets {
         inner.add(b);
         break;
       }
-      case PICKUP.INCENDIARY:
-      case PICKUP.SHAPED: {
-        const d = this.makeDevice(type === PICKUP.INCENDIARY ? 'incendiary' : 'shapedCharge');
-        d.position.y = -0.3;
-        d.scale.setScalar(0.85);
-        inner.add(d);
+      case PICKUP.FIRE_MUSHROOM: {
+        inner.add(this._makeFireMushroom());
+        break;
+      }
+      case PICKUP.STRENGTH: {
+        inner.add(this._makeStrengthPickup());
         break;
       }
       case PICKUP.MULT2:

@@ -31,6 +31,7 @@ export class Renderer {
     this.persp = new THREE.PerspectiveCamera(C.fov, 1, 0.1, 200);
     this.ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
     this.fpCam = new THREE.PerspectiveCamera(C.fpFov, 1, 0.05, 200);
+    this.trailCam = new THREE.PerspectiveCamera(C.trailFov, 1, 0.08, 200);
     this.camera = this.persp;
     this.mode = 'persp';
     this.fpYaw = 0;
@@ -97,12 +98,22 @@ export class Renderer {
     this.fireLight.color.setHex(palette.hex('fire'));
   }
 
-  // 'persp' | 'ortho' | 'fps'
+  // 'persp' | 'topdown' | 'trailing' | 'fps' | 'ortho'
   setMode(mode) {
-    const m = mode === 'ortho' || mode === 'fps' ? mode : 'persp';
-    if (m === 'fps' && this.mode !== 'fps') this._fpSnap = true;
+    const valid = new Set(['persp', 'topdown', 'trailing', 'fps', 'ortho']);
+    const m = valid.has(mode) ? mode : 'persp';
+    const wasRot = this.mode === 'fps' || this.mode === 'trailing';
+    const isRot = m === 'fps' || m === 'trailing';
+    if (isRot && !wasRot) this._fpSnap = true;
     this.mode = m;
-    this.camera = m === 'ortho' ? this.ortho : m === 'fps' ? this.fpCam : this.persp;
+    this.camera =
+      m === 'ortho'
+        ? this.ortho
+        : m === 'fps'
+          ? this.fpCam
+          : m === 'trailing'
+            ? this.trailCam
+            : this.persp;
     this._applyFog();
   }
 
@@ -110,6 +121,7 @@ export class Renderer {
     for (const [k, val] of Object.entries(v)) if (Number.isFinite(val)) this.view[k] = val;
     this.persp.fov = this.view.fov;
     this.fpCam.fov = this.view.fpFov;
+    this.trailCam.fov = Math.min(90, Math.max(45, this.view.fov + 14));
     this.resize();
     this._applyFog();
   }
@@ -121,6 +133,9 @@ export class Renderer {
     if (this.mode === 'fps') {
       fog.near = V.fpFogNear * s;
       fog.far = V.fpFogFar * s;
+    } else if (this.mode === 'trailing') {
+      fog.near = V.trailFogNear * s;
+      fog.far = V.trailFogFar * s;
     } else {
       const k = this.view.distance / CONFIG.CAMERA.distance;
       fog.near = V.fogNear * k * s;
@@ -133,7 +148,7 @@ export class Renderer {
       h = window.innerHeight;
     this.gl.setSize(w, h);
     this.aspect = w / h;
-    for (const cam of [this.persp, this.fpCam]) {
+    for (const cam of [this.persp, this.fpCam, this.trailCam]) {
       cam.aspect = this.aspect;
       cam.updateProjectionMatrix();
     }
@@ -168,13 +183,49 @@ export class Renderer {
     const tilt = (this.view.tilt * Math.PI) / 180;
     const D = this.view.distance * (this.aspect < 1 ? 1.35 : 1);
     const [sx, sy] = this._shake(dt);
-    const cam = this.camera === this.fpCam ? this.persp : this.camera;
+    const cam =
+      this.camera === this.fpCam || this.camera === this.trailCam ? this.persp : this.camera;
     cam.position.set(
       this.target.x + sx,
       D * Math.cos(tilt) + sy,
       this.target.z + D * Math.sin(tilt)
     );
     cam.lookAt(this.target.x + sx * 0.5, 0, this.target.z);
+  }
+
+  // Straight overhead top-down camera.
+  followTopDown(x, z, dirX, dirZ, dt, snap = false) {
+    const C = CONFIG.CAMERA;
+    if (snap) this._fpSnap = true;
+    const tx = x + dirX * C.lookAhead * 0.6;
+    const tz = z + dirZ * C.lookAhead * 0.6;
+    const k = snap ? 1 : 1 - Math.exp(-dt * C.damping);
+    this.target.x += (tx - this.target.x) * k;
+    this.target.z += (tz - this.target.z) * k;
+    const scale = this.view.distance / C.distance;
+    const H = C.topDownHeight * scale * (this.aspect < 1 ? 1.35 : 1);
+    const [sx, sy] = this._shake(dt);
+    this.persp.position.set(this.target.x + sx, H + sy, this.target.z + 0.001);
+    this.persp.lookAt(this.target.x + sx * 0.5, 0, this.target.z);
+  }
+
+  // Trailing third-person camera behind and above the player, showing the avatar and surroundings.
+  followTrailing(x, z, yaw, dt) {
+    const C = CONFIG.CAMERA;
+    const k = this._fpSnap ? 1 : 1 - Math.exp(-dt * C.fpTurnDamping);
+    this._fpSnap = false;
+    this.fpYaw = lerpAngle(this.fpYaw, yaw, k);
+    const cx = Math.cos(this.fpYaw),
+      cz = Math.sin(this.fpYaw);
+    const [sx, sy] = this._shake(dt);
+    const distScale = Math.min(1.4, Math.max(0.7, this.view.distance / C.distance));
+    const back = C.trailBack * distScale;
+    const height = C.trailHeight * distScale;
+    const px = x - cx * back;
+    const pz = z - cz * back;
+    this.trailCam.position.set(px + sx * 0.25, height + sy * 0.25, pz);
+    this.trailCam.lookAt(x + cx * C.trailLookAhead, 0.45, z + cz * C.trailLookAhead);
+    this.target.set(x, 0, z);
   }
 
   // First-person camera at the player's eye, looking along `yaw` (radians in x-z).

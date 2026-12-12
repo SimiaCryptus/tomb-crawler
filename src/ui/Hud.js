@@ -1,4 +1,5 @@
 import { DEVICE_TYPES } from '../items/Inventory.js';
+import { CAMERA_LABELS } from '../core/Game.js';
 import { distance, dirCount } from '../hex/Hex.js';
 
 const CIRC = 2 * Math.PI * 16;
@@ -18,6 +19,7 @@ export class Hud {
     this.floaters = $('floaters');
     this.hurtEl = $('hurt-flash');
     this.slots = [...document.querySelectorAll('#inventory .slot')];
+    this.cameraBtn = $('camera-btn');
     this.fpLeft = $('fp-left');
     this.fpRight = $('fp-right');
     this.cache = {};
@@ -39,6 +41,12 @@ export class Hud {
       pause.blur();
       game.togglePause();
     });
+    if (this.cameraBtn) {
+      this.cameraBtn.addEventListener('click', () => {
+        this.cameraBtn.blur();
+        game.cycleCamera();
+      });
+    }
     const help = $('help-btn');
     if (help)
       help.addEventListener('click', () => {
@@ -96,10 +104,18 @@ export class Hud {
       if (this.classicBadge) this.classicBadge.classList.toggle('hidden', !v);
     });
 
-    // Queued first-person turn indicator.
+    this._set('camera', g.settings.camera, (v) => {
+      if (this.cameraBtn) {
+        const label = CAMERA_LABELS[v] || 'Persp';
+        this.cameraBtn.textContent = `🎥 ${label}`;
+        this.cameraBtn.setAttribute('aria-label', `Camera: ${label} (V to cycle)`);
+      }
+    });
+
+    // Queued relative-camera turn indicator.
     let side = 0;
     const p = g.player;
-    if (g.firstPerson && p.buffered >= 0) {
+    if (g.relativeControls && p.buffered >= 0) {
       const n = dirCount();
       const d = (p.buffered - p.facing + n) % n;
       side = d === 1 || (n === 6 && d === 2) ? 1 : d === n - 1 || (n === 6 && d === n - 2) ? -1 : 0;
@@ -113,11 +129,14 @@ export class Hud {
     DEVICE_TYPES.forEach((t, i) => {
       const n = inv.counts[t];
       const sel = inv.selected === i;
-      this._set('slot' + i, n + '|' + sel, () => {
+      const activePower = t === 'strength' && n > 0;
+      this._set('slot' + i, n + '|' + sel + '|' + activePower, () => {
         const s = this.slots[i];
+        if (!s) return;
         s.querySelector('.count').textContent = String(n);
         s.classList.toggle('selected', sel);
         s.classList.toggle('empty', n <= 0);
+        s.classList.toggle('active-power', activePower);
       });
     });
   }

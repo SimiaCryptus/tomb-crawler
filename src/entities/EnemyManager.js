@@ -25,17 +25,41 @@ export class EnemyManager {
 
   speedFor(type, q, r) {
     const D = CONFIG.DIFFICULTY;
-    const base = CONFIG.ENEMIES[type].speed * (1 + D.speedPerTier * this.tierAt(q, r));
-    return Math.min(base, CONFIG.PLAYER_SPEED * D.speedCap);
+    const st = this.game.settings || {};
+    const diff = CONFIG.DIFFICULTY_PRESETS[st.difficulty] || CONFIG.DIFFICULTY_PRESETS.normal;
+    const enemySpeedMult = Number(st.enemySpeed) || 1;
+    const playerSpeed = CONFIG.PLAYER_SPEED * (Number(st.playerSpeed) || 1);
+    const base =
+      CONFIG.ENEMIES[type].speed *
+      (1 + D.speedPerTier * this.tierAt(q, r)) *
+      diff.enemySpeed *
+      enemySpeedMult;
+    return Math.min(base, Math.max(playerSpeed, CONFIG.PLAYER_SPEED) * D.speedCap * enemySpeedMult);
+  }
+
+  applySettings() {
+    const st = this.game.settings || {};
+    if (st.enemiesEnabled === false) {
+      for (const e of this.list) e.alive = false;
+      this.list = [];
+      return;
+    }
+    for (const e of this.list) {
+      const next = this.speedFor(e.type, e.cq, e.cr);
+      e.baseSpeed = next;
+      if (e.state !== 'dash') e.speed = next;
+    }
   }
 
   spawn(type, q, r, opts = {}) {
+    if (this.game.settings && this.game.settings.enemiesEnabled === false) return null;
     const e = new Enemy(type, q, r, this.speedFor(type, q, r), opts);
     this.list.push(e);
     return e;
   }
 
   trySpawns() {
+    if (this.game.settings && this.game.settings.enemiesEnabled === false) return;
     const [pq, pr] = this.game.player.logicalCell();
     for (const c of this.game.world.activeChunks()) {
       let set = this.spawned.get(c.key);

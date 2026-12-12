@@ -6,6 +6,9 @@ import { hash32 } from '../../core/Rng.js';
 import { LatticeGenerator } from './Lattice.js';
 import { CatacombsGenerator } from './Catacombs.js';
 import { CavernsGenerator } from './Caverns.js';
+import { LabyrinthGenerator } from './Labyrinth.js';
+import { RuinsGenerator } from './Ruins.js';
+import { SpiralVaultsGenerator } from './SpiralVaults.js';
 
 export const DEFAULT_GENERATOR = 'lattice';
 const REGISTRY = new Map();
@@ -29,4 +32,11 @@ export function generatorForSeed(seed) {
   return list[hash32(seed, 0x6e6e) % list.length].id;
 }
 
-[LatticeGenerator, CatacombsGenerator, CavernsGenerator].forEach(registerGenerator);
+[
+  LatticeGenerator,
+  CatacombsGenerator,
+  CavernsGenerator,
+  LabyrinthGenerator,
+  RuinsGenerator,
+  SpiralVaultsGenerator,
+].forEach(registerGenerator);

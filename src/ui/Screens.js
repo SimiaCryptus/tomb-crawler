@@ -11,6 +11,11 @@ const FORMAT = {
   distance: (v) => String(v),
   wallHeight: (v) => Number(v).toFixed(1),
   fog: (v) => '×' + Number(v).toFixed(2),
+  pickupCharges: (v) => String(v),
+  playerSpeed: (v) => '×' + Number(v).toFixed(1),
+  enemySpeed: (v) => '×' + Number(v).toFixed(1),
+  playerScale: (v) => '×' + Number(v).toFixed(1),
+  enemyScale: (v) => '×' + Number(v).toFixed(1),
 };
 
 export class Screens {
@@ -76,7 +81,9 @@ export class Screens {
             ? Boolean(el.checked)
             : el.type === 'range'
               ? Number(el.value)
-              : el.value;
+              : name === 'classic'
+                ? el.value === 'square'
+                : el.value;
         this._label(name, v);
         if (name === 'classic') game.setClassicMode(v);
         else game.applySettings({ [name]: v });
@@ -223,6 +230,8 @@ export class Screens {
       if (s[name] === undefined) continue;
       if (el.type === 'checkbox') {
         el.checked = Boolean(s[name]);
+      } else if (name === 'classic' && el.tagName === 'SELECT') {
+        el.value = s[name] ? 'square' : 'hex';
       } else {
         el.value = String(s[name]);
         this._label(name, el.type === 'range' ? Number(el.value) : el.value);

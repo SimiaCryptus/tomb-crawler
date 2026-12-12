@@ -6,9 +6,10 @@ import { DEFAULT_GENERATOR } from './gen/registry.js';
 const S = CONFIG.CHUNK_SIZE;
 
 export class World {
-  constructor(seed, generator = DEFAULT_GENERATOR) {
+  constructor(seed, generator = DEFAULT_GENERATOR, opts = {}) {
     this.seed = seed >>> 0;
     this.generator = generator;
+    this.opts = opts;
     this.chunks = new Map();
     this.activeKeys = new Set();
     this._last = null;
@@ -25,7 +26,7 @@ export class World {
       c = new Chunk(cq, cr);
       this.chunks.set(k, c);
     }
-    if (!c.data) c.load(buildChunk(this.seed, cq, cr, this.generator));
+    if (!c.data) c.load(buildChunk(this.seed, cq, cr, this.generator, this.opts));
     return c;
   }
 

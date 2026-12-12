@@ -50,7 +50,7 @@ export class Input {
       const dx = e.clientX - this.sx,
         dy = e.clientY - this.sy;
       if (Math.hypot(dx, dy) < SWIPE_MIN) return;
-      if (this.game.firstPerson) {
+      if (this.game.relativeControls) {
         // One relative command per gesture.
         if (this.fired) return;
         this.fired = true;
@@ -149,7 +149,7 @@ export class Input {
     const ae = document.activeElement;
     if (ae && ae !== document.body && ae.blur) ae.blur();
 
-    if (g.firstPerson) {
+    if (g.relativeControls) {
       if (c in FP_KEYS) {
         if (!e.repeat) g.turnRelative(FP_KEYS[c]);
         return;
