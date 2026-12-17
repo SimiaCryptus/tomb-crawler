@@ -3,36 +3,45 @@
   "slug": "03-cameras-layouts-controls",
   "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T06:08:48.446Z",
-  "clockOriginEpochMs": 1797487390535,
+  "generatedAt": "2026-12-17T16:51:06.428Z",
+  "clockOriginEpochMs": 1797526161583,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 337911
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 90880,
+    "rawVideoDurationMs": 90360
   },
   "segments": {
     "introSplash": {
-      "startMs": 16,
-      "endMs": 2529,
-      "durationMs": 2513,
+      "startMs": 33,
+      "endMs": 2530,
+      "durationMs": 2497,
       "label": "Cameras, Layouts & Settings"
     },
     "gameplay": {
-      "startMs": 2529,
-      "endMs": 337911,
-      "durationMs": 335382,
+      "startMs": 2530,
+      "endMs": 86509,
+      "durationMs": 83979,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 86509,
+      "endMs": 90379,
+      "durationMs": 3870,
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
+    },
     "sections": [
       {
         "title": "Episode 3: Camera modes, pause/settings sliders, Catacombs layout & Daily Tomb",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299909,
-        "durationMs": 300013
+        "endMs": 90381,
+        "durationMs": 108507
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Cameras, Layouts & Settings",
-      "startMs": 16,
-      "endMs": 2529,
+      "startMs": 33,
+      "endMs": 2530,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
       },
       "data": {
         "badge": "Episode 3",
@@ -64,7 +73,678 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2513
+      "durationMs": 2497
+    },
+    {
+      "kind": "click",
+      "label": "play-btn",
+      "startMs": 6474,
+      "endMs": 7286,
+      "point": {
+        "x": 720,
+        "y": 510,
+        "normX": 0.5,
+        "normY": 0.51
+      },
+      "box": {
+        "x": 531,
+        "y": 486,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.486,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "play-btn",
+        "text": "Enter the Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 4014
+      },
+      "id": 2,
+      "durationMs": 812
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 8463,
+      "endMs": 17183,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 1,
+        "text": "Tomb Crawler lets you tailor how you see and explore the ruins — with three camera angles, three procedural layouts, and a shared Daily Tomb.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 17642,
+      "endMs": 27802,
+      "durationMs": 10160,
+      "data": {
+        "cueIndex": 2,
+        "text": "Press V at any time to cycle cameras. Switching from Perspective to Orthographic gives you a crisp tactical map view of surrounding corridors and guardian routes.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 17650,
+      "endMs": 17959,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 5,
+      "durationMs": 309
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 18317,
+      "endMs": 18719,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 6,
+      "durationMs": 402
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 19018,
+      "endMs": 19321,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 7,
+      "durationMs": 303
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 19769,
+      "endMs": 20073,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 8,
+      "durationMs": 304
+    },
+    {
+      "kind": "screenshot",
+      "label": "orthographic-camera",
+      "startMs": 28280,
+      "endMs": 29543,
+      "data": {
+        "slug": "orthographic-camera",
+        "narrative": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
+        "imageRelPath": "screenshots/01-orthographic-camera.png",
+        "index": 1
+      },
+      "id": 9,
+      "durationMs": 1263
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 29543,
+      "endMs": 40743,
+      "durationMs": 11200,
+      "data": {
+        "cueIndex": 3,
+        "text": "Press V again to drop straight into First-Person mode. Torchlight flickers against towering sandstone walls, and on-screen arrows or left and right keys queue smooth relative turns.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 10
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 29573,
+      "endMs": 29881,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 11,
+      "durationMs": 308
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 30293,
+      "endMs": 30599,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 12,
+      "durationMs": 306
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 30906,
+      "endMs": 31221,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 13,
+      "durationMs": 315
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 31644,
+      "endMs": 31958,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 14,
+      "durationMs": 314
+    },
+    {
+      "kind": "key",
+      "label": "ArrowUp",
+      "startMs": 32743,
+      "endMs": 33043,
+      "data": {
+        "key": "ArrowUp"
+      },
+      "id": 15,
+      "durationMs": 300
+    },
+    {
+      "kind": "key",
+      "label": "ArrowRight",
+      "startMs": 33654,
+      "endMs": 33950,
+      "data": {
+        "key": "ArrowRight"
+      },
+      "id": 16,
+      "durationMs": 296
+    },
+    {
+      "kind": "screenshot",
+      "label": "first-person-camera",
+      "startMs": 41228,
+      "endMs": 42300,
+      "data": {
+        "slug": "first-person-camera",
+        "narrative": "First-person view inside the sandstone corridors with on-screen relative turn arrows.",
+        "imageRelPath": "screenshots/02-first-person-camera.png",
+        "index": 2
+      },
+      "id": 17,
+      "durationMs": 1072
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 42300,
+      "endMs": 53900,
+      "durationMs": 11600,
+      "data": {
+        "cueIndex": 4,
+        "text": "Pressing P or clicking the pause button freezes the descent. Inside Settings, you can fine-tune camera tilt, distance, wall height, and fog, or switch the layout for your next run.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 18
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 42309,
+      "endMs": 42610,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 19,
+      "durationMs": 301
+    },
+    {
+      "kind": "key",
+      "label": "KeyV",
+      "startMs": 43005,
+      "endMs": 43316,
+      "data": {
+        "key": "KeyV"
+      },
+      "id": 20,
+      "durationMs": 311
+    },
+    {
+      "kind": "click",
+      "label": "pause-btn",
+      "startMs": 46064,
+      "endMs": 46636,
+      "point": {
+        "x": 646.7,
+        "y": 32,
+        "normX": 0.4491,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 623.1,
+        "y": 10,
+        "width": 47.1,
+        "height": 44,
+        "normX": 0.4327,
+        "normY": 0.01,
+        "normWidth": 0.0327,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "pause-btn",
+        "ariaLabel": "Pause (Esc / P)",
+        "text": "❚❚"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 43612
+      },
+      "id": 21,
+      "durationMs": 572
+    },
+    {
+      "kind": "click",
+      "label": "Settings",
+      "startMs": 49028,
+      "endMs": 49708,
+      "point": {
+        "x": 720,
+        "y": 530.5,
+        "normX": 0.5,
+        "normY": 0.5305
+      },
+      "box": {
+        "x": 531,
+        "y": 508,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.508,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46647
+      },
+      "id": 22,
+      "durationMs": 680
+    },
+    {
+      "kind": "range",
+      "label": "range",
+      "startMs": 49720,
+      "endMs": 52488,
+      "point": {
+        "x": 803.1,
+        "y": 680,
+        "normX": 0.5577,
+        "normY": 0.68
+      },
+      "box": {
+        "x": 699.1,
+        "y": 672,
+        "width": 207.9,
+        "height": 16,
+        "normX": 0.4855,
+        "normY": 0.672,
+        "normWidth": 0.1444,
+        "normHeight": 0.016
+      },
+      "target": {
+        "tag": "input"
+      },
+      "data": {
+        "value": 2
+      },
+      "id": 23,
+      "durationMs": 2768
+    },
+    {
+      "kind": "select",
+      "label": "set-generator",
+      "startMs": 52489,
+      "endMs": 55237,
+      "point": {
+        "x": 805.1,
+        "y": 189,
+        "normX": 0.5591,
+        "normY": 0.189
+      },
+      "box": {
+        "x": 701.1,
+        "y": 175,
+        "width": 207.9,
+        "height": 28,
+        "normX": 0.4869,
+        "normY": 0.175,
+        "normWidth": 0.1444,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "set-generator",
+        "text": "Lattice Crypts Catacombs Sunken Caverns Recursive Labyrinth Pillared Ruins Spira"
+      },
+      "data": {
+        "value": "catacombs"
+      },
+      "id": 24,
+      "durationMs": 2748
+    },
+    {
+      "kind": "screenshot",
+      "label": "settings-panel",
+      "startMs": 55245,
+      "endMs": 56285,
+      "data": {
+        "slug": "settings-panel",
+        "narrative": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders.",
+        "imageRelPath": "screenshots/03-settings-panel.png",
+        "index": 3
+      },
+      "id": 25,
+      "durationMs": 1040
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 56286,
+      "endMs": 67246,
+      "durationMs": 10960,
+      "data": {
+        "cueIndex": 5,
+        "text": "Selecting Catacombs shifts the architecture from tight hexagonal mazes to carved chambers connected by pillared corridors — and every setting syncs directly to the page URL.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "click",
+      "label": "Back",
+      "startMs": 58696,
+      "endMs": 59347,
+      "point": {
+        "x": 720,
+        "y": 904,
+        "normX": 0.5,
+        "normY": 0.904
+      },
+      "box": {
+        "x": 531,
+        "y": 1137,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 1.137,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "text": "Back"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 56286
+      },
+      "id": 27,
+      "durationMs": 651
+    },
+    {
+      "kind": "click",
+      "label": "Main Menu",
+      "startMs": 61711,
+      "endMs": 62520,
+      "point": {
+        "x": 720,
+        "y": 636.5,
+        "normX": 0.5,
+        "normY": 0.6365
+      },
+      "box": {
+        "x": 531,
+        "y": 614,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.614,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Main Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 59358
+      },
+      "id": 28,
+      "durationMs": 809
+    },
+    {
+      "kind": "click",
+      "label": "play-btn",
+      "startMs": 65100,
+      "endMs": 65936,
+      "point": {
+        "x": 720,
+        "y": 510,
+        "normX": 0.5,
+        "normY": 0.51
+      },
+      "box": {
+        "x": 531,
+        "y": 486,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.486,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "play-btn",
+        "text": "Enter the Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 62531
+      },
+      "id": 29,
+      "durationMs": 836
+    },
+    {
+      "kind": "screenshot",
+      "label": "catacombs-layout",
+      "startMs": 68003,
+      "endMs": 69336,
+      "data": {
+        "slug": "catacombs-layout",
+        "narrative": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls.",
+        "imageRelPath": "screenshots/04-catacombs-layout.png",
+        "index": 4
+      },
+      "id": 30,
+      "durationMs": 1333
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 69336,
+      "endMs": 78056,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 6,
+        "text": "Finally, Daily Tomb generates the exact same seeded layout for every player each day, turning the descent into a shared daily challenge.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 31
+    },
+    {
+      "kind": "key",
+      "label": "KeyP",
+      "startMs": 69336,
+      "endMs": 69653,
+      "data": {
+        "key": "KeyP"
+      },
+      "id": 32,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "Main Menu",
+      "startMs": 72222,
+      "endMs": 73128,
+      "point": {
+        "x": 720,
+        "y": 636.5,
+        "normX": 0.5,
+        "normY": 0.6365
+      },
+      "box": {
+        "x": 531,
+        "y": 614,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.614,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Main Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 69653
+      },
+      "id": 33,
+      "durationMs": 906
+    },
+    {
+      "kind": "click",
+      "label": "Daily Tomb",
+      "startMs": 75475,
+      "endMs": 76072,
+      "point": {
+        "x": 591.3,
+        "y": 564,
+        "normX": 0.4106,
+        "normY": 0.564
+      },
+      "box": {
+        "x": 531,
+        "y": 542,
+        "width": 120.7,
+        "height": 44,
+        "normX": 0.3688,
+        "normY": 0.542,
+        "normWidth": 0.0838,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Daily Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 73140
+      },
+      "id": 34,
+      "durationMs": 597
+    },
+    {
+      "kind": "screenshot",
+      "label": "daily-tomb",
+      "startMs": 78538,
+      "endMs": 79565,
+      "data": {
+        "slug": "daily-tomb",
+        "narrative": "Shared Daily Tomb descent synced to the page URL with ?daily=1.",
+        "imageRelPath": "screenshots/05-daily-tomb.png",
+        "index": 5
+      },
+      "id": 35,
+      "durationMs": 1027
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 79565,
+      "endMs": 86045,
+      "durationMs": 6480,
+      "data": {
+        "cueIndex": 7,
+        "text": "Whether you prefer top-down tactics or first-person immersion, Tomb Crawler adapts cleanly to your playstyle.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 36
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+      "startMs": 86509,
+      "endMs": 90379,
+      "box": {
+        "x": 168.4,
+        "y": 237.5,
+        "width": 1103.2,
+        "height": 560.9,
+        "normX": 0.1169,
+        "normY": 0.2375,
+        "normWidth": 0.7661,
+        "normHeight": 0.5609
+      },
+      "data": {
+        "heading": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+        "repoUrl": "https://games.cognotik.com/games/tomb-crawler/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 37,
+      "durationMs": 3870
     }
   ]
 }

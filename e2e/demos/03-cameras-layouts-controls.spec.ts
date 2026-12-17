@@ -30,6 +30,15 @@ const NARRATION = {
     "Whether you prefer top-down tactics or first-person immersion, Tomb Crawler adapts cleanly to your playstyle.",
 } as const;
 
+async function cycleCameraTo(page: any, target: string, paced: boolean): Promise<void> {
+  for (let i = 0; i < 6; i++) {
+    const current = await page.evaluate(() => (window as any).game.settings.camera);
+    if (current === target) return;
+    await demoPressKey(page, "KeyV", { paced });
+    await advanceSim(page, 0.25, paced);
+  }
+}
+
 defineEpisode(
   test,
   {
@@ -61,8 +70,8 @@ defineEpisode(
 
     // Cycle Perspective -> Orthographic with V
     await narrator.speakDuring(page, NARRATION.ortho, async () => {
-      await demoPressKey(page, "KeyV", { paced });
-      await advanceSim(page, 0.4, paced);
+      await cycleCameraTo(page, "ortho", paced);
+      await advanceSim(page, 0.3, paced);
     });
     const orthoMode = await page.evaluate(() => (window as any).game.settings.camera);
     expect(orthoMode).toBe("ortho");
@@ -74,8 +83,8 @@ defineEpisode(
 
     // Cycle Orthographic -> First-Person with V and take a few steps
     await narrator.speakDuring(page, NARRATION.fps, async () => {
-      await demoPressKey(page, "KeyV", { paced });
-      await advanceSim(page, 0.35, paced);
+      await cycleCameraTo(page, "fps", paced);
+      await advanceSim(page, 0.25, paced);
       await demoPressKey(page, "ArrowUp", { paced });
       await advanceSim(page, 0.45, paced);
       await demoPressKey(page, "ArrowRight", { paced });
@@ -92,7 +101,7 @@ defineEpisode(
 
     // Return to Perspective, open Pause, then open Settings and adjust wall height + layout
     await narrator.speakDuring(page, NARRATION.pauseSettings, async () => {
-      await demoPressKey(page, "KeyV", { paced });
+      await cycleCameraTo(page, "perspective", paced);
       await demoClick(page, page.locator("#pause-btn"), { paced });
       await expect(page.locator("#screen-pause")).toBeVisible();
       await demoClick(

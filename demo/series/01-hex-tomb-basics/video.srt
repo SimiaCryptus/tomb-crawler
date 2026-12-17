@@ -1,20 +1,20 @@
 1
-00:00:07,560 --> 00:00:15,080
+00:00:04,979 --> 00:00:12,499
 Welcome to Tomb Crawler — an endless, torch-lit hexagonal maze where every coin you sweep up is gone for good.
 
 2
-00:00:26,747 --> 00:00:35,547
+00:00:13,944 --> 00:00:22,744
 Let's step into a seeded Lattice tomb. Your explorer starts in the origin chamber surrounded by six-way corridors of sandstone and gold.
 
 3
-00:00:52,261 --> 00:01:04,181
+00:00:24,278 --> 00:00:36,198
 Gliding along the six hex axes with Q, W, E, A, D, Z, and X lets you weave cleanly around corners, collecting coins and treasure piles as your depth climbs.
 
 4
-00:01:20,512 --> 00:01:28,832
+00:00:37,877 --> 00:00:46,197
 Grabbing a score multiplier lights up the countdown ring beside your score — doubling every coin and pile you sweep before the ring runs dry.
 
 5
-00:01:45,244 --> 00:01:55,724
+00:00:47,523 --> 00:00:58,003
 Because collected gold never respawns, the tomb always pulls you deeper into uncharted corridors. Next, let's see how tactical explosives reshape the maze.
 

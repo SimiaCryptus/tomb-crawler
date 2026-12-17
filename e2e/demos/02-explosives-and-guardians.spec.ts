@@ -95,13 +95,12 @@ defineEpisode(
       "Cracked wall shattered into walkable rubble after the Bomb detonation.",
     );
 
-    // Switch to slot 2 (Incendiary) via HUD click, deploy, and retreat 4+ hexes via BFS so the explorer stays clear of the fire spread
+    // Switch to slot 2 (Fire Mushroom / Fireball) via HUD click, aim down an open corridor, and launch
     await narrator.speakDuring(page, NARRATION.incendiary, async () => {
       await demoClick(page, page.locator('#inventory .slot[data-slot="1"]'), { paced });
       await expect(page.locator('#inventory .slot[data-slot="1"]')).toHaveClass(/selected/);
-      await demoPressKey(page, "Space", { paced });
-      // Compute a walkable BFS escape path to a cell at hex distance >= 4 from the incendiary
-      const escapePath = await page.evaluate(() => {
+      // Face the longest open walkable corridor so the fireball streaks visibly across the tomb
+      await page.evaluate(() => {
         const g = (window as any).game;
         const DIRS = [
           [1, 0],
@@ -112,45 +111,30 @@ defineEpisode(
           [1, -1],
         ];
         const [sq, sr] = g.player.logicalCell();
-        const hexDist = (q: number, r: number) =>
-          (Math.abs(q - sq) + Math.abs(r - sr) + Math.abs(q - sq + (r - sr))) / 2;
-        const queue: Array<{ q: number; r: number; path: number[] }> = [
-          { q: sq, r: sr, path: [] },
-        ];
-        const seen = new Set<string>([`${sq},${sr}`]);
-        let bestPath: number[] = [];
-        let bestDist = 0;
-        while (queue.length > 0) {
-          const cur = queue.shift()!;
-          const d0 = hexDist(cur.q, cur.r);
-          if (d0 > bestDist) {
-            bestDist = d0;
-            bestPath = cur.path;
+        let bestDir = g.player.facing;
+        let bestLen = -1;
+        for (let d = 0; d < 6; d++) {
+          let len = 0;
+          for (let s = 1; s <= 6; s++) {
+            if (!g.world.isWalkable(sq + DIRS[d][0] * s, sr + DIRS[d][1] * s)) break;
+            len++;
           }
-          if (d0 >= 4) return cur.path;
-          if (cur.path.length >= 7) continue;
-          for (let d = 0; d < 6; d++) {
-            const nq = cur.q + DIRS[d][0];
-            const nr = cur.r + DIRS[d][1];
-            const k = `${nq},${nr}`;
-            if (seen.has(k) || !g.world.isWalkable(nq, nr)) continue;
-            seen.add(k);
-            queue.push({ q: nq, r: nr, path: [...cur.path, d] });
+          if (len > bestLen) {
+            bestLen = len;
+            bestDir = d;
           }
         }
-        return bestPath;
+        g.player.facing = bestDir;
       });
-      for (const dir of escapePath) {
-        await page.keyboard.press(DIR_KEYS[dir]);
-        await advanceSim(page, 0.22, paced);
-      }
-      await advanceSim(page, 0.9, paced);
-      await page.waitForFunction(
-        () => (window as any).game.effects.fire.cells.size > 0,
-        { timeout: 5000 },
+      const beforeFireballs = await page.evaluate(
+        () => (window as any).game.inventory.counts.fireball,
       );
-      const fireCells = await page.evaluate(() => (window as any).game.effects.fire.cells.size);
-      expect(fireCells).toBeGreaterThan(0);
+      await demoPressKey(page, "Space", { paced });
+      await advanceSim(page, 0.2, paced);
+      const afterFireballs = await page.evaluate(
+        () => (window as any).game.inventory.counts.fireball,
+      );
+      expect(afterFireballs).toBe(beforeFireballs - 1);
     });
     await demo.capture(
       page,
@@ -200,7 +184,7 @@ defineEpisode(
               floatPos: () => [eq, er],
             };
         g.enemies.list.push(enemy);
-        g.inventory.consume("shapedCharge");
+        g.inventory.consume("strength");
         g.applyBlast(
           [
             [eq, er],

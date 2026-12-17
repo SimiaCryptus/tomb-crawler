@@ -307,10 +307,10 @@ export async function setupCrackedWallBreach(
     g.player.facing = chosen.wallDir;
     g.player.t = 0;
 
-    // Stock inventory with all three tactical explosives so the player can showcase each
+    // Stock inventory with Bombs, Fireballs, and Strength so the player can showcase each
     g.inventory.counts.bomb = 3;
-    g.inventory.counts.incendiary = 2;
-    g.inventory.counts.shapedCharge = 2;
+    g.inventory.counts.fireball = 2;
+    g.inventory.counts.strength = 2;
     g.inventory.select(0);
 
     g.updateChunks();

@@ -3,8 +3,8 @@
   "slug": "01-hex-tomb-basics",
   "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T10:25:34.634Z",
-  "clockOriginEpochMs": 1797502959445,
+  "generatedAt": "2026-12-17T16:47:16.311Z",
+  "clockOriginEpochMs": 1797525963662,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 116240,
-    "rawVideoDurationMs": 112320
+    "durationMs": 62200,
+    "rawVideoDurationMs": 61680
   },
   "segments": {
     "introSplash": {
-      "startMs": 67,
-      "endMs": 2734,
-      "durationMs": 2667,
+      "startMs": 15,
+      "endMs": 2540,
+      "durationMs": 2525,
       "label": "Hexagonal Tomb & Gold Sweep"
     },
     "gameplay": {
-      "startMs": 2734,
-      "endMs": 116284,
-      "durationMs": 113550,
+      "startMs": 2540,
+      "endMs": 58480,
+      "durationMs": 55940,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 116284,
-      "endMs": 120370,
-      "durationMs": 4086,
+      "startMs": 58480,
+      "endMs": 62372,
+      "durationMs": 3892,
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Hexagonal tomb exploration, gold sweep & multipliers",
         "status": "passed",
         "startMs": 0,
-        "endMs": 120373,
-        "durationMs": 120487
+        "endMs": 62374,
+        "durationMs": 62482
       }
     ]
   },
@@ -49,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Hexagonal Tomb & Gold Sweep",
-      "startMs": 67,
-      "endMs": 2734,
+      "startMs": 15,
+      "endMs": 2540,
       "box": {
-        "x": 162.9,
-        "y": 302.8,
-        "width": 1114.2,
-        "height": 406.7,
-        "normX": 0.1131,
-        "normY": 0.3028,
-        "normWidth": 0.7738,
-        "normHeight": 0.4067
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
       },
       "data": {
         "badge": "Episode 1",
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2667
+      "durationMs": 2525
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 7560,
-      "endMs": 15080,
+      "startMs": 4979,
+      "endMs": 12499,
       "durationMs": 7520,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 15601,
-      "endMs": 26743,
+      "startMs": 12977,
+      "endMs": 13944,
       "data": {
         "slug": "title-screen",
         "narrative": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 11142
+      "durationMs": 967
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 26747,
-      "endMs": 35547,
+      "startMs": 13944,
+      "endMs": 22744,
       "durationMs": 8800,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "play-btn",
-      "startMs": 33101,
-      "endMs": 34523,
+      "startMs": 16029,
+      "endMs": 16889,
       "point": {
         "x": 720,
         "y": 510,
@@ -145,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26747
+        "glideStartMs": 13944
       },
       "id": 5,
-      "durationMs": 1422
+      "durationMs": 860
     },
     {
       "kind": "screenshot",
       "label": "origin-chamber",
-      "startMs": 36033,
-      "endMs": 52248,
+      "startMs": 23214,
+      "endMs": 24278,
       "data": {
         "slug": "origin-chamber",
         "narrative": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD.",
@@ -162,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 16215
+      "durationMs": 1064
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 52261,
-      "endMs": 64181,
+      "startMs": 24278,
+      "endMs": 36198,
       "durationMs": 11920,
       "data": {
         "cueIndex": 3,
@@ -181,8 +181,8 @@
     {
       "kind": "screenshot",
       "label": "gold-sweep",
-      "startMs": 64701,
-      "endMs": 80512,
+      "startMs": 36671,
+      "endMs": 37877,
       "data": {
         "slug": "gold-sweep",
         "narrative": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice.",
@@ -190,13 +190,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 15811
+      "durationMs": 1206
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 80512,
-      "endMs": 88832,
+      "startMs": 37877,
+      "endMs": 46197,
       "durationMs": 8320,
       "data": {
         "cueIndex": 4,
@@ -209,8 +209,8 @@
     {
       "kind": "screenshot",
       "label": "multiplier-active",
-      "startMs": 89403,
-      "endMs": 105240,
+      "startMs": 46676,
+      "endMs": 47523,
       "data": {
         "slug": "multiplier-active",
         "narrative": "Active ×2 score multiplier with radial countdown ring and boosted gold collection.",
@@ -218,13 +218,13 @@
         "index": 4
       },
       "id": 10,
-      "durationMs": 15837
+      "durationMs": 847
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 105244,
-      "endMs": 115724,
+      "startMs": 47523,
+      "endMs": 58003,
       "durationMs": 10480,
       "data": {
         "cueIndex": 5,
@@ -237,8 +237,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
-      "startMs": 116284,
-      "endMs": 120370,
+      "startMs": 58480,
+      "endMs": 62372,
       "box": {
         "x": 168.4,
         "y": 237.5,
@@ -266,7 +266,7 @@
         }
       },
       "id": 12,
-      "durationMs": 4086
+      "durationMs": 3892
     }
   ]
 }

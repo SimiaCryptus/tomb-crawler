@@ -3,36 +3,45 @@
   "slug": "04-themes-and-endgame",
   "title": "Episode 4 — ThemeCAD Palettes & Endgame",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T06:14:28.364Z",
-  "clockOriginEpochMs": 1797487730329,
+  "generatedAt": "2026-12-17T16:53:27.771Z",
+  "clockOriginEpochMs": 1797526281595,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 338035
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 110600,
+    "rawVideoDurationMs": 110080
   },
   "segments": {
     "introSplash": {
-      "startMs": 15,
-      "endMs": 2536,
-      "durationMs": 2521,
+      "startMs": 25,
+      "endMs": 2527,
+      "durationMs": 2502,
       "label": "Themes & Endgame"
     },
     "gameplay": {
-      "startMs": 2536,
-      "endMs": 338035,
-      "durationMs": 335499,
+      "startMs": 2527,
+      "endMs": 106215,
+      "durationMs": 103688,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 106215,
+      "endMs": 110100,
+      "durationMs": 3885,
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
+    },
     "sections": [
       {
         "title": "Episode 4: ThemeCAD 3D palette switching, Game Over tally & fresh descent",
-        "status": "failed",
+        "status": "passed",
         "startMs": 0,
-        "endMs": 299912,
-        "durationMs": 300025
+        "endMs": 110101,
+        "durationMs": 125199
       }
     ]
   },
@@ -40,17 +49,17 @@
     {
       "kind": "splash_intro",
       "label": "Themes & Endgame",
-      "startMs": 15,
-      "endMs": 2536,
+      "startMs": 25,
+      "endMs": 2527,
       "box": {
-        "x": 168.4,
-        "y": 316.7,
-        "width": 1103.2,
-        "height": 402.6,
-        "normX": 0.1169,
-        "normY": 0.3167,
-        "normWidth": 0.7661,
-        "normHeight": 0.4026
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
       },
       "data": {
         "badge": "Episode 4",
@@ -65,7 +74,787 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2521
+      "durationMs": 2502
+    },
+    {
+      "kind": "click",
+      "label": "play-btn",
+      "startMs": 6773,
+      "endMs": 7589,
+      "point": {
+        "x": 720,
+        "y": 510,
+        "normX": 0.5,
+        "normY": 0.51
+      },
+      "box": {
+        "x": 531,
+        "y": 486,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.486,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "play-btn",
+        "text": "Enter the Tomb"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 4136
+      },
+      "id": 2,
+      "durationMs": 816
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 10128,
+      "endMs": 20768,
+      "durationMs": 10640,
+      "data": {
+        "cueIndex": 1,
+        "text": "Tomb Crawler is styled with perceptual OKLab color themes that re-tint not only the interface, but the 3D stonework, torchlight, coins, and fog in real time.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 21230,
+      "endMs": 30190,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 2,
+        "text": "Open Settings and scroll to Theme. Switching to Synthwave transforms the sandstone ruins into a glowing ultraviolet arcade labyrinth.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "pause-btn",
+      "startMs": 23638,
+      "endMs": 24297,
+      "point": {
+        "x": 646.7,
+        "y": 32,
+        "normX": 0.4491,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 623.1,
+        "y": 10,
+        "width": 47.1,
+        "height": 44,
+        "normX": 0.4327,
+        "normY": 0.01,
+        "normWidth": 0.0327,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "pause-btn",
+        "ariaLabel": "Pause (Esc / P)",
+        "text": "❚❚"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 21230
+      },
+      "id": 5,
+      "durationMs": 659
+    },
+    {
+      "kind": "click",
+      "label": "Settings",
+      "startMs": 26839,
+      "endMs": 27690,
+      "point": {
+        "x": 720,
+        "y": 530.5,
+        "normX": 0.5,
+        "normY": 0.5305
+      },
+      "box": {
+        "x": 531,
+        "y": 508,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.508,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24297
+      },
+      "id": 6,
+      "durationMs": 851
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 30509,
+      "endMs": 31201,
+      "point": {
+        "x": 624,
+        "y": 936,
+        "normX": 0.4333,
+        "normY": 0.936
+      },
+      "box": {
+        "x": 531,
+        "y": 914,
+        "width": 186,
+        "height": 44,
+        "normX": 0.3688,
+        "normY": 0.914,
+        "normWidth": 0.1292,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "role": "radio",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27911
+      },
+      "id": 7,
+      "durationMs": 692
+    },
+    {
+      "kind": "screenshot",
+      "label": "theme-picker-synthwave",
+      "startMs": 31865,
+      "endMs": 33127,
+      "data": {
+        "slug": "theme-picker-synthwave",
+        "narrative": "ThemeCAD theme picker in Settings with Synthwave active over the live 3D caverns.",
+        "imageRelPath": "screenshots/01-theme-picker-synthwave.png",
+        "index": 1
+      },
+      "id": 8,
+      "durationMs": 1262
+    },
+    {
+      "kind": "click",
+      "label": "Back",
+      "startMs": 35475,
+      "endMs": 36246,
+      "point": {
+        "x": 720,
+        "y": 904,
+        "normX": 0.5,
+        "normY": 0.904
+      },
+      "box": {
+        "x": 531,
+        "y": 1123,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 1.123,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "text": "Back"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 33127
+      },
+      "id": 9,
+      "durationMs": 771
+    },
+    {
+      "kind": "click",
+      "label": "resume-btn",
+      "startMs": 38793,
+      "endMs": 39600,
+      "point": {
+        "x": 720,
+        "y": 423,
+        "normX": 0.5,
+        "normY": 0.423
+      },
+      "box": {
+        "x": 531,
+        "y": 399,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.399,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "resume-btn",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 36246
+      },
+      "id": 10,
+      "durationMs": 807
+    },
+    {
+      "kind": "screenshot",
+      "label": "synthwave-caverns",
+      "startMs": 41010,
+      "endMs": 42161,
+      "data": {
+        "slug": "synthwave-caverns",
+        "narrative": "Live 3D Caverns tomb re-tinted in the Synthwave OKLab palette.",
+        "imageRelPath": "screenshots/02-synthwave-caverns.png",
+        "index": 2
+      },
+      "id": 11,
+      "durationMs": 1151
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 42161,
+      "endMs": 51681,
+      "durationMs": 9520,
+      "data": {
+        "cueIndex": 3,
+        "text": "Prefer a bright daytime palette? New Game shifts the entire tomb into sunlit parchment and carved limestone while keeping every icon and guardian crisp.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "pause-btn",
+      "startMs": 44636,
+      "endMs": 45308,
+      "point": {
+        "x": 646.7,
+        "y": 32,
+        "normX": 0.4491,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 623.1,
+        "y": 10,
+        "width": 47.1,
+        "height": 44,
+        "normX": 0.4327,
+        "normY": 0.01,
+        "normWidth": 0.0327,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "pause-btn",
+        "ariaLabel": "Pause (Esc / P)",
+        "text": "❚❚"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42161
+      },
+      "id": 13,
+      "durationMs": 672
+    },
+    {
+      "kind": "click",
+      "label": "Settings",
+      "startMs": 47903,
+      "endMs": 48623,
+      "point": {
+        "x": 720,
+        "y": 530.5,
+        "normX": 0.5,
+        "normY": 0.5305
+      },
+      "box": {
+        "x": 531,
+        "y": 508,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.508,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45308
+      },
+      "id": 14,
+      "durationMs": 720
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 51641,
+      "endMs": 52337,
+      "point": {
+        "x": 624,
+        "y": 643,
+        "normX": 0.4333,
+        "normY": 0.643
+      },
+      "box": {
+        "x": 531,
+        "y": 621,
+        "width": 186,
+        "height": 44,
+        "normX": 0.3688,
+        "normY": 0.621,
+        "normWidth": 0.1292,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "role": "radio",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49017
+      },
+      "id": 15,
+      "durationMs": 696
+    },
+    {
+      "kind": "click",
+      "label": "Back",
+      "startMs": 55475,
+      "endMs": 56093,
+      "point": {
+        "x": 720,
+        "y": 904,
+        "normX": 0.5,
+        "normY": 0.904
+      },
+      "box": {
+        "x": 531,
+        "y": 880,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.88,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "text": "Back"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 52756
+      },
+      "id": 16,
+      "durationMs": 618
+    },
+    {
+      "kind": "click",
+      "label": "resume-btn",
+      "startMs": 58543,
+      "endMs": 59390,
+      "point": {
+        "x": 720,
+        "y": 423,
+        "normX": 0.5,
+        "normY": 0.423
+      },
+      "box": {
+        "x": 531,
+        "y": 399,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.399,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "resume-btn",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 56093
+      },
+      "id": 17,
+      "durationMs": 847
+    },
+    {
+      "kind": "screenshot",
+      "label": "newgame-light-theme",
+      "startMs": 59951,
+      "endMs": 61213,
+      "data": {
+        "slug": "newgame-light-theme",
+        "narrative": "High-legibility New Game light theme rendering sunlit parchment stonework and dark explorer silhouette.",
+        "imageRelPath": "screenshots/03-newgame-light-theme.png",
+        "index": 3
+      },
+      "id": 18,
+      "durationMs": 1262
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 61213,
+      "endMs": 69853,
+      "durationMs": 8640,
+      "data": {
+        "cueIndex": 4,
+        "text": "And Jungle Biome wraps the ruins in deep emerald stone and bioluminescent moss — with your chosen theme saved automatically across sessions.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 19
+    },
+    {
+      "kind": "click",
+      "label": "pause-btn",
+      "startMs": 63753,
+      "endMs": 64420,
+      "point": {
+        "x": 646.7,
+        "y": 32,
+        "normX": 0.4491,
+        "normY": 0.032
+      },
+      "box": {
+        "x": 623.1,
+        "y": 10,
+        "width": 47.1,
+        "height": 44,
+        "normX": 0.4327,
+        "normY": 0.01,
+        "normWidth": 0.0327,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "id": "pause-btn",
+        "ariaLabel": "Pause (Esc / P)",
+        "text": "❚❚"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 61213
+      },
+      "id": 20,
+      "durationMs": 667
+    },
+    {
+      "kind": "click",
+      "label": "Settings",
+      "startMs": 66846,
+      "endMs": 67636,
+      "point": {
+        "x": 720,
+        "y": 530.5,
+        "normX": 0.5,
+        "normY": 0.5305
+      },
+      "box": {
+        "x": 531,
+        "y": 508,
+        "width": 378,
+        "height": 45,
+        "normX": 0.3688,
+        "normY": 0.508,
+        "normWidth": 0.2625,
+        "normHeight": 0.045
+      },
+      "target": {
+        "tag": "button",
+        "className": "secondary",
+        "text": "Settings"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 64420
+      },
+      "id": 21,
+      "durationMs": 790
+    },
+    {
+      "kind": "click",
+      "label": "Jungle Biome",
+      "startMs": 70571,
+      "endMs": 71211,
+      "point": {
+        "x": 624,
+        "y": 743,
+        "normX": 0.4333,
+        "normY": 0.743
+      },
+      "box": {
+        "x": 531,
+        "y": 721,
+        "width": 186,
+        "height": 44,
+        "normX": 0.3688,
+        "normY": 0.721,
+        "normWidth": 0.1292,
+        "normHeight": 0.044
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-chip",
+        "role": "radio",
+        "text": "Jungle Biome"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 67907
+      },
+      "id": 22,
+      "durationMs": 640
+    },
+    {
+      "kind": "click",
+      "label": "Back",
+      "startMs": 74437,
+      "endMs": 75101,
+      "point": {
+        "x": 720,
+        "y": 904,
+        "normX": 0.5,
+        "normY": 0.904
+      },
+      "box": {
+        "x": 531,
+        "y": 880,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.88,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "text": "Back"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 71766
+      },
+      "id": 23,
+      "durationMs": 664
+    },
+    {
+      "kind": "click",
+      "label": "resume-btn",
+      "startMs": 77737,
+      "endMs": 78451,
+      "point": {
+        "x": 720,
+        "y": 423,
+        "normX": 0.5,
+        "normY": 0.423
+      },
+      "box": {
+        "x": 531,
+        "y": 399,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.399,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "resume-btn",
+        "text": "Resume"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 75101
+      },
+      "id": 24,
+      "durationMs": 714
+    },
+    {
+      "kind": "screenshot",
+      "label": "jungle-biome",
+      "startMs": 79526,
+      "endMs": 80611,
+      "data": {
+        "slug": "jungle-biome",
+        "narrative": "Jungle Biome dark emerald palette illuminating the procedural caverns.",
+        "imageRelPath": "screenshots/04-jungle-biome.png",
+        "index": 4
+      },
+      "id": 25,
+      "durationMs": 1085
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 80611,
+      "endMs": 90931,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every descent ends when your last Ankh life is spent. The summary screen tallies your final score, deepest distance bonus, coins collected, and personal bests.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "screenshot",
+      "label": "gameover-summary",
+      "startMs": 91417,
+      "endMs": 92235,
+      "data": {
+        "slug": "gameover-summary",
+        "narrative": "Game Over tally ('The Tomb Claims You') showing final score, New Best badge, deepest point, and distance bonus.",
+        "imageRelPath": "screenshots/05-gameover-summary.png",
+        "index": 5
+      },
+      "id": 27,
+      "durationMs": 818
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 92235,
+      "endMs": 97915,
+      "durationMs": 5680,
+      "data": {
+        "cueIndex": 6,
+        "text": "One click on Descend Again drops you right back into a fresh procedural tomb to beat your record.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "click",
+      "label": "restart-btn",
+      "startMs": 94502,
+      "endMs": 95206,
+      "point": {
+        "x": 720,
+        "y": 649,
+        "normX": 0.5,
+        "normY": 0.649
+      },
+      "box": {
+        "x": 531,
+        "y": 625,
+        "width": 378,
+        "height": 48,
+        "normX": 0.3688,
+        "normY": 0.625,
+        "normWidth": 0.2625,
+        "normHeight": 0.048
+      },
+      "target": {
+        "tag": "button",
+        "id": "restart-btn",
+        "text": "Descend Again"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 92235
+      },
+      "id": 29,
+      "durationMs": 704
+    },
+    {
+      "kind": "screenshot",
+      "label": "fresh-descent",
+      "startMs": 98385,
+      "endMs": 99421,
+      "data": {
+        "slug": "fresh-descent",
+        "narrative": "Fresh procedural descent launched cleanly from the Game Over screen.",
+        "imageRelPath": "screenshots/06-fresh-descent.png",
+        "index": 6
+      },
+      "id": 30,
+      "durationMs": 1036
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 99422,
+      "endMs": 105742,
+      "durationMs": 6320,
+      "data": {
+        "cueIndex": 7,
+        "text": "That wraps up our tour of Tomb Crawler. Grab your torch, watch your fuse, and see how deep you can go!",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 31
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+      "startMs": 106215,
+      "endMs": 110100,
+      "box": {
+        "x": 168.4,
+        "y": 237.5,
+        "width": 1103.2,
+        "height": 560.9,
+        "normX": 0.1169,
+        "normY": 0.2375,
+        "normWidth": 0.7661,
+        "normHeight": 0.5609
+      },
+      "data": {
+        "heading": "Explore Tomb Crawler · Hexagonal Maze Arcade",
+        "repoUrl": "https://games.cognotik.com/games/tomb-crawler/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "jungleBiome",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 32,
+      "durationMs": 3885
     }
   ]
 }
