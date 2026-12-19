@@ -30,25 +30,25 @@
         {
           "kind": "screenshot",
           "text": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb.",
-          "imageRelPath": "screenshots/01-title-screen.png",
+          "imageRelPath": "screenshots/01-title-screen.webp",
           "alt": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb."
         },
         {
           "kind": "screenshot",
           "text": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD.",
-          "imageRelPath": "screenshots/02-origin-chamber.png",
+          "imageRelPath": "screenshots/02-origin-chamber.webp",
           "alt": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD."
         },
         {
           "kind": "screenshot",
           "text": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice.",
-          "imageRelPath": "screenshots/03-gold-sweep.png",
+          "imageRelPath": "screenshots/03-gold-sweep.webp",
           "alt": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice."
         },
         {
           "kind": "screenshot",
           "text": "Active ×2 score multiplier with radial countdown ring and boosted gold collection.",
-          "imageRelPath": "screenshots/04-multiplier-active.png",
+          "imageRelPath": "screenshots/04-multiplier-active.webp",
           "alt": "Active ×2 score multiplier with radial countdown ring and boosted gold collection."
         }
       ],

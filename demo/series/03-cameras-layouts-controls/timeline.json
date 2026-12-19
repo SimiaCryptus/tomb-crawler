@@ -188,7 +188,7 @@
       "data": {
         "slug": "orthographic-camera",
         "narrative": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
-        "imageRelPath": "screenshots/01-orthographic-camera.png",
+        "imageRelPath": "screenshots/01-orthographic-camera.webp",
         "index": 1
       },
       "id": 9,
@@ -282,7 +282,7 @@
       "data": {
         "slug": "first-person-camera",
         "narrative": "First-person view inside the sandstone corridors with on-screen relative turn arrows.",
-        "imageRelPath": "screenshots/02-first-person-camera.png",
+        "imageRelPath": "screenshots/02-first-person-camera.webp",
         "index": 2
       },
       "id": 17,
@@ -461,7 +461,7 @@
       "data": {
         "slug": "settings-panel",
         "narrative": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders.",
-        "imageRelPath": "screenshots/03-settings-panel.png",
+        "imageRelPath": "screenshots/03-settings-panel.webp",
         "index": 3
       },
       "id": 25,
@@ -587,7 +587,7 @@
       "data": {
         "slug": "catacombs-layout",
         "narrative": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls.",
-        "imageRelPath": "screenshots/04-catacombs-layout.png",
+        "imageRelPath": "screenshots/04-catacombs-layout.webp",
         "index": 4
       },
       "id": 30,
@@ -692,7 +692,7 @@
       "data": {
         "slug": "daily-tomb",
         "narrative": "Shared Daily Tomb descent synced to the page URL with ?daily=1.",
-        "imageRelPath": "screenshots/05-daily-tomb.png",
+        "imageRelPath": "screenshots/05-daily-tomb.webp",
         "index": 5
       },
       "id": 35,

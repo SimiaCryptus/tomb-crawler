@@ -30,31 +30,31 @@
         {
           "kind": "screenshot",
           "text": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
-          "imageRelPath": "screenshots/01-explosives-ready.png",
+          "imageRelPath": "screenshots/01-explosives-ready.webp",
           "alt": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD."
         },
         {
           "kind": "screenshot",
           "text": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
-          "imageRelPath": "screenshots/02-bomb-fuse.png",
+          "imageRelPath": "screenshots/02-bomb-fuse.webp",
           "alt": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor."
         },
         {
           "kind": "screenshot",
           "text": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
-          "imageRelPath": "screenshots/03-rubble-breach.png",
+          "imageRelPath": "screenshots/03-rubble-breach.webp",
           "alt": "Cracked wall shattered into walkable rubble after the Bomb detonation."
         },
         {
           "kind": "screenshot",
           "text": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
-          "imageRelPath": "screenshots/04-incendiary-fire.png",
+          "imageRelPath": "screenshots/04-incendiary-fire.webp",
           "alt": "Incendiary detonation flooding adjacent hex cells with glowing flames."
         },
         {
           "kind": "screenshot",
           "text": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
-          "imageRelPath": "screenshots/05-guardian-eliminated.png",
+          "imageRelPath": "screenshots/05-guardian-eliminated.webp",
           "alt": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater."
         }
       ],

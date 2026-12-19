@@ -130,7 +130,7 @@
       "data": {
         "slug": "explosives-ready",
         "narrative": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
-        "imageRelPath": "screenshots/01-explosives-ready.png",
+        "imageRelPath": "screenshots/01-explosives-ready.webp",
         "index": 1
       },
       "id": 4,
@@ -169,7 +169,7 @@
       "data": {
         "slug": "bomb-fuse",
         "narrative": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
-        "imageRelPath": "screenshots/02-bomb-fuse.png",
+        "imageRelPath": "screenshots/02-bomb-fuse.webp",
         "index": 2
       },
       "id": 7,
@@ -197,7 +197,7 @@
       "data": {
         "slug": "rubble-breach",
         "narrative": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
-        "imageRelPath": "screenshots/03-rubble-breach.png",
+        "imageRelPath": "screenshots/03-rubble-breach.webp",
         "index": 3
       },
       "id": 9,
@@ -270,7 +270,7 @@
       "data": {
         "slug": "incendiary-fire",
         "narrative": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
-        "imageRelPath": "screenshots/04-incendiary-fire.png",
+        "imageRelPath": "screenshots/04-incendiary-fire.webp",
         "index": 4
       },
       "id": 13,
@@ -332,7 +332,7 @@
       "data": {
         "slug": "guardian-eliminated",
         "narrative": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
-        "imageRelPath": "screenshots/05-guardian-eliminated.png",
+        "imageRelPath": "screenshots/05-guardian-eliminated.webp",
         "index": 5
       },
       "id": 16,

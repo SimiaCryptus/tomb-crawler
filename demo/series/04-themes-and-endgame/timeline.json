@@ -246,7 +246,7 @@
       "data": {
         "slug": "theme-picker-synthwave",
         "narrative": "ThemeCAD theme picker in Settings with Synthwave active over the live 3D caverns.",
-        "imageRelPath": "screenshots/01-theme-picker-synthwave.png",
+        "imageRelPath": "screenshots/01-theme-picker-synthwave.webp",
         "index": 1
       },
       "id": 8,
@@ -325,7 +325,7 @@
       "data": {
         "slug": "synthwave-caverns",
         "narrative": "Live 3D Caverns tomb re-tinted in the Synthwave OKLab palette.",
-        "imageRelPath": "screenshots/02-synthwave-caverns.png",
+        "imageRelPath": "screenshots/02-synthwave-caverns.webp",
         "index": 2
       },
       "id": 11,
@@ -519,7 +519,7 @@
       "data": {
         "slug": "newgame-light-theme",
         "narrative": "High-legibility New Game light theme rendering sunlit parchment stonework and dark explorer silhouette.",
-        "imageRelPath": "screenshots/03-newgame-light-theme.png",
+        "imageRelPath": "screenshots/03-newgame-light-theme.webp",
         "index": 3
       },
       "id": 18,
@@ -713,7 +713,7 @@
       "data": {
         "slug": "jungle-biome",
         "narrative": "Jungle Biome dark emerald palette illuminating the procedural caverns.",
-        "imageRelPath": "screenshots/04-jungle-biome.png",
+        "imageRelPath": "screenshots/04-jungle-biome.webp",
         "index": 4
       },
       "id": 25,
@@ -741,7 +741,7 @@
       "data": {
         "slug": "gameover-summary",
         "narrative": "Game Over tally ('The Tomb Claims You') showing final score, New Best badge, deepest point, and distance bonus.",
-        "imageRelPath": "screenshots/05-gameover-summary.png",
+        "imageRelPath": "screenshots/05-gameover-summary.webp",
         "index": 5
       },
       "id": 27,
@@ -802,7 +802,7 @@
       "data": {
         "slug": "fresh-descent",
         "narrative": "Fresh procedural descent launched cleanly from the Game Over screen.",
-        "imageRelPath": "screenshots/06-fresh-descent.png",
+        "imageRelPath": "screenshots/06-fresh-descent.webp",
         "index": 6
       },
       "id": 30,

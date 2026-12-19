@@ -7,7 +7,7 @@
 
 > **Explore an endless, torch-lit 3D honeycomb tomb — sweep up gold, outsmart depth-scaling guardians, and blast shortcuts through cracked sandstone walls.**
 
-![Tomb Crawler gameplay screenshot](demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.png)
+![Tomb Crawler gameplay screenshot](demo/series/02-explosives-and-guardians/screenshots/04-incendiary-fire.webp)
 
 ## Play Online
 
