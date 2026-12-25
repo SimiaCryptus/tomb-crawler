@@ -3,8 +3,8 @@
   "slug": "01-hex-tomb-basics",
   "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T16:47:16.311Z",
-  "clockOriginEpochMs": 1797525963662,
+  "generatedAt": "2026-12-25T03:05:09.524Z",
+  "clockOriginEpochMs": 1798167830135,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 62200,
-    "rawVideoDurationMs": 61680
+    "durationMs": 65480,
+    "rawVideoDurationMs": 64960
   },
   "segments": {
     "introSplash": {
-      "startMs": 15,
-      "endMs": 2540,
-      "durationMs": 2525,
+      "startMs": 73,
+      "endMs": 2599,
+      "durationMs": 2526,
       "label": "Hexagonal Tomb & Gold Sweep"
     },
     "gameplay": {
-      "startMs": 2540,
-      "endMs": 58480,
-      "durationMs": 55940,
+      "startMs": 2599,
+      "endMs": 61471,
+      "durationMs": 58872,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 58480,
-      "endMs": 62372,
-      "durationMs": 3892,
+      "startMs": 61471,
+      "endMs": 65381,
+      "durationMs": 3910,
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: Hexagonal tomb exploration, gold sweep & multipliers",
         "status": "passed",
         "startMs": 0,
-        "endMs": 62374,
-        "durationMs": 62482
+        "endMs": 65383,
+        "durationMs": 65479
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Hexagonal Tomb & Gold Sweep",
-      "startMs": 15,
-      "endMs": 2540,
+      "startMs": 73,
+      "endMs": 2599,
       "box": {
         "x": 168.4,
         "y": 316.7,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2525
+      "durationMs": 2526
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 4979,
-      "endMs": 12499,
+      "startMs": 4864,
+      "endMs": 12384,
       "durationMs": 7520,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "title-screen",
-      "startMs": 12977,
-      "endMs": 13944,
+      "startMs": 12865,
+      "endMs": 14956,
       "data": {
         "slug": "title-screen",
         "narrative": "Tomb Crawler title overlay floating over the live torch-lit 3D hexagonal tomb.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 967
+      "durationMs": 2091
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 13944,
-      "endMs": 22744,
+      "startMs": 14957,
+      "endMs": 23757,
       "durationMs": 8800,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "click",
       "label": "play-btn",
-      "startMs": 16029,
-      "endMs": 16889,
+      "startMs": 17312,
+      "endMs": 18128,
       "point": {
         "x": 720,
         "y": 510,
@@ -145,16 +145,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 13944
+        "glideStartMs": 14957
       },
       "id": 5,
-      "durationMs": 860
+      "durationMs": 816
     },
     {
       "kind": "screenshot",
       "label": "origin-chamber",
-      "startMs": 23214,
-      "endMs": 24278,
+      "startMs": 24222,
+      "endMs": 25738,
       "data": {
         "slug": "origin-chamber",
         "narrative": "Inside the starting chamber with score, Ankh lives, depth counter, and explosive slots on the HUD.",
@@ -162,13 +162,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 1064
+      "durationMs": 1516
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 24278,
-      "endMs": 36198,
+      "startMs": 25738,
+      "endMs": 37658,
       "durationMs": 11920,
       "data": {
         "cueIndex": 3,
@@ -181,8 +181,8 @@
     {
       "kind": "screenshot",
       "label": "gold-sweep",
-      "startMs": 36671,
-      "endMs": 37877,
+      "startMs": 38129,
+      "endMs": 39940,
       "data": {
         "slug": "gold-sweep",
         "narrative": "Mid-descent gold sweep showing collected score and rising depth along the hex lattice.",
@@ -190,13 +190,13 @@
         "index": 3
       },
       "id": 8,
-      "durationMs": 1206
+      "durationMs": 1811
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37877,
-      "endMs": 46197,
+      "startMs": 39940,
+      "endMs": 48260,
       "durationMs": 8320,
       "data": {
         "cueIndex": 4,
@@ -209,8 +209,8 @@
     {
       "kind": "screenshot",
       "label": "multiplier-active",
-      "startMs": 46676,
-      "endMs": 47523,
+      "startMs": 48739,
+      "endMs": 50503,
       "data": {
         "slug": "multiplier-active",
         "narrative": "Active ×2 score multiplier with radial countdown ring and boosted gold collection.",
@@ -218,13 +218,13 @@
         "index": 4
       },
       "id": 10,
-      "durationMs": 847
+      "durationMs": 1764
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 47523,
-      "endMs": 58003,
+      "startMs": 50503,
+      "endMs": 60983,
       "durationMs": 10480,
       "data": {
         "cueIndex": 5,
@@ -237,8 +237,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
-      "startMs": 58480,
-      "endMs": 62372,
+      "startMs": 61471,
+      "endMs": 65381,
       "box": {
         "x": 168.4,
         "y": 237.5,
@@ -266,7 +266,7 @@
         }
       },
       "id": 12,
-      "durationMs": 3892
+      "durationMs": 3910
     }
   ]
 }

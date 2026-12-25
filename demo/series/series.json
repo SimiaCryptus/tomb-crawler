@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T16:53:42.714Z",
+  "generatedAt": "2026-12-25T03:12:31.471Z",
   "episodes": [
     {
       "slug": "01-hex-tomb-basics",
       "title": "Episode 1 — Hexagonal Tomb & Gold Sweep",
-      "duration": "62.2s",
-      "durationSec": 62.2,
+      "duration": "65.5s",
+      "durationSec": 65.48,
       "provider": "elevenlabs",
       "cueCount": 5,
       "hasVideo": true,
@@ -20,8 +20,8 @@
     {
       "slug": "02-explosives-and-guardians",
       "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
-      "duration": "77.6s",
-      "durationSec": 77.56,
+      "duration": "81.6s",
+      "durationSec": 81.6,
       "provider": "elevenlabs",
       "cueCount": 6,
       "hasVideo": true,
@@ -34,8 +34,8 @@
     {
       "slug": "03-cameras-layouts-controls",
       "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
-      "duration": "90.9s",
-      "durationSec": 90.88,
+      "duration": "98.8s",
+      "durationSec": 98.8,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,
@@ -48,8 +48,8 @@
     {
       "slug": "04-themes-and-endgame",
       "title": "Episode 4 — ThemeCAD Palettes & Endgame",
-      "duration": "110.6s",
-      "durationSec": 110.6,
+      "duration": "119.6s",
+      "durationSec": 119.6,
       "provider": "elevenlabs",
       "cueCount": 7,
       "hasVideo": true,

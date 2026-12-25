@@ -1,28 +1,28 @@
 1
-00:00:08,463 --> 00:00:17,183
+00:00:08,382 --> 00:00:17,102
 Tomb Crawler lets you tailor how you see and explore the ruins — with three camera angles, three procedural layouts, and a shared Daily Tomb.
 
 2
-00:00:17,642 --> 00:00:27,802
+00:00:17,560 --> 00:00:27,720
 Press V at any time to cycle cameras. Switching from Perspective to Orthographic gives you a crisp tactical map view of surrounding corridors and guardian routes.
 
 3
-00:00:29,543 --> 00:00:40,743
+00:00:29,726 --> 00:00:40,926
 Press V again to drop straight into First-Person mode. Torchlight flickers against towering sandstone walls, and on-screen arrows or left and right keys queue smooth relative turns.
 
 4
-00:00:42,300 --> 00:00:53,900
+00:00:43,002 --> 00:00:54,602
 Pressing P or clicking the pause button freezes the descent. Inside Settings, you can fine-tune camera tilt, distance, wall height, and fog, or switch the layout for your next run.
 
 5
-00:00:56,286 --> 00:01:07,246
+00:00:59,972 --> 00:01:10,932
 Selecting Catacombs shifts the architecture from tight hexagonal mazes to carved chambers connected by pillared corridors — and every setting syncs directly to the page URL.
 
 6
-00:01:09,336 --> 00:01:18,056
+00:01:15,219 --> 00:01:23,939
 Finally, Daily Tomb generates the exact same seeded layout for every player each day, turning the descent into a shared daily challenge.
 
 7
-00:01:19,565 --> 00:01:26,045
+00:01:27,566 --> 00:01:34,046
 Whether you prefer top-down tactics or first-person immersion, Tomb Crawler adapts cleanly to your playstyle.
 

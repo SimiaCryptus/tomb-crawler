@@ -1,24 +1,24 @@
 1
-00:00:07,698 --> 00:00:15,778
+00:00:08,527 --> 00:00:16,607
 Tomb Crawler gives you three tactical explosives: radial Bombs, corridor-flooding Incendiaries, and directional Shaped Charges.
 
 2
-00:00:17,372 --> 00:00:28,652
+00:00:18,908 --> 00:00:30,188
 Press one, two, or three — or click the inventory slots — to switch devices. Let's drop a Bomb right next to this cracked sandstone wall and retreat down the corridor before the fuse runs out.
 
 3
-00:00:30,224 --> 00:00:40,144
+00:00:32,543 --> 00:00:42,463
 Boom! The shockwave shatters the cracked wall into walkable rubble, carving a permanent shortcut — though any gold caught in the blast radius is vaporized.
 
 4
-00:00:41,706 --> 00:00:52,666
+00:00:44,299 --> 00:00:55,259
 Next, let's switch to slot two and deploy an Incendiary. After a short fuse, it floods the corridor with lingering flames that block pursuit and burn anything that steps through.
 
 5
-00:00:54,127 --> 00:01:03,647
+00:00:57,105 --> 00:01:06,625
 Blasts are also your best weapon against roaming tomb guardians. Catching a patrolling scarab in a Shaped Charge cone eliminates it for a hundred-point kill bonus.
 
 6
-00:01:05,224 --> 00:01:12,744
+00:01:08,979 --> 00:01:16,499
 Every explosive is scarce and can hurt you if you mistime the fuse — making each blast a high-stakes tactical choice.
 

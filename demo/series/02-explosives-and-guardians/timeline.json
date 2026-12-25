@@ -3,8 +3,8 @@
   "slug": "02-explosives-and-guardians",
   "title": "Episode 2 — Explosives, Cracked Walls & Guardians",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T16:49:03.409Z",
-  "clockOriginEpochMs": 1797526053373,
+  "generatedAt": "2026-12-25T03:07:11.246Z",
+  "clockOriginEpochMs": 1798167932182,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 77560,
-    "rawVideoDurationMs": 77040
+    "durationMs": 81600,
+    "rawVideoDurationMs": 81080
   },
   "segments": {
     "introSplash": {
-      "startMs": 5,
-      "endMs": 2499,
-      "durationMs": 2494,
+      "startMs": 10,
+      "endMs": 2492,
+      "durationMs": 2482,
       "label": "Explosives & Guardians"
     },
     "gameplay": {
-      "startMs": 2499,
-      "endMs": 73223,
-      "durationMs": 70724,
+      "startMs": 2492,
+      "endMs": 76964,
+      "durationMs": 74472,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 73223,
-      "endMs": 77108,
-      "durationMs": 3885,
+      "startMs": 76964,
+      "endMs": 80871,
+      "durationMs": 3907,
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Tactical explosives, cracked wall breach & guardian defeat",
         "status": "passed",
         "startMs": 0,
-        "endMs": 77109,
-        "durationMs": 94096
+        "endMs": 80872,
+        "durationMs": 103477
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Explosives & Guardians",
-      "startMs": 5,
-      "endMs": 2499,
+      "startMs": 10,
+      "endMs": 2492,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2494
+      "durationMs": 2482
     },
     {
       "kind": "click",
       "label": "play-btn",
-      "startMs": 6577,
-      "endMs": 7216,
+      "startMs": 7090,
+      "endMs": 7876,
       "point": {
         "x": 720,
         "y": 510,
@@ -103,16 +103,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 4363
+        "glideStartMs": 4370
       },
       "id": 2,
-      "durationMs": 639
+      "durationMs": 786
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 7698,
-      "endMs": 15778,
+      "startMs": 8527,
+      "endMs": 16607,
       "durationMs": 8080,
       "data": {
         "cueIndex": 1,
@@ -125,8 +125,8 @@
     {
       "kind": "screenshot",
       "label": "explosives-ready",
-      "startMs": 16246,
-      "endMs": 17372,
+      "startMs": 17073,
+      "endMs": 18907,
       "data": {
         "slug": "explosives-ready",
         "narrative": "Explorer positioned beside a cracked wall with Bombs, Incendiaries, and Shaped Charges stocked in the HUD.",
@@ -134,13 +134,13 @@
         "index": 1
       },
       "id": 4,
-      "durationMs": 1126
+      "durationMs": 1834
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 17372,
-      "endMs": 28652,
+      "startMs": 18908,
+      "endMs": 30188,
       "durationMs": 11280,
       "data": {
         "cueIndex": 2,
@@ -153,19 +153,19 @@
     {
       "kind": "key",
       "label": "Space",
-      "startMs": 17373,
-      "endMs": 17685,
+      "startMs": 18908,
+      "endMs": 19213,
       "data": {
         "key": "Space"
       },
       "id": 6,
-      "durationMs": 312
+      "durationMs": 305
     },
     {
       "kind": "screenshot",
       "label": "bomb-fuse",
-      "startMs": 29121,
-      "endMs": 30224,
+      "startMs": 30654,
+      "endMs": 32543,
       "data": {
         "slug": "bomb-fuse",
         "narrative": "Live Bomb ticking beside the cracked wall while the explorer retreats down the hex corridor.",
@@ -173,13 +173,13 @@
         "index": 2
       },
       "id": 7,
-      "durationMs": 1103
+      "durationMs": 1889
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 30224,
-      "endMs": 40144,
+      "startMs": 32543,
+      "endMs": 42463,
       "durationMs": 9920,
       "data": {
         "cueIndex": 3,
@@ -192,8 +192,8 @@
     {
       "kind": "screenshot",
       "label": "rubble-breach",
-      "startMs": 40618,
-      "endMs": 41706,
+      "startMs": 42933,
+      "endMs": 44299,
       "data": {
         "slug": "rubble-breach",
         "narrative": "Cracked wall shattered into walkable rubble after the Bomb detonation.",
@@ -201,13 +201,13 @@
         "index": 3
       },
       "id": 9,
-      "durationMs": 1088
+      "durationMs": 1366
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 41706,
-      "endMs": 52666,
+      "startMs": 44299,
+      "endMs": 55259,
       "durationMs": 10960,
       "data": {
         "cueIndex": 4,
@@ -220,8 +220,8 @@
     {
       "kind": "click",
       "label": "Fire Mushroom (2)",
-      "startMs": 44009,
-      "endMs": 44763,
+      "startMs": 47770,
+      "endMs": 48613,
       "point": {
         "x": 1251,
         "y": 959,
@@ -246,27 +246,27 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41706
+        "glideStartMs": 44299
       },
       "id": 11,
-      "durationMs": 754
+      "durationMs": 843
     },
     {
       "kind": "key",
       "label": "Space",
-      "startMs": 44793,
-      "endMs": 45091,
+      "startMs": 48646,
+      "endMs": 48948,
       "data": {
         "key": "Space"
       },
       "id": 12,
-      "durationMs": 298
+      "durationMs": 302
     },
     {
       "kind": "screenshot",
       "label": "incendiary-fire",
-      "startMs": 53135,
-      "endMs": 54127,
+      "startMs": 55723,
+      "endMs": 57105,
       "data": {
         "slug": "incendiary-fire",
         "narrative": "Incendiary detonation flooding adjacent hex cells with glowing flames.",
@@ -274,13 +274,13 @@
         "index": 4
       },
       "id": 13,
-      "durationMs": 992
+      "durationMs": 1382
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 54127,
-      "endMs": 63647,
+      "startMs": 57105,
+      "endMs": 66625,
       "durationMs": 9520,
       "data": {
         "cueIndex": 5,
@@ -293,8 +293,8 @@
     {
       "kind": "click",
       "label": "Strength (3)",
-      "startMs": 56335,
-      "endMs": 56910,
+      "startMs": 59544,
+      "endMs": 60196,
       "point": {
         "x": 1311,
         "y": 959,
@@ -315,20 +315,20 @@
         "tag": "button",
         "className": "slot active-power",
         "ariaLabel": "Strength (3)",
-        "text": "3 💪 1"
+        "text": "3 💪 2"
       },
       "data": {
         "button": "left",
-        "glideStartMs": 54127
+        "glideStartMs": 57106
       },
       "id": 15,
-      "durationMs": 575
+      "durationMs": 652
     },
     {
       "kind": "screenshot",
       "label": "guardian-eliminated",
-      "startMs": 64124,
-      "endMs": 65224,
+      "startMs": 67099,
+      "endMs": 68979,
       "data": {
         "slug": "guardian-eliminated",
         "narrative": "Shaped Charge blast eliminating a tomb guardian with particle burst and kill score floater.",
@@ -336,13 +336,13 @@
         "index": 5
       },
       "id": 16,
-      "durationMs": 1100
+      "durationMs": 1880
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 65224,
-      "endMs": 72744,
+      "startMs": 68979,
+      "endMs": 76499,
       "durationMs": 7520,
       "data": {
         "cueIndex": 6,
@@ -355,8 +355,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
-      "startMs": 73223,
-      "endMs": 77108,
+      "startMs": 76964,
+      "endMs": 80871,
       "box": {
         "x": 168.4,
         "y": 237.5,
@@ -384,7 +384,7 @@
         }
       },
       "id": 18,
-      "durationMs": 3885
+      "durationMs": 3907
     }
   ]
 }

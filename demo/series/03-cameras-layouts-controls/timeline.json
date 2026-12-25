@@ -3,8 +3,8 @@
   "slug": "03-cameras-layouts-controls",
   "title": "Episode 3 — Cameras, Layouts, Pause & Settings",
   "projectName": "Tomb Crawler",
-  "generatedAt": "2026-12-17T16:51:06.428Z",
-  "clockOriginEpochMs": 1797526161583,
+  "generatedAt": "2026-12-25T03:09:28.268Z",
+  "clockOriginEpochMs": 1798168050687,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 90880,
-    "rawVideoDurationMs": 90360
+    "durationMs": 98800,
+    "rawVideoDurationMs": 98280
   },
   "segments": {
     "introSplash": {
-      "startMs": 33,
-      "endMs": 2530,
-      "durationMs": 2497,
+      "startMs": 12,
+      "endMs": 2494,
+      "durationMs": 2482,
       "label": "Cameras, Layouts & Settings"
     },
     "gameplay": {
-      "startMs": 2530,
-      "endMs": 86509,
-      "durationMs": 83979,
+      "startMs": 2494,
+      "endMs": 94512,
+      "durationMs": 92018,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 86509,
-      "endMs": 90379,
-      "durationMs": 3870,
+      "startMs": 94512,
+      "endMs": 98380,
+      "durationMs": 3868,
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Camera modes, pause/settings sliders, Catacombs layout & Daily Tomb",
         "status": "passed",
         "startMs": 0,
-        "endMs": 90381,
-        "durationMs": 108507
+        "endMs": 98382,
+        "durationMs": 117754
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Cameras, Layouts & Settings",
-      "startMs": 33,
-      "endMs": 2530,
+      "startMs": 12,
+      "endMs": 2494,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2497
+      "durationMs": 2482
     },
     {
       "kind": "click",
       "label": "play-btn",
-      "startMs": 6474,
-      "endMs": 7286,
+      "startMs": 6599,
+      "endMs": 7366,
       "point": {
         "x": 720,
         "y": 510,
@@ -103,16 +103,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 4014
+        "glideStartMs": 4190
       },
       "id": 2,
-      "durationMs": 812
+      "durationMs": 767
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 8463,
-      "endMs": 17183,
+      "startMs": 8382,
+      "endMs": 17102,
       "durationMs": 8720,
       "data": {
         "cueIndex": 1,
@@ -125,8 +125,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 17642,
-      "endMs": 27802,
+      "startMs": 17560,
+      "endMs": 27720,
       "durationMs": 10160,
       "data": {
         "cueIndex": 2,
@@ -139,8 +139,8 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 17650,
-      "endMs": 17959,
+      "startMs": 17568,
+      "endMs": 17877,
       "data": {
         "key": "KeyV"
       },
@@ -150,19 +150,19 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 18317,
-      "endMs": 18719,
+      "startMs": 18194,
+      "endMs": 18845,
       "data": {
         "key": "KeyV"
       },
       "id": 6,
-      "durationMs": 402
+      "durationMs": 651
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 19018,
-      "endMs": 19321,
+      "startMs": 19155,
+      "endMs": 19458,
       "data": {
         "key": "KeyV"
       },
@@ -172,19 +172,19 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 19769,
-      "endMs": 20073,
+      "startMs": 20041,
+      "endMs": 20340,
       "data": {
         "key": "KeyV"
       },
       "id": 8,
-      "durationMs": 304
+      "durationMs": 299
     },
     {
       "kind": "screenshot",
       "label": "orthographic-camera",
-      "startMs": 28280,
-      "endMs": 29543,
+      "startMs": 28192,
+      "endMs": 29726,
       "data": {
         "slug": "orthographic-camera",
         "narrative": "Orthographic camera mode giving a flat, distortion-free tactical overview of the hex lattice.",
@@ -192,13 +192,13 @@
         "index": 1
       },
       "id": 9,
-      "durationMs": 1263
+      "durationMs": 1534
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 29543,
-      "endMs": 40743,
+      "startMs": 29726,
+      "endMs": 40926,
       "durationMs": 11200,
       "data": {
         "cueIndex": 3,
@@ -211,74 +211,74 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 29573,
-      "endMs": 29881,
+      "startMs": 29736,
+      "endMs": 30033,
       "data": {
         "key": "KeyV"
       },
       "id": 11,
-      "durationMs": 308
+      "durationMs": 297
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 30293,
-      "endMs": 30599,
+      "startMs": 30436,
+      "endMs": 30738,
       "data": {
         "key": "KeyV"
       },
       "id": 12,
-      "durationMs": 306
+      "durationMs": 302
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 30906,
-      "endMs": 31221,
+      "startMs": 31080,
+      "endMs": 31392,
       "data": {
         "key": "KeyV"
       },
       "id": 13,
-      "durationMs": 315
+      "durationMs": 312
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 31644,
-      "endMs": 31958,
+      "startMs": 31818,
+      "endMs": 32121,
       "data": {
         "key": "KeyV"
       },
       "id": 14,
-      "durationMs": 314
+      "durationMs": 303
     },
     {
       "kind": "key",
       "label": "ArrowUp",
-      "startMs": 32743,
-      "endMs": 33043,
+      "startMs": 32913,
+      "endMs": 33208,
       "data": {
         "key": "ArrowUp"
       },
       "id": 15,
-      "durationMs": 300
+      "durationMs": 295
     },
     {
       "kind": "key",
       "label": "ArrowRight",
-      "startMs": 33654,
-      "endMs": 33950,
+      "startMs": 33710,
+      "endMs": 34002,
       "data": {
         "key": "ArrowRight"
       },
       "id": 16,
-      "durationMs": 296
+      "durationMs": 292
     },
     {
       "kind": "screenshot",
       "label": "first-person-camera",
-      "startMs": 41228,
-      "endMs": 42300,
+      "startMs": 41403,
+      "endMs": 43002,
       "data": {
         "slug": "first-person-camera",
         "narrative": "First-person view inside the sandstone corridors with on-screen relative turn arrows.",
@@ -286,13 +286,13 @@
         "index": 2
       },
       "id": 17,
-      "durationMs": 1072
+      "durationMs": 1599
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 42300,
-      "endMs": 53900,
+      "startMs": 43002,
+      "endMs": 54602,
       "durationMs": 11600,
       "data": {
         "cueIndex": 4,
@@ -305,30 +305,30 @@
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 42309,
-      "endMs": 42610,
+      "startMs": 43009,
+      "endMs": 43307,
       "data": {
         "key": "KeyV"
       },
       "id": 19,
-      "durationMs": 301
+      "durationMs": 298
     },
     {
       "kind": "key",
       "label": "KeyV",
-      "startMs": 43005,
-      "endMs": 43316,
+      "startMs": 43621,
+      "endMs": 43924,
       "data": {
         "key": "KeyV"
       },
       "id": 20,
-      "durationMs": 311
+      "durationMs": 303
     },
     {
       "kind": "click",
       "label": "pause-btn",
-      "startMs": 46064,
-      "endMs": 46636,
+      "startMs": 47228,
+      "endMs": 48004,
       "point": {
         "x": 646.7,
         "y": 32,
@@ -353,16 +353,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43612
+        "glideStartMs": 44491
       },
       "id": 21,
-      "durationMs": 572
+      "durationMs": 776
     },
     {
       "kind": "click",
       "label": "Settings",
-      "startMs": 49028,
-      "endMs": 49708,
+      "startMs": 50884,
+      "endMs": 51529,
       "point": {
         "x": 720,
         "y": 530.5,
@@ -386,16 +386,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 46647
+        "glideStartMs": 48012
       },
       "id": 22,
-      "durationMs": 680
+      "durationMs": 645
     },
     {
       "kind": "range",
       "label": "range",
-      "startMs": 49720,
-      "endMs": 52488,
+      "startMs": 51541,
+      "endMs": 54801,
       "point": {
         "x": 803.1,
         "y": 680,
@@ -419,13 +419,13 @@
         "value": 2
       },
       "id": 23,
-      "durationMs": 2768
+      "durationMs": 3260
     },
     {
       "kind": "select",
       "label": "set-generator",
-      "startMs": 52489,
-      "endMs": 55237,
+      "startMs": 54801,
+      "endMs": 58107,
       "point": {
         "x": 805.1,
         "y": 189,
@@ -451,13 +451,13 @@
         "value": "catacombs"
       },
       "id": 24,
-      "durationMs": 2748
+      "durationMs": 3306
     },
     {
       "kind": "screenshot",
       "label": "settings-panel",
-      "startMs": 55245,
-      "endMs": 56285,
+      "startMs": 58114,
+      "endMs": 59972,
       "data": {
         "slug": "settings-panel",
         "narrative": "Settings panel showing camera mode, Catacombs layout selection, and live 3D view sliders.",
@@ -465,13 +465,13 @@
         "index": 3
       },
       "id": 25,
-      "durationMs": 1040
+      "durationMs": 1858
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 56286,
-      "endMs": 67246,
+      "startMs": 59972,
+      "endMs": 70932,
       "durationMs": 10960,
       "data": {
         "cueIndex": 5,
@@ -484,8 +484,8 @@
     {
       "kind": "click",
       "label": "Back",
-      "startMs": 58696,
-      "endMs": 59347,
+      "startMs": 63069,
+      "endMs": 63734,
       "point": {
         "x": 720,
         "y": 904,
@@ -508,16 +508,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 56286
+        "glideStartMs": 59973
       },
       "id": 27,
-      "durationMs": 651
+      "durationMs": 665
     },
     {
       "kind": "click",
       "label": "Main Menu",
-      "startMs": 61711,
-      "endMs": 62520,
+      "startMs": 66584,
+      "endMs": 67427,
       "point": {
         "x": 720,
         "y": 636.5,
@@ -541,16 +541,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59358
+        "glideStartMs": 63742
       },
       "id": 28,
-      "durationMs": 809
+      "durationMs": 843
     },
     {
       "kind": "click",
       "label": "play-btn",
-      "startMs": 65100,
-      "endMs": 65936,
+      "startMs": 70406,
+      "endMs": 71022,
       "point": {
         "x": 720,
         "y": 510,
@@ -574,16 +574,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62531
+        "glideStartMs": 67436
       },
       "id": 29,
-      "durationMs": 836
+      "durationMs": 616
     },
     {
       "kind": "screenshot",
       "label": "catacombs-layout",
-      "startMs": 68003,
-      "endMs": 69336,
+      "startMs": 73229,
+      "endMs": 75219,
       "data": {
         "slug": "catacombs-layout",
         "narrative": "Catacombs layout featuring open carved rooms connected by corridors and taller 2.0 walls.",
@@ -591,13 +591,13 @@
         "index": 4
       },
       "id": 30,
-      "durationMs": 1333
+      "durationMs": 1990
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 69336,
-      "endMs": 78056,
+      "startMs": 75219,
+      "endMs": 83939,
       "durationMs": 8720,
       "data": {
         "cueIndex": 6,
@@ -610,19 +610,19 @@
     {
       "kind": "key",
       "label": "KeyP",
-      "startMs": 69336,
-      "endMs": 69653,
+      "startMs": 75219,
+      "endMs": 75521,
       "data": {
         "key": "KeyP"
       },
       "id": 32,
-      "durationMs": 317
+      "durationMs": 302
     },
     {
       "kind": "click",
       "label": "Main Menu",
-      "startMs": 72222,
-      "endMs": 73128,
+      "startMs": 78566,
+      "endMs": 79341,
       "point": {
         "x": 720,
         "y": 636.5,
@@ -646,16 +646,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 69653
+        "glideStartMs": 75521
       },
       "id": 33,
-      "durationMs": 906
+      "durationMs": 775
     },
     {
       "kind": "click",
       "label": "Daily Tomb",
-      "startMs": 75475,
-      "endMs": 76072,
+      "startMs": 82653,
+      "endMs": 83719,
       "point": {
         "x": 591.3,
         "y": 564,
@@ -679,16 +679,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 73140
+        "glideStartMs": 79348
       },
       "id": 34,
-      "durationMs": 597
+      "durationMs": 1066
     },
     {
       "kind": "screenshot",
       "label": "daily-tomb",
-      "startMs": 78538,
-      "endMs": 79565,
+      "startMs": 85442,
+      "endMs": 87566,
       "data": {
         "slug": "daily-tomb",
         "narrative": "Shared Daily Tomb descent synced to the page URL with ?daily=1.",
@@ -696,13 +696,13 @@
         "index": 5
       },
       "id": 35,
-      "durationMs": 1027
+      "durationMs": 2124
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 79565,
-      "endMs": 86045,
+      "startMs": 87566,
+      "endMs": 94046,
       "durationMs": 6480,
       "data": {
         "cueIndex": 7,
@@ -715,8 +715,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Tomb Crawler · Hexagonal Maze Arcade",
-      "startMs": 86509,
-      "endMs": 90379,
+      "startMs": 94512,
+      "endMs": 98380,
       "box": {
         "x": 168.4,
         "y": 237.5,
@@ -744,7 +744,7 @@
         }
       },
       "id": 37,
-      "durationMs": 3870
+      "durationMs": 3868
     }
   ]
 }
